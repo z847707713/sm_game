@@ -1,0 +1,14 @@
+# 浏览器会话残留（playwright-cli）
+.playwright-cli/
+
+# Godot 4
+.godot/
+*.translation
+export.cfg
+export_presets.cfg
+.mono/
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+*.tmp
