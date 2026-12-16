@@ -242,6 +242,17 @@ func _on_clue_granted(clue_id: String) -> void:
 	var clue := state.clue_def(clue_id)
 	state.save_game()
 	toast("收入采访本 · %s" % clue.get("name", clue_id), BylineUI.GREEN)
+	announce_deductions()
+
+
+## 线索到手后自动连线，并把新成立的推论提示给玩家。
+func announce_deductions() -> void:
+	var created := state.auto_combine()
+	if created.is_empty():
+		return
+	state.save_game()
+	for deduction in created:
+		toast("推论成立 · %s" % deduction.get("result", deduction.get("id", "")), BylineUI.GOLD)
 
 
 func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = true) -> Control:

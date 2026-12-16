@@ -183,6 +183,7 @@ func _start_action(action: Dictionary) -> void:
 
 func _on_action_finished(action: Dictionary) -> void:
 	game.state.grant_all(action.get("grants", []))
+	game.announce_deductions()
 	var flag := str(action.get("flag", ""))
 	if not flag.is_empty():
 		game.state.set_flag(flag)

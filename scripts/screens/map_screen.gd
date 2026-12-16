@@ -61,7 +61,7 @@ func _goal_text() -> String:
 	if not state.second_visit_unlocked():
 		return "先走访门卫、居民与修车摊；五楼窗台和死者照片的异常还没有解释。"
 	if not state.gate_ready():
-		return "把采访本里的线索放上推理板。关键推论还差 %d 条；卡住时可让陈叔提示。" % state.missing_gate().size()
+		return "线索会自动连线。关键推论还差 %d 条；卡住时可让陈叔提示。" % state.missing_gate().size()
 	if not state.confrontation_done:
 		return "四条关键推论已经成立。去街角小饭馆见钱进，别急着把所有牌一次打完。"
 	if not state.signed:

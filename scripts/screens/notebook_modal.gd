@@ -4,8 +4,6 @@ var game: BylineMain
 var initial_tab := "clues"
 var tab := "clues"
 var selected_clue := ""
-var combo_first := ""
-var combo_second := ""
 var feedback := ""
 var feedback_color := BylineUI.PAPER
 var list_box: VBoxContainer
@@ -75,8 +73,6 @@ func _ready() -> void:
 func _switch_tab(new_tab: String) -> void:
 	tab = new_tab
 	selected_clue = ""
-	combo_first = ""
-	combo_second = ""
 	feedback = ""
 	game.close_modal()
 	game.open_notebook(tab)
@@ -141,79 +137,34 @@ func _select_clue(clue_id: String) -> void:
 
 
 func _build_deductions() -> void:
-	detail_box.add_child(BylineUI.title("两条线拧到一起，才叫证据", 24))
-	detail_box.add_child(BylineUI.wrapped("依次选择两条已获得的线索，再点击“组合”。顺序不影响结果；搭不上的线不会被强行解释。", 15, BylineUI.PAPER_DIM))
-	var selection := HBoxContainer.new()
-	selection.add_theme_constant_override("separation", 8)
-	detail_box.add_child(selection)
-	selection.add_child(BylineUI.label("A：%s" % _clue_name(combo_first), 15, BylineUI.GOLD))
-	selection.add_child(BylineUI.label("B：%s" % _clue_name(combo_second), 15, BylineUI.GOLD))
-	var combine := BylineUI.button("组合这两条线索", _combine, true)
-	combine.disabled = combo_first.is_empty() or combo_second.is_empty() or combo_first == combo_second
-	detail_box.add_child(combine)
-	if not feedback.is_empty():
-		detail_box.add_child(BylineUI.wrapped(feedback, 17, feedback_color))
+	detail_box.add_child(BylineUI.title("线索到手，自动连线", 24))
+	detail_box.add_child(BylineUI.wrapped("两条相关的线索同时到手，推论就会自动成立；同一条线索可以参与多个推论。你要判断的是——哪条推论真的撑得住指控。", 15, BylineUI.PAPER_DIM))
 	if not game.state.gate_ready():
 		var missing := game.state.missing_gate()
 		detail_box.add_child(BylineUI.label("对质门控：关键推论还差 %d 条" % missing.size(), 15, BylineUI.RED_BRIGHT))
-		var hint_button := BylineUI.small_button("请陈叔给一个方向", _show_gate_hint)
-		detail_box.add_child(hint_button)
+		detail_box.add_child(BylineUI.small_button("请陈叔给一个方向", _show_gate_hint))
 	else:
 		detail_box.add_child(BylineUI.label("四条关键推论已成立，可以去小饭馆。", 16, BylineUI.GREEN))
+	if not feedback.is_empty():
+		detail_box.add_child(BylineUI.wrapped(feedback, 17, feedback_color))
 	detail_box.add_child(HSeparator.new())
-	detail_box.add_child(BylineUI.label("已成立的推论", 17, BylineUI.GOLD))
-	if game.state.deductions.is_empty():
-		detail_box.add_child(BylineUI.label("还没有组合成功的推论。", 15, BylineUI.PAPER_DIM))
-	for deduction_id in game.state.deductions:
-		var deduction := game.state.deduction_def(deduction_id)
-		var title_text := str(deduction.get("result", deduction_id))
-		if deduction.get("false_deduction", false):
-			title_text += "（此路不通）"
-		detail_box.add_child(BylineUI.wrapped("◆ " + title_text, 17, BylineUI.PAPER))
-		detail_box.add_child(BylineUI.wrapped(str(deduction.get("desc", "")), 14, BylineUI.PAPER_DIM))
-
-	for clue in game.state.data.get("clues", []):
-		if not game.state.has_clue(clue["id"]):
+	var all_deductions: Array = game.state.data.get("deductions", [])
+	var established := 0
+	for deduction in all_deductions:
+		if not game.state.has_deduction(str(deduction.get("id", ""))):
 			continue
-		var clue_id := str(clue["id"])
-		var is_selected := clue_id in [combo_first, combo_second]
-		var text := "%s  %s" % [clue_id, clue["name"]]
-		if is_selected:
-			text = "✓ " + text
-		var button := BylineUI.small_button(text, func(): _toggle_combo_clue(clue_id), is_selected)
-		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		list_box.add_child(button)
+		established += 1
+		detail_box.add_child(BylineUI.wrapped("◆ " + str(deduction.get("result", deduction.get("id", ""))), 17, BylineUI.PAPER))
+		detail_box.add_child(BylineUI.wrapped(str(deduction.get("desc", "")), 14, BylineUI.PAPER_DIM))
+	if established == 0:
+		detail_box.add_child(BylineUI.label("还没有成立的推论。", 15, BylineUI.PAPER_DIM))
 
-
-func _toggle_combo_clue(clue_id: String) -> void:
-	if clue_id == combo_first:
-		combo_first = ""
-	elif clue_id == combo_second:
-		combo_second = ""
-	elif combo_first.is_empty():
-		combo_first = clue_id
-	elif combo_second.is_empty():
-		combo_second = clue_id
-	else:
-		combo_first = combo_second
-		combo_second = clue_id
-	feedback = ""
-	_refresh()
-
-
-func _combine() -> void:
-	if combo_first.is_empty() or combo_second.is_empty():
-		return
-	var result := game.state.combine_clues(combo_first, combo_second)
-	if result.is_empty():
-		feedback = "这条线搭不上。单条可疑线索撑不起一个推论；换两个细节试试。"
-		feedback_color = BylineUI.PAPER_DIM
-	else:
-		feedback = "%s\n%s" % [result.get("result", ""), result.get("desc", "")]
-		feedback_color = BylineUI.GREEN if not result.get("false_deduction", false) else Color("d6a071")
-		game.toast("推论成立 · %s" % result.get("result", ""), feedback_color)
-		game.state.save_game()
-	_refresh()
+	list_box.add_child(BylineUI.label("推论清单", 13, BylineUI.GOLD))
+	for deduction in all_deductions:
+		var deduction_id := str(deduction.get("id", ""))
+		var done := game.state.has_deduction(deduction_id)
+		var text := "%s  %s" % [deduction_id, "已成立" if done else "待补线索"]
+		list_box.add_child(BylineUI.label(text, 14, BylineUI.GREEN if done else Color("756b5e")))
 
 
 func _show_gate_hint() -> void:
@@ -229,12 +180,6 @@ func _show_gate_hint() -> void:
 		game.state.hints_used += 1
 	game.state.save_game()
 	_refresh()
-
-
-func _clue_name(clue_id: String) -> String:
-	if clue_id.is_empty():
-		return "未选择"
-	return "%s %s" % [clue_id, game.state.clue_def(clue_id).get("name", "")]
 
 
 func _paper_placeholder(code: String, name: String, height: float) -> Control:

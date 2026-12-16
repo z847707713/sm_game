@@ -44,18 +44,11 @@ func _run() -> void:
 	check(game.state.clues.size() == 24, "Before confrontation there should be 24 clues, got %d" % game.state.clues.size())
 	check(not game.state.has_clue("E08"), "E08 must not be available before confrontation")
 
+	check(game.state.deductions.size() == 8,
+		"All eight deductions should auto-combine during investigation, got %d" % game.state.deductions.size())
 	for index in range(1, 9):
-		var first := "E02" if index == 1 else ""
-		match index:
-			1: game.state.combine_clues("E02", "T01")
-			2: game.state.combine_clues("E03", "E05")
-			3: game.state.combine_clues("T02", "E11")
-			4: game.state.combine_clues("E07", "T02")
-			5: game.state.combine_clues("E10", "E03")
-			6: game.state.combine_clues("T10", "E11")
-			7: game.state.combine_clues("T06", "T07")
-			8: game.state.combine_clues("E01", "E04")
-		check(game.state.deductions.has("DED%02d" % index), "Deduction DED%02d should combine" % index)
+		check(game.state.has_deduction("DED%02d" % index),
+			"Deduction DED%02d should auto-combine without manual pairing" % index)
 	check(game.state.combine_clues("E01", "E02").is_empty(), "Unrelated clues must not combine")
 	check(game.state.gate_ready(), "All four gate deductions should be ready")
 

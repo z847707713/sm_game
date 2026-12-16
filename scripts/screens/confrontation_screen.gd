@@ -182,6 +182,7 @@ func _ask(ask: Dictionary) -> void:
 	game.play_lines(ask.get("lines", []), func():
 		game.state.asked[ask_id] = true
 		game.state.grant_all(ask.get("grants", []))
+		game.announce_deductions()
 		game.state.save_game()
 		busy = false
 		_rebuild()

@@ -168,6 +168,19 @@ func action_is_done(action: Dictionary) -> bool:
 	return not flag.is_empty() and bool(flags.get(flag, false))
 
 
+func auto_combine() -> Array:
+	var created: Array = []
+	for deduction in data.get("deductions", []):
+		var deduction_id := str(deduction.get("id", ""))
+		var inputs: Array = deduction.get("inputs", [])
+		if deduction_id.is_empty() or inputs.size() != 2 or deductions.has(deduction_id):
+			continue
+		if has_clue(str(inputs[0])) and has_clue(str(inputs[1])):
+			deductions[deduction_id] = true
+			created.append(deduction)
+	return created
+
+
 func combine_clues(first_id: String, second_id: String) -> Dictionary:
 	if first_id == second_id:
 		return {}
