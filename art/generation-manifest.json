@@ -1,0 +1,331 @@
+{
+  "model": "doubao-seedream-5.0-pro",
+  "updated_at": "2026-12-16T02:22:46.490499+00:00",
+  "records": {
+    "shenyan_00_neutral": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\shenyan_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7193204,
+      "usage": null,
+      "updated_at": "2026-12-16T02:09:48.980463+00:00"
+    },
+    "chenjianguo_00_neutral": {
+      "status": "existing",
+      "file": "art\\source\\characters\\chenjianguo_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7613777,
+      "updated_at": "2026-12-16T01:38:13.289289+00:00"
+    },
+    "hanchanggui_00_neutral": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\hanchanggui_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7175910,
+      "usage": null,
+      "updated_at": "2026-12-16T02:11:22.738631+00:00"
+    },
+    "liubaoan_00_neutral": {
+      "status": "existing",
+      "file": "art\\source\\characters\\liubaoan_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7629316,
+      "updated_at": "2026-12-16T01:38:13.291779+00:00"
+    },
+    "wangxiulan_00_neutral": {
+      "status": "existing",
+      "file": "art\\source\\characters\\wangxiulan_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7437054,
+      "updated_at": "2026-12-16T01:38:13.294246+00:00"
+    },
+    "zhaozhigang_00_neutral": {
+      "status": "existing",
+      "file": "art\\source\\characters\\zhaozhigang_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7456497,
+      "updated_at": "2026-12-16T01:38:13.295884+00:00"
+    },
+    "zhangjie_00_neutral": {
+      "status": "existing",
+      "file": "art\\source\\characters\\zhangjie_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7881291,
+      "updated_at": "2026-12-16T01:38:13.297264+00:00"
+    },
+    "laoli_00_neutral": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\laoli_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7549569,
+      "usage": null,
+      "updated_at": "2026-12-16T01:39:50.379826+00:00"
+    },
+    "mazhuren_00_neutral": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\mazhuren_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 6793638,
+      "usage": null,
+      "updated_at": "2026-12-16T01:41:09.806228+00:00"
+    },
+    "qianjin_00_neutral": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\qianjin_00_neutral.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7269182,
+      "usage": null,
+      "updated_at": "2026-12-16T01:42:42.876191+00:00"
+    },
+    "S01_newsroom": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S01_newsroom.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7472896,
+      "usage": null,
+      "updated_at": "2026-12-16T01:44:25.879065+00:00"
+    },
+    "S02_gate": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S02_gate.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7399271,
+      "usage": null,
+      "updated_at": "2026-12-16T01:45:49.718723+00:00"
+    },
+    "S03_courtyard": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S03_courtyard.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7595682,
+      "usage": null,
+      "updated_at": "2026-12-16T01:47:17.236133+00:00"
+    },
+    "S04_stairwell": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S04_stairwell.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 5720581,
+      "usage": null,
+      "updated_at": "2026-12-16T01:48:48.027839+00:00"
+    },
+    "S05_wang_home": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S05_wang_home.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7403300,
+      "usage": null,
+      "updated_at": "2026-12-16T01:51:15.700751+00:00"
+    },
+    "S06_zhao_door": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S06_zhao_door.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 6427102,
+      "usage": null,
+      "updated_at": "2026-12-16T01:53:29.890296+00:00"
+    },
+    "S07_shop": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S07_shop.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7010777,
+      "usage": null,
+      "updated_at": "2026-12-16T01:55:37.489860+00:00"
+    },
+    "S08_bike_shed": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S08_bike_shed.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7232470,
+      "usage": null,
+      "updated_at": "2026-12-16T01:57:12.741397+00:00"
+    },
+    "S09_committee": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S09_committee.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7352330,
+      "usage": null,
+      "updated_at": "2026-12-16T01:58:37.874209+00:00"
+    },
+    "S10_power_room": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S10_power_room.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7562268,
+      "usage": null,
+      "updated_at": "2026-12-16T01:59:56.448834+00:00"
+    },
+    "S10_rooftop": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S10_rooftop.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7188262,
+      "usage": null,
+      "updated_at": "2026-12-16T02:01:26.288535+00:00"
+    },
+    "S11_restaurant": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S11_restaurant.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7054424,
+      "usage": null,
+      "updated_at": "2026-12-16T02:02:48.669350+00:00"
+    },
+    "S12_layout": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S12_layout.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 8219635,
+      "usage": null,
+      "updated_at": "2026-12-16T02:04:28.175663+00:00"
+    },
+    "S13_alley": {
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S13_alley.png",
+      "width": 2560,
+      "height": 1440,
+      "format": "PNG",
+      "bytes": 7644972,
+      "usage": null,
+      "updated_at": "2026-12-16T02:05:54.220884+00:00"
+    },
+    "shenyan_01_serious": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\shenyan_01_serious.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7582544,
+      "usage": null,
+      "updated_at": "2026-12-16T02:16:51.889537+00:00"
+    },
+    "shenyan_02_surprised": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\shenyan_02_surprised.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7699125,
+      "usage": null,
+      "updated_at": "2026-12-16T02:17:34.800813+00:00"
+    },
+    "shenyan_03_guilty": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\shenyan_03_guilty.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7360911,
+      "usage": null,
+      "updated_at": "2026-12-16T02:18:18.908959+00:00"
+    },
+    "chenjianguo_01_joking": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\chenjianguo_01_joking.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7753138,
+      "usage": null,
+      "updated_at": "2026-12-16T02:19:02.178817+00:00"
+    },
+    "chenjianguo_02_stern": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\chenjianguo_02_stern.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7623143,
+      "usage": null,
+      "updated_at": "2026-12-16T02:19:52.033943+00:00"
+    },
+    "chenjianguo_03_grave": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\chenjianguo_03_grave.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7715111,
+      "usage": null,
+      "updated_at": "2026-12-16T02:20:35.778197+00:00"
+    },
+    "hanchanggui_01_sad": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\hanchanggui_01_sad.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7557796,
+      "usage": null,
+      "updated_at": "2026-12-16T02:21:23.291176+00:00"
+    },
+    "hanchanggui_02_anxious": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\hanchanggui_02_anxious.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7420167,
+      "usage": null,
+      "updated_at": "2026-12-16T02:22:03.965384+00:00"
+    },
+    "liubaoan_01_nervous": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\liubaoan_01_nervous.png",
+      "width": 1440,
+      "height": 2560,
+      "format": "PNG",
+      "bytes": 7938352,
+      "usage": null,
+      "updated_at": "2026-12-16T02:22:42.292186+00:00"
+    },
+    "liubaoan_02_apologetic": {
+      "status": "failed",
+      "returncode": 1,
+      "updated_at": "2026-12-16T02:22:46.490478+00:00"
+    }
+  }
+}

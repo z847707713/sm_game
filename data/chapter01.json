@@ -1,0 +1,1761 @@
+{
+  "meta": {
+    "chapter": "S01",
+    "title": "豆腐块",
+    "case_title": "建设路小区坠亡事件",
+    "deadline": "截稿 23:00",
+    "player": "shenyan"
+  },
+  "characters": {
+    "shenyan": {
+      "name": "沈砚",
+      "neutral": "shenyan_00_neutral",
+      "expressions": {
+        "neutral": "shenyan_00_neutral",
+        "serious": "shenyan_01_serious",
+        "surprised": "shenyan_02_surprised",
+        "guilty": "shenyan_03_guilty",
+        "sad": "shenyan_03_guilty"
+      }
+    },
+    "chenjianguo": {
+      "name": "陈建国",
+      "neutral": "chenjianguo_00_neutral",
+      "expressions": {
+        "neutral": "chenjianguo_00_neutral",
+        "joking": "chenjianguo_01_joking",
+        "serious": "chenjianguo_02_stern",
+        "stern": "chenjianguo_02_stern",
+        "grave": "chenjianguo_03_grave"
+      }
+    },
+    "hanchanggui": {
+      "name": "韩长贵",
+      "neutral": "hanchanggui_00_neutral"
+    },
+    "liubaoan": {
+      "name": "刘保安",
+      "neutral": "liubaoan_00_neutral",
+      "expressions": {
+        "neutral": "liubaoan_00_neutral",
+        "nervous": "liubaoan_01_nervous",
+        "apologetic": "liubaoan_02_apologetic",
+        "sad": "liubaoan_02_apologetic"
+      }
+    },
+    "wangxiulan": {
+      "name": "王秀兰",
+      "neutral": "wangxiulan_00_neutral",
+      "expressions": {
+        "neutral": "wangxiulan_00_neutral",
+        "warm": "wangxiulan_01_warm",
+        "sad": "wangxiulan_02_sad",
+        "nervous": "wangxiulan_02_sad",
+        "cautious": "wangxiulan_00_neutral"
+      }
+    },
+    "zhaozhigang": {
+      "name": "赵志刚",
+      "neutral": "zhaozhigang_00_neutral",
+      "expressions": {
+        "neutral": "zhaozhigang_00_neutral",
+        "evasive": "zhaozhigang_01_evasive",
+        "angry": "zhaozhigang_02_angry",
+        "ashamed": "zhaozhigang_03_ashamed",
+        "sad": "zhaozhigang_03_ashamed"
+      }
+    },
+    "zhangjie": {
+      "name": "张姐",
+      "neutral": "zhangjie_00_neutral",
+      "expressions": {
+        "neutral": "zhangjie_00_neutral",
+        "chatty": "zhangjie_01_chatty",
+        "mysterious": "zhangjie_02_mysterious"
+      }
+    },
+    "laoli": {
+      "name": "老李",
+      "neutral": "laoli_00_neutral",
+      "expressions": {
+        "neutral": "laoli_00_neutral",
+        "sigh": "laoli_01_sigh",
+        "cautious": "laoli_02_cautious"
+      }
+    },
+    "mazhuren": {
+      "name": "马主任",
+      "neutral": "mazhuren_00_neutral",
+      "expressions": {
+        "neutral": "mazhuren_00_neutral",
+        "official": "mazhuren_01_official",
+        "helpless": "mazhuren_02_helpless"
+      }
+    },
+    "qianjin": {
+      "name": "钱进",
+      "neutral": "qianjin_00_neutral",
+      "expressions": {
+        "neutral": "qianjin_00_neutral",
+        "fakesmile": "qianjin_01_fakesmile",
+        "panic": "qianjin_02_panic",
+        "defeated": "qianjin_03_defeated"
+      }
+    },
+    "editor": {
+      "name": "主编",
+      "neutral": "chenjianguo_00_neutral"
+    }
+  },
+  "clues": [
+    {
+      "id": "E01",
+      "name": "半截塑料绳",
+      "type": "evidence",
+      "desc": "尸身旁，断口新；像是捆东西的绳，但说不清为什么在这儿",
+      "detail": "半截旧塑料绳，断口凌乱。陈叔说，谁家阳台上没挂着几根，先记上，别急着下结论，也别急着否定。",
+      "location": "S03",
+      "red_herring": true,
+      "art": "E01_plastic_rope"
+    },
+    {
+      "id": "E02",
+      "name": "二锅头空瓶",
+      "type": "evidence",
+      "desc": "瓶盖新拧开，瓶口无嘴印",
+      "detail": "垃圾桶里的二锅头空瓶有酒味，瓶盖却没有反复拧动的划痕，瓶口干净，也没有嘴印。酒可能是事后倒掉的。",
+      "location": "S03",
+      "red_herring": false,
+      "art": "E02_liquor_bottle"
+    },
+    {
+      "id": "E03",
+      "name": "窗台新鲜擦痕",
+      "type": "evidence",
+      "desc": "窗台窄，擦痕指向挣扎",
+      "detail": "五楼楼道窗户的窗台很窄，边缘有新鲜擦痕，窗下墙面还有蹬蹭的灰印。醉酒的人很难自己翻上去。",
+      "location": "S04",
+      "red_herring": false,
+      "art": "E03_window_scratches"
+    },
+    {
+      "id": "E04",
+      "name": "墙皮白灰剥落",
+      "type": "evidence",
+      "desc": "坠落点上方墙皮新鲜脱落",
+      "detail": "楼下墙根处，坠落点上方有一片墙皮新鲜脱落，露出灰白底子，碎墙皮还落在地上。",
+      "location": "S03",
+      "red_herring": false,
+      "art": "E04_wall_plaster"
+    },
+    {
+      "id": "E05",
+      "name": "死者指甲白灰",
+      "type": "evidence",
+      "desc": "与墙皮成分一致",
+      "detail": "警方现场照片副本里，老韩指甲缝中有明显白灰，和窗边、墙根脱落的墙皮成分一致。",
+      "location": "S04",
+      "red_herring": false,
+      "art": "E05_fingernail_lime"
+    },
+    {
+      "id": "E06",
+      "name": "手背抓痕",
+      "type": "evidence",
+      "desc": "死者双手有抓握伤",
+      "detail": "照片中死者双手手背有多处抓握伤，不像单纯坠楼时擦碰形成。",
+      "location": "S04",
+      "red_herring": false,
+      "art": "E06_hand_scratches"
+    },
+    {
+      "id": "E07",
+      "name": "出入登记本",
+      "type": "evidence",
+      "desc": "钱进 22:40 进、23:50 出",
+      "detail": "门卫室的登记本写着：钱进，22:40 进小区，23:50 离开。他在楼里停留的时间覆盖了 23:30 的坠楼时刻。",
+      "location": "S02",
+      "red_herring": false,
+      "art": "E07_visitor_register"
+    },
+    {
+      "id": "E08",
+      "name": "借条（两千元）",
+      "type": "evidence",
+      "desc": "钱进包里露出半张，借款人韩长贵，落款上个月",
+      "detail": "对质时，钱进掏烟带出来的横格纸。借条写明两千元，借款人是韩长贵，落款在上个月。正本一直在钱进身上。",
+      "location": "S11",
+      "red_herring": false,
+      "art": "E08_iou"
+    },
+    {
+      "id": "E09",
+      "name": "厂徽\"某厂·1985\"",
+      "type": "evidence",
+      "desc": "死者遗物，一闪而过",
+      "detail": "老李从工具箱底下摸出的旧厂徽，老韩一直揣着。背面刻着“某厂·1985”，他不认得，只觉得老韩很看重。",
+      "location": "S08",
+      "red_herring": false,
+      "art": "E09_factory_badge"
+    },
+    {
+      "id": "E10",
+      "name": "停电记录",
+      "type": "evidence",
+      "desc": "22:30～23:40 整栋停电",
+      "detail": "配电房记录显示，22:30 到 23:40 整栋楼停电检修。事发时楼道昏暗，看不清人，也没人能轻易目击五楼的情况。",
+      "location": "S10",
+      "red_herring": false,
+      "art": "E10_power_outage"
+    },
+    {
+      "id": "E11",
+      "name": "修车摊记账本",
+      "type": "evidence",
+      "desc": "老韩在攒钱，写着\"还钱\"",
+      "detail": "工具箱里的旧记账本，一笔一笔都是辛苦收入，最新一页写着\"还钱 两千\"。老韩在凑钱，但借条并不在他这里。",
+      "location": "S08",
+      "red_herring": false,
+      "art": "E11_repair_ledger"
+    },
+    {
+      "id": "T01",
+      "name": "戒酒八年",
+      "type": "testimony",
+      "desc": "老韩为儿子戒酒八年",
+      "detail": "八年前，老韩喝醉后没听见儿子发高烧，孩子差点没了。打那儿起他滴酒不沾，儿子结婚时端的也是茶。",
+      "location": "S05",
+      "red_herring": false,
+      "art": "T01_eight_years_sober"
+    },
+    {
+      "id": "T02",
+      "name": "\"钱、钱\"的争吵",
+      "type": "testimony",
+      "desc": "前夜听见争执，她看钟时约 23:30",
+      "detail": "王秀兰听见老韩和人在楼上吵，反复听见一个“钱”字。吵完不久就是一声闷响，她爬起来看挂钟，正好十一点半。",
+      "location": "S05",
+      "red_herring": false,
+      "art": "T02_money_argument"
+    },
+    {
+      "id": "T03",
+      "name": "儿子在外地",
+      "type": "testimony",
+      "desc": "老韩独居，儿子打工",
+      "detail": "老韩一个人过，儿子在南方打工，一年回来一趟。他修自行车，多少能贴补儿子。",
+      "location": "S05",
+      "red_herring": false,
+      "art": "T03_son_away"
+    },
+    {
+      "id": "T04",
+      "name": "派出所定意外",
+      "type": "testimony",
+      "desc": "官方结论",
+      "detail": "刘保安说，派出所已经定了醉酒意外：五楼窗户低，喝了酒站不稳，一栽就下去了。",
+      "location": "S02",
+      "red_herring": false,
+      "art": "T04_police_accident"
+    },
+    {
+      "id": "T05",
+      "name": "窗户坏了半年",
+      "type": "testimony",
+      "desc": "报修无人管",
+      "detail": "刘保安说，五楼那扇窗的窗扣早坏了，报修半年没人管。厂子黄了以后，更没人管老楼的窗户。",
+      "location": "S02",
+      "red_herring": false,
+      "art": "T05_broken_window"
+    },
+    {
+      "id": "T06",
+      "name": "只是敲了两下门",
+      "type": "testimony",
+      "desc": "承认口角，否认动手",
+      "detail": "赵志刚承认因电视声去找过老韩，说自己下岗在家心里烦，但坚称只敲了两下门。他的工装、失业和口角都容易让人怀疑他。",
+      "location": "S06",
+      "red_herring": true,
+      "art": "T06_knocked_twice"
+    },
+    {
+      "id": "T07",
+      "name": "我下岗了",
+      "type": "testimony",
+      "desc": "隐瞒失业，要面子",
+      "detail": "赵志刚先前一直瞒着下岗的事，天天去劳务市场。被问起工作时脸涨得通红，说完就带上了门。",
+      "location": "S06",
+      "red_herring": true,
+      "art": "T07_laid_off"
+    },
+    {
+      "id": "T08",
+      "name": "昨晚见中年男人上楼",
+      "type": "testimony",
+      "desc": "买了瓶二锅头",
+      "detail": "张姐看见一个胖胖的、夹皮包的中年男人在十点四十多上楼，过了快半个钟头才下来，在小卖部买了瓶二锅头，说“给楼上的”。",
+      "location": "S07",
+      "red_herring": false,
+      "art": "T08_middle_man_upstairs"
+    },
+    {
+      "id": "T09",
+      "name": "老韩说自己不喝酒",
+      "type": "testimony",
+      "desc": "佐证戒酒",
+      "detail": "老韩常去小卖部买烟，还总跟张姐说自己滴酒不沾。",
+      "location": "S07",
+      "red_herring": false,
+      "art": "T09_never_drinks"
+    },
+    {
+      "id": "T10",
+      "name": "老韩在凑钱还债",
+      "type": "testimony",
+      "desc": "老韩在凑钱还钱进的两千元",
+      "detail": "老李说，老韩前阵子到处凑钱，要还一笔账。这条证词能说明债务压力，却不能单独证明谁杀了人。",
+      "location": "S08",
+      "red_herring": false,
+      "art": "T10_scraping_money"
+    },
+    {
+      "id": "T11",
+      "name": "钱进常来找老韩",
+      "type": "testimony",
+      "desc": "债务关系佐证",
+      "detail": "马主任和王秀兰都记得，开建材铺的钱进常来找老韩，有时还会吵起来，居委会劝过两回。",
+      "location": "S09",
+      "red_herring": false,
+      "art": "T11_creditor_visits"
+    },
+    {
+      "id": "D01",
+      "name": "派出所初步结论",
+      "type": "document",
+      "desc": "醉酒意外，无人为痕迹",
+      "detail": "交接材料上写着“排除他杀，系醉酒后失足坠楼”。陈叔让沈砚先看结论，但现场仍要自己看。",
+      "location": "S01",
+      "red_herring": false,
+      "art": "D01_police_conclusion"
+    },
+    {
+      "id": "D02",
+      "name": "小区报修记录",
+      "type": "document",
+      "desc": "5 号楼窗户报修半年未修",
+      "detail": "居委会档案里，五号楼窗户报修的单子压了半年，一直没批下来。",
+      "location": "S09",
+      "red_herring": false,
+      "art": "D02_repair_requests"
+    },
+    {
+      "id": "D03",
+      "name": "下岗名单",
+      "type": "document",
+      "desc": "韩长贵、赵志刚同批下岗",
+      "detail": "三厂下岗名单上，韩长贵和赵志刚在同一批。老韩还踏实些，赵志刚则一直抹不开面子。",
+      "location": "S09",
+      "red_herring": false,
+      "art": "D03_layoff_list"
+    }
+  ],
+  "deductions": [
+    {
+      "id": "DED01",
+      "inputs": ["E02", "T01"],
+      "result": "酒是事后伪装的",
+      "desc": "老韩戒酒八年，空酒瓶却是新开盖、瓶口无嘴印。酒不是他喝的，更像有人在他死后倒在现场，伪装醉酒意外。",
+      "gated": true,
+      "false_deduction": false,
+      "art": "DED01_disguised_alcohol"
+    },
+    {
+      "id": "DED02",
+      "inputs": ["E03", "E05"],
+      "result": "窗边发生过搏斗",
+      "desc": "窗台有新鲜擦痕，老韩指甲里又嵌着与墙皮一致的白灰。他在五楼窄窗边挣扎过，不是醉酒后简单失足。",
+      "gated": true,
+      "false_deduction": false,
+      "art": "DED02_struggle_window"
+    },
+    {
+      "id": "DED03",
+      "inputs": ["T02", "E11"],
+      "result": "争吵是要账，不是酒局",
+      "desc": "争执里反复出现“钱”字，记账本上又写着“还钱 两千”。当晚的冲突更像催债，而不是两个朋友喝酒。",
+      "gated": true,
+      "false_deduction": false,
+      "art": "DED03_debt_argument"
+    },
+    {
+      "id": "DED04",
+      "inputs": ["E07", "T02"],
+      "result": "钱进在案发时段在场且撒谎",
+      "desc": "登记本显示钱进 22:40 进、23:50 出；王秀兰听到坠楼约在 23:30。钱进整个案发时段都在小区，却把当晚说成简单酒局。张姐看见他 22:40 左右上楼、后来买酒，也能补上这条动线。",
+      "gated": true,
+      "false_deduction": false,
+      "art": "DED04_present_during_fall"
+    },
+    {
+      "id": "DED05",
+      "inputs": ["E10", "E03"],
+      "result": "停电掩护作案",
+      "desc": "22:30 到 23:40 整栋停电，五楼窗边又有新鲜挣扎痕迹。黑暗遮住了楼道里的动静，这是加分项，不是定案的唯一证据。",
+      "gated": false,
+      "false_deduction": false,
+      "art": "DED05_blackout_cover"
+    },
+    {
+      "id": "DED06",
+      "inputs": ["T10", "E11"],
+      "result": "老韩欠钱进两千，钱进有催债动机",
+      "desc": "老李说老韩在凑钱，记账本写着“还钱 两千”。结合钱进反复上门和后来的借条，可以补全催债动机；动机本身不能代替作案证据。",
+      "gated": false,
+      "false_deduction": false,
+      "art": "DED06_motive_debt"
+    },
+    {
+      "id": "DED07",
+      "inputs": ["T06", "T07"],
+      "result": "（误）赵志刚有暴力倾向",
+      "desc": "下岗、隐瞒失业和敲门口角都可疑，但这些只能说明他有压力、有情绪，推不出他动了手。这条线会把人带向错误方向。",
+      "gated": false,
+      "false_deduction": true,
+      "art": "DED07_false_suspect"
+    },
+    {
+      "id": "DED08",
+      "inputs": ["E01", "E04"],
+      "result": "（误）现场有外人翻窗",
+      "desc": "塑料绳和新鲜墙皮看着像外人翻窗的痕迹，可再没有别的线索能接住这个结论。单条可疑物证撑不起一个推论，更推不出是谁。",
+      "gated": false,
+      "false_deduction": true,
+      "art": "DED08_outsider_false_theory"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "S01",
+      "title": "报社编辑部",
+      "background": "S01_newsroom",
+      "map_description": "傍晚的编辑部，传真机还在吐纸。陈叔的办公桌在靠窗的位置，采访本和派出所的材料都在那儿。",
+      "available": true,
+      "next_scene": "S02",
+      "entry": [
+        {"speaker": "", "text": "日光灯嗡嗡响，传真机吐出一截卷边的纸。陈叔端着掉漆的保温杯进来，杯里的茶叶沉得像一锅粥。"},
+        {"speaker": "chenjianguo", "text": "小沈，别背你的《新闻采访学》了，来活了。", "expression": "joking"},
+        {"speaker": "shenyan", "text": "什么活？", "expression": "surprised"},
+        {"speaker": "chenjianguo", "text": "建设路小区，5号楼，一位老师傅从楼道窗户下来了——走的窗户，没走楼梯。派出所说醉酒意外。", "expression": "neutral"},
+        {"speaker": "chenjianguo", "text": "拿着。你字小，省纸，这本够你用半年。", "expression": "neutral"},
+        {"speaker": "shenyan", "text": "陈叔，这新闻……多大？"},
+        {"speaker": "chenjianguo", "text": "豆腐块。两百字，明天中缝，跟“寻人启事”做邻居。", "expression": "joking"},
+        {"speaker": "shenyan", "text": "哦。", "expression": "sad"},
+        {"speaker": "chenjianguo", "text": "别嫌小。豆腐块是给读者垫油条的，没人记得住作者——但写错了，有人记得住你。", "expression": "stern"},
+        {"speaker": "chenjianguo", "text": "派出所的结论，先看。", "expression": "neutral", "grant": "D01"},
+        {"speaker": "", "text": "获得档案 D01「派出所初步结论」。选题卡出现：建设路小区坠亡事件 · 豆腐块 · 截稿 23:00。"},
+        {"speaker": "shenyan", "text": "“排除他杀，系醉酒后失足坠楼”……那还去现场干吗？", "expression": "serious"},
+        {"speaker": "chenjianguo", "text": "结论是别人下的，现场是你自己看的。走，路上教你记者三件事。", "expression": "stern"},
+        {"speaker": "shenyan", "text": "哪三件？"},
+        {"speaker": "chenjianguo", "text": "第一，包里永远两支笔，一支是给丢的那支准备的。第二，到现场先看，别急着记——你又不是速记员。", "expression": "joking"},
+        {"speaker": "chenjianguo", "text": "第三，提问之前先琢磨：人家凭什么答你。剩下的，撞了南墙你就会了。走吧。", "expression": "neutral"}
+      ],
+      "revisit": [
+        {"speaker": "chenjianguo", "text": "材料可以再看，腿别闲着。结论是别人下的，现场得自己跑。", "expression": "neutral"}
+      ],
+      "interactions": [
+        {
+          "id": "read_police_conclusion",
+          "label": "翻看派出所初步结论",
+          "x": 0.66, "y": 0.48, "w": 0.18, "h": 0.12,
+          "lines": [
+            {"speaker": "shenyan", "text": "“排除他杀，系醉酒后失足坠楼”，现场没有人为痕迹。"},
+            {"speaker": "chenjianguo", "text": "先留着这份结论。它写的是别人看见的结果，不是咱们不用去现场的理由。", "expression": "stern"}
+          ],
+          "grants": [],
+          "flag": "read_police_conclusion",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "take_notebook",
+          "label": "收好采访本和两支笔",
+          "x": 0.42, "y": 0.62, "w": 0.18, "h": 0.12,
+          "lines": [
+            {"speaker": "shenyan", "text": "两支笔，采访本，录音……不，先把本子带够。"},
+            {"speaker": "chenjianguo", "text": "到了现场先看，别急着写。你是去采访，不是去给每个烟头立传。", "expression": "joking"}
+          ],
+          "grants": [],
+          "flag": "took_notebook",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": []
+    },
+    {
+      "id": "S02",
+      "title": "小区大门 · 门卫室",
+      "background": "S02_gate",
+      "map_description": "生锈的铁门旁是贴着旧奖状的门卫室。进出登记本就在窗边，刘保安翘着腿看电视。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "小区铁门锈迹斑斑，门卫室窗户上贴着“治安先进小区”的旧奖状。"},
+        {"speaker": "liubaoan", "text": "记者？又来？派出所都定了，醉酒，自己栽下去的。这楼窗户低，喝了酒站不稳，一栽就下去了。", "expression": "neutral"},
+        {"speaker": "chenjianguo", "text": "师傅贵姓？", "expression": "neutral"},
+        {"speaker": "liubaoan", "text": "免贵姓刘。"},
+        {"speaker": "chenjianguo", "text": "刘师傅，这楼里住的大多是厂里的吧？", "expression": "neutral"},
+        {"speaker": "liubaoan", "text": "都是三厂的老职工。厂子一黄，人就散了。唉，韩师傅可惜了，多老实一个人。", "expression": "sad"}
+      ],
+      "revisit": [
+        {"speaker": "liubaoan", "text": "记者同志，我可没乱说。登记本在桌上，你们自己看，看完别给我弄丢了。", "expression": "nervous"},
+        {"speaker": "chenjianguo", "text": "记下来。别急着下结论，先让线自己长。", "expression": "neutral"}
+      ],
+      "interactions": [
+        {
+          "id": "gate_register",
+          "label": "翻看出入登记本",
+          "x": 0.70, "y": 0.50, "w": 0.18, "h": 0.14,
+          "lines": [
+            {"speaker": "liubaoan", "text": "我这儿有登记本，你自己看。昨晚进出的人都在上头。", "expression": "neutral"},
+            {"speaker": "shenyan", "text": "钱进，22:40进，23:50出。快十二点才走。", "expression": "serious", "grant": "E07"},
+            {"speaker": "chenjianguo", "text": "记下来。别急着下结论，先让线自己长。", "expression": "stern"}
+          ],
+          "grants": ["E07"],
+          "flag": "checked_register",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "gate_old_award",
+          "label": "看墙上的旧奖状",
+          "x": 0.16, "y": 0.30, "w": 0.16, "h": 0.12,
+          "lines": [
+            {"speaker": "", "text": "“治安先进小区”的奖状边角已经卷起，玻璃上还裂了一道纹。"},
+            {"speaker": "liubaoan", "text": "老早以前的事了。那时候厂子还在，谁家有事喊一声，半栋楼都出来。", "expression": "apologetic"}
+          ],
+          "grants": [],
+          "flag": "gate_old_award",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "liu_last_night",
+          "npc": "liubaoan",
+          "label": "昨晚的情况",
+          "lines": [
+            {"speaker": "shenyan", "text": "刘师傅，昨晚您听见什么了？"},
+            {"speaker": "liubaoan", "text": "我值夜班呢，就听见楼上一声闷响。跑出去一看……唉，别提了。派出所都定了，醉酒意外。", "expression": "nervous", "grant": "T04"}
+          ],
+          "grants": ["T04"],
+          "flag": "topic_liu_last_night",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "liu_window_safety",
+          "npc": "liubaoan",
+          "label": "这楼的安全",
+          "lines": [
+            {"speaker": "shenyan", "text": "五楼那扇窗户，一直是这样？"},
+            {"speaker": "liubaoan", "text": "五楼那扇窗，扣子早坏了，报修半年没人管。厂里都黄了，谁还管窗户。", "expression": "apologetic", "grant": "T05"}
+          ],
+          "grants": ["T05"],
+          "flag": "topic_liu_window_safety",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "liu_visitors",
+          "npc": "liubaoan",
+          "label": "昨晚有人进出吗？",
+          "lines": [
+            {"speaker": "shenyan", "text": "昨晚有没有生人进来？"},
+            {"speaker": "liubaoan", "text": "我这儿有登记本，你自己看。钱进是常客，22:40进，23:50走。", "expression": "neutral", "grant": "E07"}
+          ],
+          "grants": ["E07"],
+          "flag": "topic_liu_visitors",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S03",
+      "title": "楼下现场",
+      "background": "S03_courtyard",
+      "map_description": "警戒线还没撤，粉笔人形留在地上。垃圾桶、墙根和花坛边都能走近看看。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "警戒线还在，地上的粉笔人形被夜风吹得有些模糊。沈砚刚掏本子，就被陈叔按住。"},
+        {"speaker": "chenjianguo", "text": "收起来。站这儿，看五分钟。", "expression": "stern"},
+        {"speaker": "shenyan", "text": "看什么？"},
+        {"speaker": "chenjianguo", "text": "用眼睛看，不用嘴问。", "expression": "neutral"}
+      ],
+      "revisit": [
+        {"speaker": "chenjianguo", "text": "再看看墙根和垃圾桶。东西不会因为你来过两回，就自己改口。", "expression": "neutral"}
+      ],
+      "interactions": [
+        {
+          "id": "courtyard_rope",
+          "label": "粉笔人形旁：半截塑料绳",
+          "x": 0.34, "y": 0.64, "w": 0.17, "h": 0.12,
+          "lines": [
+            {"speaker": "", "text": "粉笔人形旁落着半截塑料绳，断口很新。沈砚眼睛一亮，正要记。", "grant": "E01"},
+            {"speaker": "chenjianguo", "text": "像是捆东西的绳。可谁家阳台上没挂着几根？记上吧——别急着下结论，也别急着否定。", "expression": "neutral"}
+          ],
+          "grants": ["E01"],
+          "flag": "found_rope",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "courtyard_bottle",
+          "label": "垃圾桶：二锅头空瓶",
+          "x": 0.70, "y": 0.55, "w": 0.16, "h": 0.14,
+          "lines": [
+            {"speaker": "", "text": "垃圾桶里有一个二锅头空瓶。陈叔让沈砚捡起来闻，有酒味。", "grant": "E02"},
+            {"speaker": "chenjianguo", "text": "看瓶盖，一点划痕没有，是新拧开的。瓶口也干净，没有嘴印。", "expression": "serious"},
+            {"speaker": "shenyan", "text": "没人对着瓶嘴喝过？"},
+            {"speaker": "chenjianguo", "text": "先别写死“酗酒”。酒是新酒，瓶是新瓶——真要是老酒鬼，家里该有一堆旧瓶子。", "expression": "stern"}
+          ],
+          "grants": ["E02"],
+          "flag": "found_bottle",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "courtyard_wall",
+          "label": "墙根：新鲜脱落的墙皮",
+          "x": 0.17, "y": 0.48, "w": 0.16, "h": 0.15,
+          "lines": [
+            {"speaker": "", "text": "坠点上方的墙皮有一片新鲜脱落，露出灰白底子，碎块散在墙根。", "grant": "E04"},
+            {"speaker": "shenyan", "text": "这么高的地方，怎么会偏偏掉了一块？"},
+            {"speaker": "chenjianguo", "text": "先记下位置。楼上楼下的痕迹，得对得上才算数。", "expression": "serious"}
+          ],
+          "grants": ["E04"],
+          "flag": "found_wall_plaster",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "courtyard_cigarette",
+          "label": "花坛边：一个烟头",
+          "x": 0.53, "y": 0.73, "w": 0.15, "h": 0.10,
+          "lines": [
+            {"speaker": "", "text": "花坛边有个“红梅”烟头，不知道是谁丢的。"},
+            {"speaker": "shenyan", "text": "这个要不要也记上？"},
+            {"speaker": "chenjianguo", "text": "花坛边一天能有几十个烟头。不是所有东西都值得进采访本，先放着吧。", "expression": "joking"}
+          ],
+          "grants": [],
+          "flag": "looked_at_cigarette",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "chen_scene_method",
+          "npc": "chenjianguo",
+          "label": "现场该怎么看",
+          "lines": [
+            {"speaker": "shenyan", "text": "陈叔，这些东西看着都像线索。"},
+            {"speaker": "chenjianguo", "text": "看着像，不等于就是。本上记一笔，回头它可能是证据，也可能只是半截绳子。别急着替它编故事。", "expression": "neutral"}
+          ],
+          "grants": [],
+          "flag": "topic_chen_scene_method",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "title": "五号楼楼道",
+      "background": "S04_stairwell",
+      "map_description": "声控灯忽明忽暗，从一楼信箱到五楼窄窗都能查看。五楼地面放着警方现场照片的副本。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "楼道里弥漫着潮气，声控灯亮一下又灭。每层都堆着旧杂物，扶手摸上去一手灰。"},
+        {"speaker": "shenyan", "text": "这楼连个灯都不稳，晚上能看清谁是谁吗？"},
+        {"speaker": "chenjianguo", "text": "所以眼睛得凑近点看。五楼的窗，还有地上那份照片副本，都别漏了。", "expression": "neutral"}
+      ],
+      "revisit": [
+        {"speaker": "chenjianguo", "text": "窗台上的擦痕和照片里的手，是两句话。你得把它们放到一块儿听。", "expression": "serious"}
+      ],
+      "interactions": [
+        {
+          "id": "stair_mailbox",
+          "label": "一楼信箱：外地来信",
+          "x": 0.15, "y": 0.43, "w": 0.16, "h": 0.13,
+          "lines": [
+            {"speaker": "", "text": "老韩家的信箱里塞着一封外地寄来的信，信封上的邮戳已经模糊。"},
+            {"speaker": "chenjianguo", "text": "像是儿子寄来的。去问问楼下王秀兰，她家跟老韩熟，应该知道家里还有什么人。", "expression": "neutral"}
+          ],
+          "grants": [],
+          "flag": "saw_mailbox_letter",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "stair_meter_box",
+          "label": "三楼电表箱：被撬过的痕迹",
+          "x": 0.36, "y": 0.38, "w": 0.15, "h": 0.13,
+          "lines": [
+            {"speaker": "", "text": "三楼电表箱边缘有几道撬痕，里面的线却没少。"},
+            {"speaker": "shenyan", "text": "这会不会跟停电有关？"},
+            {"speaker": "chenjianguo", "text": "先别硬连。配电房有正式记录，查过再说，别看见个印子就当发现贼。", "expression": "stern"}
+          ],
+          "grants": [],
+          "flag": "saw_meter_box",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "stair_window",
+          "label": "五楼窗户：新鲜擦痕",
+          "x": 0.72, "y": 0.35, "w": 0.18, "h": 0.20,
+          "lines": [
+            {"speaker": "", "text": "五楼尽头是一扇窄窗。窗台边缘有新鲜擦痕，窗下墙面留着蹬蹭的灰印。", "grant": "E03"},
+            {"speaker": "shenyan", "text": "窗台这么窄，喝醉的人翻得上去吗？", "expression": "surprised"},
+            {"speaker": "chenjianguo", "text": "翻不上去。所以要么他没喝醉，要么他不是自己翻的。两条路，你选哪条查？", "expression": "stern"},
+            {"speaker": "shenyan", "text": "第二条。", "expression": "serious"},
+            {"speaker": "chenjianguo", "text": "有长进。", "expression": "joking"}
+          ],
+          "grants": ["E03"],
+          "flag": "found_window_scratches",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "stair_photos",
+          "label": "五楼地面：现场照片副本",
+          "x": 0.43, "y": 0.67, "w": 0.18, "h": 0.12,
+          "lines": [
+            {"speaker": "", "text": "陈叔从派出所熟人处拿来的照片副本上，死者双手有明显抓握伤，指甲缝里嵌着白灰。", "grant": "E05"},
+            {"speaker": "", "text": "同时记下：死者手背有多处抓握伤。", "grant": "E06"},
+            {"speaker": "shenyan", "text": "这么明显的伤，派出所怎么还定意外？", "expression": "surprised"},
+            {"speaker": "chenjianguo", "text": "死者独居，儿子在南方打工。尸检要走程序、等家属签字，年底人手又紧，按“孤寡老人醉酒失足”就出了结论。", "expression": "grave"},
+            {"speaker": "chenjianguo", "text": "结论下得快，不代表下得对。", "expression": "stern"}
+          ],
+          "grants": ["E05", "E06"],
+          "flag": "examined_body_photos",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "chen_window_logic",
+          "npc": "chenjianguo",
+          "label": "喝醉的人能翻过窗户吗",
+          "lines": [
+            {"speaker": "shenyan", "text": "窗台上的印子，像是有人挣扎过。"},
+            {"speaker": "chenjianguo", "text": "别只盯着一道印。照片里的手、楼下的墙皮，都能替它说话。单个痕迹会骗人，对上了才像证据。", "expression": "serious"}
+          ],
+          "grants": [],
+          "flag": "topic_chen_window_logic",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "title": "王秀兰家 · 一楼",
+      "background": "S05_wang_home",
+      "map_description": "门开着，王秀兰坐在矮凳上择菜。屋里很暖，餐桌上的搪瓷杯还冒着热气。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "王秀兰正择菜，见是报社的，连忙把盆往旁边挪了挪。"},
+        {"speaker": "wangxiulan", "text": "哎哟，快进来坐。老韩的事，你们可算来问了，街坊们都说这案子邪门……", "expression": "warm"},
+        {"speaker": "chenjianguo", "text": "先不忙说案子。大姐，您这芹菜择得真干净。", "expression": "joking"},
+        {"speaker": "chenjianguo", "text": "先聊芹菜，再聊死人。", "expression": "neutral"},
+        {"speaker": "wangxiulan", "text": "嗨，家常饭。你们想问什么就问，老韩是好人，不能让他背着酒鬼的名声走。", "expression": "sad"}
+      ],
+      "revisit": [
+        {"speaker": "wangxiulan", "text": "我想起什么再跟你们说。昨晚那声音，我这一辈子都忘不了。", "expression": "sad"}
+      ],
+      "interactions": [
+        {
+          "id": "wang_clock",
+          "label": "看一眼她家的挂钟",
+          "x": 0.73, "y": 0.30, "w": 0.15, "h": 0.14,
+          "lines": [
+            {"speaker": "shenyan", "text": "您昨晚看的就是这只钟？"},
+            {"speaker": "wangxiulan", "text": "就是它。我吓得爬起来，先看了一眼，十一点半，错不了。", "expression": "sad"}
+          ],
+          "grants": [],
+          "flag": "saw_wang_clock",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "wang_son_letter",
+          "label": "桌上的外地来信",
+          "x": 0.47, "y": 0.64, "w": 0.16, "h": 0.11,
+          "lines": [
+            {"speaker": "", "text": "桌上没有拆看别人的信，只看见王秀兰把一封旧信压在搪瓷杯底下。"},
+            {"speaker": "wangxiulan", "text": "那是老韩儿子寄来的。他常拿给我们看，嘴上说孩子忙，心里美得很。", "expression": "warm"}
+          ],
+          "grants": [],
+          "flag": "saw_wang_letter",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "wang_hans_character",
+          "npc": "wangxiulan",
+          "label": "老韩这人怎么样？",
+          "lines": [
+            {"speaker": "wangxiulan", "text": "好人哪！八年前他喝醉了，儿子发高烧他没听见，差点没了。打那儿起滴酒不沾，儿子结婚他都端的茶。", "expression": "sad", "grant": "T01"},
+            {"speaker": "wangxiulan", "text": "你们写报可别写他酗酒，他丢不起那个人——唉，人都没了。", "expression": "sad"}
+          ],
+          "grants": ["T01"],
+          "flag": "topic_wang_character",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "wang_last_night",
+          "npc": "wangxiulan",
+          "label": "昨晚听见什么了吗？",
+          "lines": [
+            {"speaker": "shenyan", "text": "昨晚您听见争吵了？"},
+            {"speaker": "wangxiulan", "text": "后半夜了，我听见他跟人在楼上吵。吵什么听不清，就听见一个“钱”字，一遍一遍的。", "expression": "nervous", "grant": "T02"},
+            {"speaker": "wangxiulan", "text": "吵完了没多会儿，就“咚”一声，砸在我家窗户底下。我吓得爬起来看了眼挂钟——十一点半。", "expression": "sad"}
+          ],
+          "grants": ["T02"],
+          "flag": "topic_wang_last_night",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "wang_family",
+          "npc": "wangxiulan",
+          "label": "他家里还有什么人？",
+          "lines": [
+            {"speaker": "shenyan", "text": "老韩家里还有什么人？"},
+            {"speaker": "wangxiulan", "text": "就一个儿子，在南方打工，一年回来一趟。老韩一个人过，修自行车贴补儿子。", "expression": "sad", "grant": "T03"}
+          ],
+          "grants": ["T03"],
+          "flag": "topic_wang_family",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "wang_money_visitor",
+          "npc": "wangxiulan",
+          "label": "那个来吵架的人，您见过吗？",
+          "lines": [
+            {"speaker": "shenyan", "text": "再想想，来吵架的人是不是钱进？"},
+            {"speaker": "wangxiulan", "text": "看着眼熟，好像是老韩的牌友，姓钱，开个建材铺子，以前常来。", "expression": "cautious", "grant": "T11"},
+            {"speaker": "chenjianguo", "text": "眼熟和看清是两回事。您先记住“常来”，昨晚的人影别当成认准了。", "expression": "neutral"}
+          ],
+          "grants": ["T11"],
+          "flag": "topic_wang_money_visitor",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "title": "赵志刚家门口 · 五楼",
+      "background": "S06_zhao_door",
+      "map_description": "绿色铁门只开了一条缝。赵志刚穿着洗白的工装，手扶着门缝，神情戒备。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "门开了一条缝。赵志刚穿着一身洗得发白的工装，眼睛通红，下意识整了整衣领。"},
+        {"speaker": "zhaozhigang", "text": "记者同志……我跟老韩是吵过架，楼下都听见了。他后半夜电视开得响，我下岗在家，心里烦，去敲了两下门。", "expression": "evasive"},
+        {"speaker": "zhaozhigang", "text": "就敲了两下门。", "expression": "angry"},
+        {"speaker": "chenjianguo", "text": "别紧张，我们就是问问昨晚的事。", "expression": "neutral"}
+      ],
+      "revisit": [
+        {"speaker": "zhaozhigang", "text": "该说的我都说了。我跟他是邻里矛盾，没杀人。", "expression": "evasive"}
+      ],
+      "interactions": [
+        {
+          "id": "zhao_work_clothes",
+          "label": "留意他洗得发白的工装",
+          "x": 0.55, "y": 0.47, "w": 0.17, "h": 0.20,
+          "lines": [
+            {"speaker": "", "text": "工装洗得发白，袖口却没有修车留下的油污。他注意到沈砚的目光，立刻把门缝收窄了一点。"},
+            {"speaker": "chenjianguo", "text": "看归看，别拿一件衣服给人定性。", "expression": "neutral"}
+          ],
+          "grants": [],
+          "flag": "noticed_zhao_clothes",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "zhao_doorway",
+          "label": "看门口的旧鞋和鞋垫",
+          "x": 0.36, "y": 0.70, "w": 0.18, "h": 0.10,
+          "lines": [
+            {"speaker": "", "text": "门口摆着一双旧布鞋，鞋垫磨偏了。屋里很安静，不像还有别人出来。"},
+            {"speaker": "zhaozhigang", "text": "我老婆孩子回娘家了。就我一个人，你们还想看什么？", "expression": "evasive"}
+          ],
+          "grants": [],
+          "flag": "saw_zhao_doorway",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "zhao_last_night",
+          "npc": "zhaozhigang",
+          "label": "您昨晚几点在家？",
+          "lines": [
+            {"speaker": "shenyan", "text": "昨晚十一点半前后，您在哪儿？"},
+            {"speaker": "zhaozhigang", "text": "一直在。我能去哪儿？", "expression": "evasive"},
+            {"speaker": "", "text": "他的眼神往楼梯口躲了一下，却没有再补充时间。"}
+          ],
+          "grants": [],
+          "flag": "topic_zhao_last_night",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "zhao_conflict",
+          "npc": "zhaozhigang",
+          "label": "您跟老韩有矛盾？",
+          "lines": [
+            {"speaker": "shenyan", "text": "听说您去找过老韩。"},
+            {"speaker": "zhaozhigang", "text": "为个电视声能有多大矛盾。他那人嘴碎，说我“年纪轻轻不干活”……我这不是没活干嘛。", "expression": "angry", "grant": "T06"},
+            {"speaker": "zhaozhigang", "text": "我就敲了两下门，没碰他。", "expression": "evasive"}
+          ],
+          "grants": ["T06"],
+          "flag": "topic_zhao_conflict",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "zhao_job",
+          "npc": "zhaozhigang",
+          "label": "您现在做什么工作？",
+          "lines": [
+            {"speaker": "shenyan", "text": "您现在在哪儿上班？"},
+            {"speaker": "zhaozhigang", "text": "……下岗了。天天去劳务市场。", "expression": "ashamed", "grant": "T07"},
+            {"speaker": "", "text": "他说完就把门带上了。"}
+          ],
+          "grants": ["T07"],
+          "flag": "topic_zhao_job",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "chen_zhao_note",
+          "npc": "chenjianguo",
+          "label": "本子上的“重点嫌疑人”",
+          "lines": [
+            {"speaker": "", "text": "沈砚在本子上写下“重点嫌疑人”。陈叔拿过笔，圈掉，改成“待查对象”。"},
+            {"speaker": "chenjianguo", "text": "五个字能冤枉人，四个字留条后路。", "expression": "stern"}
+          ],
+          "grants": [],
+          "flag": "topic_chen_zhao_note",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "title": "小区小卖部",
+      "background": "S07_shop",
+      "map_description": "货架蒙着薄灰，柜台里摆着烟酒零食。张姐嗑着瓜子，记性好，嘴也快。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "小卖部的老式冰柜嗡嗡响，货架上的烟酒和零食摆得满满当当。张姐正嗑着瓜子。"},
+        {"speaker": "zhangjie", "text": "买什么？……哟，问老韩的事啊？我跟你说，昨晚可有动静了。", "expression": "chatty"},
+        {"speaker": "chenjianguo", "text": "老板娘，别急。您慢慢说，看见了什么，就说什么。", "expression": "neutral"}
+      ],
+      "revisit": [
+        {"speaker": "zhangjie", "text": "那男人胖胖的，夹个皮包，我记得清楚。可姓什么，我真不敢替你们乱认。", "expression": "mysterious"}
+      ],
+      "interactions": [
+        {
+          "id": "shop_counter_liquor",
+          "label": "看柜台上的酒类",
+          "x": 0.54, "y": 0.53, "w": 0.18, "h": 0.14,
+          "lines": [
+            {"speaker": "", "text": "柜台里摆着常见的瓶装白酒。张姐说，昨晚那瓶二锅头就是从这里卖出去的。"},
+            {"speaker": "shenyan", "text": "买酒的人自己喝了吗？"},
+            {"speaker": "zhangjie", "text": "他说“给楼上的”。我当时还琢磨，这时候才上去喝酒，瘾头真大。", "expression": "chatty"}
+          ],
+          "grants": [],
+          "flag": "saw_shop_liquor",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "shop_public_phone",
+          "label": "看公用电话和门口",
+          "x": 0.80, "y": 0.44, "w": 0.14, "h": 0.16,
+          "lines": [
+            {"speaker": "", "text": "小卖部就在小区院内，进门能看见五号楼的方向。买酒不必出小区，也不会在大门登记本上多一笔。"},
+            {"speaker": "chenjianguo", "text": "记住这个位置。登记本上的一进一出，跟他下楼买酒不冲突。", "expression": "serious"}
+          ],
+          "grants": [],
+          "flag": "saw_shop_phone",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "zhang_last_night",
+          "npc": "zhangjie",
+          "label": "昨晚看见什么了？",
+          "lines": [
+            {"speaker": "zhangjie", "text": "十点四十多吧，有个中年男人上楼，胖胖的，夹个皮包。过了快半个钟头才下来，在我这儿买了瓶二锅头。", "expression": "chatty", "grant": "T08"},
+            {"speaker": "shenyan", "text": "他买酒的时候几点？"},
+            {"speaker": "zhangjie", "text": "十一点一刻上下。我说“您这时候还喝酒？”他说“给楼上的”。", "expression": "mysterious"}
+          ],
+          "grants": ["T08"],
+          "flag": "topic_zhang_last_night",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "zhang_hans_drinking",
+          "npc": "zhangjie",
+          "label": "老韩常来买东西吗？",
+          "lines": [
+            {"speaker": "zhangjie", "text": "常来，买烟。还老跟我说“我滴酒不沾”，我说那你买烟可够凶的，他就笑。", "expression": "chatty", "grant": "T09"}
+          ],
+          "grants": ["T09"],
+          "flag": "topic_zhang_hans_drinking",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "zhang_middle_man",
+          "npc": "zhangjie",
+          "label": "那个中年男人您认识吗？",
+          "lines": [
+            {"speaker": "shenyan", "text": "是不是常来的钱进？"},
+            {"speaker": "zhangjie", "text": "眼熟，好像是跟老韩打牌的，姓钱。可我就看了那么两眼，你们别让我把话说死。", "expression": "mysterious"}
+          ],
+          "grants": [],
+          "flag": "topic_zhang_middle_man",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "chen_cross_reference",
+          "npc": "chenjianguo",
+          "label": "登记本和证词怎么对",
+          "lines": [
+            {"speaker": "", "text": "沈砚在登记本和张姐的话之间来回看。陈叔在旁边慢悠悠开口。"},
+            {"speaker": "chenjianguo", "text": "两条线拧一块儿，才叫证据。一条线顶多叫闲话。", "expression": "neutral"}
+          ],
+          "grants": [],
+          "flag": "topic_chen_cross_reference",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "title": "车棚 · 修车摊",
+      "background": "S08_bike_shed",
+      "map_description": "铁皮车棚下停着几辆二八自行车，老韩的工具箱还在，老李坐在小马扎上补胎。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "车棚角落，老李正补胎。工具箱上落着灰，老韩的摊子已经好几天没开了。"},
+        {"speaker": "laoli", "text": "老韩的摊子。人走了，这摊子也没人收了。", "expression": "sigh"},
+        {"speaker": "chenjianguo", "text": "您是老李吧？我们来问问他生前的事。", "expression": "neutral"},
+        {"speaker": "laoli", "text": "问吧。他人老实，就是这阵子让钱逼得紧。", "expression": "cautious"}
+      ],
+      "revisit": [
+        {"speaker": "laoli", "text": "本子你们看，看完给他放回工具箱。他一辈子仔细，别弄丢了。", "expression": "sigh"}
+      ],
+      "interactions": [
+        {
+          "id": "bike_toolbox",
+          "label": "打开老韩的工具箱",
+          "x": 0.57, "y": 0.64, "w": 0.18, "h": 0.14,
+          "lines": [
+            {"speaker": "", "text": "工具箱里有扳手、锉刀和一卷旧内胎。最底下压着一本卷边记账本。", "grant": "E11"},
+            {"speaker": "shenyan", "text": "“还钱，两千”……老韩确实欠着钱。", "expression": "serious"},
+            {"speaker": "chenjianguo", "text": "欠债的人死了，债主当晚就来过——动机、时间、借口，全齐了。可光有动机定不了案，得看这人当晚在楼里到底干了什么。", "expression": "stern"}
+          ],
+          "grants": ["E11"],
+          "flag": "opened_bike_toolbox",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "bike_badge",
+          "label": "摸工具箱底下的旧物",
+          "x": 0.35, "y": 0.72, "w": 0.15, "h": 0.10,
+          "lines": [
+            {"speaker": "", "text": "老李从工具箱底下摸出一枚旧厂徽，金属边缘已经磨亮。", "grant": "E09"},
+            {"speaker": "laoli", "text": "这个，他一直揣着。说“那厂的事，我记一辈子”。", "expression": "sigh"},
+            {"speaker": "shenyan", "text": "某厂……1985？", "expression": "surprised"},
+            {"speaker": "chenjianguo", "text": "先收好吧。跟今晚的案子有没有关系，还不一定。", "expression": "neutral"}
+          ],
+          "grants": ["E09"],
+          "flag": "found_factory_badge",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "bike_bicycle",
+          "label": "看老韩没修完的自行车",
+          "x": 0.18, "y": 0.52, "w": 0.17, "h": 0.17,
+          "lines": [
+            {"speaker": "", "text": "一辆旧自行车倒在支架上，内胎补了一半，旁边的气筒还夹着气门芯。"},
+            {"speaker": "laoli", "text": "他手巧，收费也低。街坊的车有个小毛病，他常常顺手就给修了。", "expression": "sigh"}
+          ],
+          "grants": [],
+          "flag": "saw_unfinished_bike",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "laoli_income",
+          "npc": "laoli",
+          "label": "老韩靠这个挣钱？",
+          "lines": [
+            {"speaker": "shenyan", "text": "修车能挣多少？"},
+            {"speaker": "laoli", "text": "挣啥钱，糊口。他还欠着债呢。前阵子到处跟人凑钱，说要还一笔账。", "expression": "cautious", "grant": "T10"}
+          ],
+          "grants": ["T10"],
+          "flag": "topic_laoli_income",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "laoli_debt",
+          "npc": "laoli",
+          "label": "他欠谁的钱？",
+          "lines": [
+            {"speaker": "shenyan", "text": "他欠谁的钱，您知道吗？"},
+            {"speaker": "laoli", "text": "不清楚。他那记账本在工具箱里，你自己看吧。我只知道他为这两千块愁了好几宿。", "expression": "sigh", "grant": "E11"}
+          ],
+          "grants": ["E11"],
+          "flag": "topic_laoli_debt",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "laoli_recent",
+          "npc": "laoli",
+          "label": "他最近有什么反常？",
+          "lines": [
+            {"speaker": "laoli", "text": "老念叨一个什么厂，说“那厂的事，我记一辈子”。这个厂徽，他一直揣着。", "expression": "cautious", "grant": "E09"}
+          ],
+          "grants": ["E09"],
+          "flag": "topic_laoli_recent",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "title": "居委会",
+      "background": "S09_committee",
+      "map_description": "墙上贴着拆迁通知，档案盒堆满办公桌。马主任戴着老花镜，正在翻五号楼的旧材料。",
+      "available": true,
+      "entry": [
+        {"speaker": "", "text": "居委会办公室里有一股旧纸张和热水瓶混在一起的味道。马主任抬起头，把老花镜往下压了压。"},
+        {"speaker": "mazhuren", "text": "报社的？要查什么？", "expression": "official"},
+        {"speaker": "chenjianguo", "text": "五号楼老韩的事。我们想看看报修和人员档案，不拿走原件，就在这儿看。", "expression": "neutral"},
+        {"speaker": "mazhuren", "text": "唉，出了这种事，你们该看的就看吧。只是有些话，别写得太绝。", "expression": "helpless"}
+      ],
+      "revisit": [
+        {"speaker": "mazhuren", "text": "档案都在桌上。姓钱的那人常来，我们劝过两回，具体欠多少，居委会也不清楚。", "expression": "helpless"}
+      ],
+      "interactions": [
+        {
+          "id": "committee_repair_files",
+          "label": "翻阅五号楼报修档案",
+          "x": 0.43, "y": 0.53, "w": 0.19, "h": 0.14,
+          "lines": [
+            {"speaker": "", "text": "一叠报修单压在档案盒里，五号楼楼道窗户的报修记录有好几回，处理栏却一直空着。", "grant": "D02"},
+            {"speaker": "mazhuren", "text": "单子压了半年，一直没批下来。厂子一黄，修缮的钱更不知道从哪儿出。", "expression": "helpless"}
+          ],
+          "grants": ["D02"],
+          "flag": "read_repair_files",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "committee_layoff_list",
+          "label": "查找三厂下岗名单",
+          "x": 0.69, "y": 0.48, "w": 0.17, "h": 0.15,
+          "lines": [
+            {"speaker": "", "text": "下岗名单上，韩长贵和赵志刚在同一批。两个名字挨着，后面的备注已经泛黄。", "grant": "D03"},
+            {"speaker": "shenyan", "text": "原来他们是一批下岗的。"},
+            {"speaker": "mazhuren", "text": "老韩还踏实点，赵志刚……年轻人，抹不开面子。", "expression": "helpless"}
+          ],
+          "grants": ["D03"],
+          "flag": "read_layoff_list",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "committee_demolition_notice",
+          "label": "看墙上的拆迁通知",
+          "x": 0.18, "y": 0.30, "w": 0.18, "h": 0.15,
+          "lines": [
+            {"speaker": "", "text": "通知上说，这片老楼已经列入拆迁范围。红章盖得醒目，窗扣和楼道灯却还是没人修。"},
+            {"speaker": "mazhuren", "text": "都说要拆，可一天没拆，人就还得住一天。", "expression": "helpless"}
+          ],
+          "grants": [],
+          "flag": "read_demolition_notice",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "ma_building",
+          "npc": "mazhuren",
+          "label": "5号楼的情况",
+          "lines": [
+            {"speaker": "mazhuren", "text": "三厂的老楼了，马上要拆。窗户报修的单子压了半年，一直没批下来。", "expression": "official", "grant": "D02"},
+            {"speaker": "shenyan", "text": "半年里没人来修过？"},
+            {"speaker": "mazhuren", "text": "来看过两回，都说要报上去。报来报去，就成了现在这样。", "expression": "helpless"}
+          ],
+          "grants": ["D02"],
+          "flag": "topic_ma_building",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "ma_hans_zhao",
+          "npc": "mazhuren",
+          "label": "韩长贵和赵志刚",
+          "lines": [
+            {"speaker": "mazhuren", "text": "都是三厂一批下的岗。老韩还踏实点，赵志刚……年轻人，抹不开面子。", "expression": "helpless", "grant": "D03"}
+          ],
+          "grants": ["D03"],
+          "flag": "topic_ma_hans_zhao",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "ma_visitors",
+          "npc": "mazhuren",
+          "label": "常来找老韩的人",
+          "lines": [
+            {"speaker": "mazhuren", "text": "有个姓钱的，开建材铺的，三天两头来，有时候还吵起来。我们劝过两回。", "expression": "official", "grant": "T11"},
+            {"speaker": "shenyan", "text": "为了什么吵？"},
+            {"speaker": "mazhuren", "text": "听着像钱的事。可人家屋里说话，我们也不能贴着门听。", "expression": "helpless"}
+          ],
+          "grants": ["T11"],
+          "flag": "topic_ma_visitors",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "title": "配电房 / 楼顶",
+      "background": "S10_power_room",
+      "map_description": "二访后开放的区域。配电房铁门虚掩，墙上贴着停电通知；从楼顶能望见五楼窄窗的方向。",
+      "available": false,
+      "entry": [
+        {"speaker": "", "text": "配电房的铁门虚掩着，墙上贴着停电通知。冷白灯光落在灰色配电箱上。"},
+        {"speaker": "chenjianguo", "text": "既然有人提到停电，就把记录看实在。楼顶也去一趟，看看那扇窗到底在什么位置。", "expression": "serious"}
+      ],
+      "revisit": [
+        {"speaker": "chenjianguo", "text": "22:30到23:40，整栋楼都停着。这个时间，跟登记本和王秀兰的挂钟对一对。", "expression": "stern"}
+      ],
+      "interactions": [
+        {
+          "id": "power_room",
+          "label": "配电箱记录：停电时间",
+          "x": 0.54, "y": 0.43, "w": 0.22, "h": 0.22,
+          "lines": [
+            {"speaker": "", "text": "停电记录写得清楚：22:30～23:40，整栋楼停电检修。", "grant": "E10"},
+            {"speaker": "shenyan", "text": "停电一个多小时……难怪没人看清楼上发生了什么。", "expression": "surprised"},
+            {"speaker": "chenjianguo", "text": "巧合？停电、亮不了灯、看不清人——老天爷可不会挑时候停电。", "expression": "stern"}
+          ],
+          "grants": ["E10"],
+          "flag": "checked_power_record",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "rooftop",
+          "label": "楼顶：望向五楼窄窗",
+          "x": 0.18, "y": 0.36, "w": 0.20, "h": 0.20,
+          "lines": [
+            {"speaker": "", "text": "从楼顶望下去，五楼那扇窄窗藏在楼梯转角，窗外只有黑沉沉的厂区和低矮楼群。"},
+            {"speaker": "shenyan", "text": "这个位置，楼下的人很难看清窗边。"},
+            {"speaker": "chenjianguo", "text": "嗯。站在这儿就知道，有些事不是没人看见，是根本看不见。", "expression": "grave"}
+          ],
+          "grants": [],
+          "flag": "visited_rooftop",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": [
+        {
+          "id": "chen_blackout_meaning",
+          "npc": "chenjianguo",
+          "label": "停电意味着什么",
+          "lines": [
+            {"speaker": "shenyan", "text": "停电会不会只是凑巧？"},
+            {"speaker": "chenjianguo", "text": "可能。所以它是线索，不是答案。把停电和窗台痕迹拼起来，才能说明它掩护了什么。", "expression": "neutral"}
+          ],
+          "grants": [],
+          "flag": "topic_chen_blackout_meaning",
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ]
+    },
+    {
+      "id": "S11",
+      "title": "街边小饭馆 · 对质",
+      "background": "S11_restaurant",
+      "map_description": "钱进坐在靠窗的桌边，面前一碟花生米、一瓶啤酒。陈叔先叫了两碗面，让沈砚稳住。",
+      "available": false,
+      "entry": [
+        {"speaker": "", "text": "饭馆里人声嘈杂，后厨的蒸汽模糊了玻璃。钱进正数着零钱，黑色皮包放在手边。"},
+        {"speaker": "chenjianguo", "text": "面没上，问什么？证据没凑齐就摊牌，等于教人家怎么编。先吃。", "expression": "stern"}
+      ],
+      "revisit": [
+        {"speaker": "qianjin", "text": "你们怎么还不走？我该说的都说了。", "expression": "panic"}
+      ],
+      "interactions": [
+        {
+          "id": "restaurant_noodles",
+          "label": "等面端上来",
+          "x": 0.37, "y": 0.65, "w": 0.18, "h": 0.12,
+          "lines": [
+            {"speaker": "", "text": "陈叔慢悠悠扒了两口面，才把采访本放到桌上。"},
+            {"speaker": "chenjianguo", "text": "别急，听他把谎撒圆了。", "expression": "neutral"}
+          ],
+          "grants": [],
+          "flag": "restaurant_noodles",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "restaurant_bag",
+          "label": "留意钱进手边的黑色皮包",
+          "x": 0.72, "y": 0.50, "w": 0.16, "h": 0.15,
+          "lines": [
+            {"speaker": "", "text": "钱进的皮包没有拉严，里面塞着烟盒、账单和一叠纸。他下意识把包往手边挪了挪。"},
+            {"speaker": "chenjianguo", "text": "先问人，别翻包。东西得让他自己露出来。", "expression": "stern"}
+          ],
+          "grants": [],
+          "flag": "noticed_qian_bag",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": []
+    },
+    {
+      "id": "S12",
+      "title": "报社编辑部 · 拼版面",
+      "background": "S12_layout",
+      "map_description": "深夜的拼版桌上摊着样纸、卡片、直尺和红笔。陈叔把这一版交给沈砚自己决定。",
+      "available": false,
+      "entry": [
+        {"speaker": "", "text": "深夜，编辑部只剩他们俩。桌上摊着版面样纸和一堆卡片。"},
+        {"speaker": "chenjianguo", "text": "来，拼版面。你摆的顺序，就是读者脑子里的因果。", "expression": "neutral"}
+      ],
+      "revisit": [
+        {"speaker": "chenjianguo", "text": "别急着署名。再看一眼你把谁和谁摆到了一块儿。", "expression": "stern"}
+      ],
+      "interactions": [
+        {
+          "id": "layout_red_pen",
+          "label": "拿起红笔",
+          "x": 0.61, "y": 0.68, "w": 0.14, "h": 0.10,
+          "lines": [
+            {"speaker": "chenjianguo", "text": "标题能吸引人，也能先给人定罪。笔在你手里，想清楚再落。", "expression": "serious"}
+          ],
+          "grants": [],
+          "flag": "layout_red_pen",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "layout_type_case",
+          "label": "看铅字盒里的署名",
+          "x": 0.82, "y": 0.58, "w": 0.13, "h": 0.15,
+          "lines": [
+            {"speaker": "", "text": "铅字盒里，“沈砚”两个字已经捡好。署名位在版面最底下，不显眼，却擦得很干净。"}
+          ],
+          "grants": [],
+          "flag": "saw_type_case",
+          "once": true,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": []
+    },
+    {
+      "id": "S13",
+      "title": "报社巷口 · 余波",
+      "background": "S13_alley",
+      "map_description": "三周后的黄昏，巷口墙根立着一块水暖维修纸牌。秋风卷着报纸，远处有人骑车经过。",
+      "available": false,
+      "entry": [
+        {"speaker": "", "text": "三周后，黄昏。沈砚抱着一摞样报走出报社，巷口的风卷起地上的旧报纸。"}
+      ],
+      "revisit": [
+        {"speaker": "", "text": "墙根的纸牌还在，字迹被风吹得有些模糊。"}
+      ],
+      "interactions": [
+        {
+          "id": "alley_wall",
+          "label": "看墙根的水暖维修纸牌",
+          "x": 0.30, "y": 0.63, "w": 0.18, "h": 0.15,
+          "lines": [
+            {"speaker": "", "text": "纸牌背面空白，边缘已经磨毛。有人把它翻过去，舍不得让别人看见名字。"}
+          ],
+          "grants": [],
+          "flag": "looked_at_repair_sign",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        },
+        {
+          "id": "alley_newspaper",
+          "label": "翻开怀里的样报",
+          "x": 0.67, "y": 0.58, "w": 0.17, "h": 0.14,
+          "lines": [
+            {"speaker": "", "text": "豆腐块躺在中缝，署名是“本报记者 沈砚”。那行铅字越清楚，沈砚越觉得烫手。"}
+          ],
+          "grants": [],
+          "flag": "looked_at_byline",
+          "once": false,
+          "requires": {"flags": [], "not_flags": [], "clues": [], "deductions": []}
+        }
+      ],
+      "topics": []
+    }
+  ],
+  "gate": {
+    "required": ["DED01", "DED02", "DED03", "DED04"],
+    "hints": {
+      "DED01": "想想那个酒瓶：新开的瓶盖、干净的瓶口，再问问老韩喝不喝酒。",
+      "DED02": "五楼窗台的擦痕，和照片里老韩指甲缝中的白灰，能对上什么？",
+      "DED03": "王秀兰听见的“钱”字，加上修车摊记账本，说明他们在争什么？",
+      "DED04": "把出入登记本上的 22:40、23:50，和王秀兰看见的 23:30 放在一条时间线上。"
+    }
+  },
+  "confrontation": {
+    "background": "S11_restaurant",
+    "intro": [
+      {"speaker": "", "text": "面上来了，陈叔扒了两口，才把采访本慢悠悠往桌上一放。"},
+      {"speaker": "chenjianguo", "text": "钱老板，老韩的事，节哀。", "expression": "neutral"},
+      {"speaker": "qianjin", "text": "唉，好好一个人……", "expression": "fakesmile"},
+      {"speaker": "chenjianguo", "text": "徒弟，你问。", "expression": "neutral"}
+    ],
+    "rounds": [
+      {
+        "id": "CN01",
+        "title": "第一回合 · 酒",
+        "claim": {"speaker": "qianjin", "text": "我俩昨晚喝了两盅。", "expression": "fakesmile"},
+        "correct": ["E02"],
+        "use_deduction": false,
+        "rebuttal": [
+          {"speaker": "shenyan", "text": "钱老板，老韩不喝酒，戒了八年。", "expression": "serious"},
+          {"speaker": "qianjin", "text": "戒酒的人就不能破戒？我戒烟戒了三回呢。", "expression": "fakesmile"}
+        ],
+        "success": [
+          {"speaker": "shenyan", "text": "钱老板，老韩不喝酒，戒了八年。", "expression": "serious"},
+          {"speaker": "qianjin", "text": "戒酒的人就不能破戒？我戒烟戒了三回呢。", "expression": "fakesmile"},
+          {"speaker": "shenyan", "text": "这只二锅头空瓶，瓶盖是新拧开的，瓶口干净，连嘴印都没有。", "expression": "serious"},
+          {"speaker": "shenyan", "text": "真喝酒的人，不会拧开就往身上倒。这酒是撒的。", "expression": "serious"},
+          {"speaker": "qianjin", "text": "……酒是我买的，可我怎么知道他后来喝没喝。", "expression": "panic"}
+        ],
+        "wrong": [
+          {"speaker": "qianjin", "text": "你听见了，我看见了，谁对？", "expression": "fakesmile"}
+        ],
+        "hint": "老韩戒酒八年只能证明他可能不喝，真正能戳穿“两人喝过酒”的，是酒瓶本身的痕迹。"
+      },
+      {
+        "id": "CN02",
+        "title": "第二回合 · 关系",
+        "claim": {"speaker": "qianjin", "text": "打牌的朋友，为钱拌两句嘴，稀奇吗？", "expression": "fakesmile"},
+        "correct": ["E08"],
+        "use_deduction": false,
+        "must_ask": ["ask_what_money", "ask_eight_visits"],
+        "asks": [
+          {
+            "id": "ask_what_money",
+            "label": "追问：什么钱？",
+            "lines": [
+              {"speaker": "shenyan", "text": "什么钱？"},
+              {"speaker": "qianjin", "text": "牌桌上的，几十块，值当吗？", "expression": "fakesmile"}
+            ],
+            "grants": []
+          },
+          {
+            "id": "ask_eight_visits",
+            "label": "追问：几十块，用得着上门八趟？",
+            "lines": [
+              {"speaker": "shenyan", "text": "几十块，用得着您上门八趟？", "expression": "serious"},
+              {"speaker": "", "text": "钱进手一抖，去掏烟盒，包里那叠纸滑出半张——横格纸，顶上两个字：借条。", "grant": "E08"},
+              {"speaker": "shenyan", "text": "这张借条，我能看看吗？", "expression": "surprised"},
+              {"speaker": "qianjin", "text": "……看就看，反正他也赖不掉。", "expression": "panic"}
+            ],
+            "grants": ["E08"]
+          }
+        ],
+        "premature_hint": [
+          {"speaker": "chenjianguo", "text": "他包里那张纸，你没看见？先把该问的问完。", "expression": "stern"}
+        ],
+        "success": [
+          {"speaker": "shenyan", "text": "两千，落款上个月。牌友之间写借条，还上门八趟——您昨晚不是去喝酒的，是去要账的。", "expression": "serious"},
+          {"speaker": "qianjin", "text": "欠债还钱，天经地义。我又没说不要账。", "expression": "panic"}
+        ],
+        "wrong": [
+          {"speaker": "qianjin", "text": "他到处跟人借钱，你倒来问我？我这不也等着呢。", "expression": "fakesmile"},
+          {"speaker": "", "text": "一句话把水搅浑了。陈叔轻轻敲了敲桌子，让沈砚别被带偏。"}
+        ],
+        "hint": "先连续追问“什么钱”和“为什么上门八趟”，让钱进自己露出包里的借条。"
+      },
+      {
+        "id": "CN03",
+        "title": "第三回合 · 反扑",
+        "cinematic": true,
+        "lines": [
+          {"speaker": "qianjin", "text": "我看出来了，你们怀疑我啊？记者了不起啊？我还有事——", "expression": "panic"},
+          {"speaker": "", "text": "钱进站起来抓包。沈砚慌了，看向陈叔。陈叔放下筷子，慢条斯理。"},
+          {"speaker": "chenjianguo", "text": "钱老板，面还没吃完呢，坐下。", "expression": "stern"},
+          {"speaker": "", "text": "陈叔顿了顿，目光仍落在钱进身上。"},
+          {"speaker": "chenjianguo", "text": "五楼那扇窗，窗台多窄，你知道吗？", "expression": "stern"},
+          {"speaker": "qianjin", "text": "……", "expression": "panic"},
+          {"speaker": "chenjianguo", "text": "我们又没说人是从五楼下去的。你怎么知道是五楼？", "expression": "stern"},
+          {"speaker": "", "text": "饭馆里的声音仿佛低了下去。钱进慢慢坐回板凳，抓包的手停在半空。"},
+          {"speaker": "chenjianguo", "text": "只有凶手才知道的信息，比硬怼物证管用。我故意没说楼层，等他自己露馅。", "expression": "neutral"}
+        ]
+      },
+      {
+        "id": "CN04",
+        "title": "第四回合 · 收口",
+        "claim": {"speaker": "qianjin", "text": "我没碰他，是他自己没站稳。", "expression": "panic"},
+        "correct": ["DED02"],
+        "use_deduction": true,
+        "success": [
+          {"speaker": "shenyan", "text": "窗台下有新擦痕，老韩指甲里有白灰，手背还有抓握伤。", "expression": "serious"},
+          {"speaker": "shenyan", "text": "他被人按在窗台上挣扎过。这不是一句“自己没站稳”就能盖过去的。", "expression": "serious"},
+          {"speaker": "", "text": "钱进掏烟，手抖，划了三根火柴才点着。"},
+          {"speaker": "qianjin", "text": "……要是现在说了，算自首吗？", "expression": "defeated"}
+        ],
+        "wrong": [
+          {"speaker": "qianjin", "text": "你们拿几道印子就想赖我？他自己喝多了，谁知道他怎么摔的。", "expression": "panic"}
+        ],
+        "hint": "用推论 DED02「窗边发生过搏斗」收口，而不是只递上某一件现场物证。"
+      }
+    ],
+    "confession": [
+      {"speaker": "chenjianguo", "text": "算不算，警察定。但你现在说的每句，我徒弟都记着，回头如实写——包括你刚才想跑，也包括你现在没跑。", "expression": "stern"},
+      {"speaker": "qianjin", "text": "那两千块，是我给工人发工资的钱。三角债套了我半年……我上门要了八趟，他次次哭穷。", "expression": "defeated"},
+      {"speaker": "qianjin", "text": "昨晚我在楼下小卖部提了瓶酒，想赔个笑脸，他还是那句“要钱没有要命一条”……我脑子一热，就还了一下手。", "expression": "defeated"},
+      {"speaker": "qianjin", "text": "他往后一仰，那破窗户……", "expression": "defeated"},
+      {"speaker": "", "text": "钱进说不下去，把烟摁灭在碟子里，双手抱头。"},
+      {"speaker": "qianjin", "text": "我下楼把那瓶酒倒在他旁边，瓶盖拧开，我寻思，看着像个意外。", "expression": "defeated"},
+      {"speaker": "chenjianguo", "text": "22:40进，23:50出。23:30坠楼，时间都对上了。", "expression": "grave"}
+    ],
+    "aftermath": [
+      {"speaker": "", "text": "出门，晚风一吹，沈砚腿一软。"},
+      {"speaker": "shenyan", "text": "陈叔，我刚才……腿肚子直打转。", "expression": "guilty"},
+      {"speaker": "chenjianguo", "text": "打转就对了。不打的，要么老油条，要么没良心。喝口茶。", "expression": "neutral"},
+      {"speaker": "chenjianguo", "text": "记住了——对质比的不是谁嗓门大，是谁先沉不住气。", "expression": "stern"},
+      {"speaker": "", "text": "陈叔把保温杯递过来。沈砚喝了一口，茶叶苦得发麻，手却慢慢稳住了。"}
+    ],
+    "ratings": {
+      "S": "一次没岔，出师了。",
+      "A": "还行，就是急了点。",
+      "rescue": "翻你本子第二页，想想楼道里看见的。",
+      "zero_confidence_hint": "翻你本子第二页，想想楼道里看见的。"
+    }
+  },
+  "layout": {
+    "background": "S12_layout",
+    "intro": [
+      {"speaker": "chenjianguo", "text": "读者看报跟你不一样，你读字，他扫一眼就翻篇。哪条放头条、哪张图配哪句话——你摆的顺序，就是读者脑子里的因果。", "expression": "neutral"},
+      {"speaker": "shenyan", "text": "那赵志刚被带走问话那张，放哪？", "expression": "serious"},
+      {"speaker": "chenjianguo", "text": "边角。他就是个问话对象。", "expression": "neutral"},
+      {"speaker": "", "text": "BP机响了。陈叔看了一眼，起身拿外套。"},
+      {"speaker": "chenjianguo", "text": "主编叫我上去一趟。版你自己定。我教了你一天，最后这一下，得你自己拿主意。", "expression": "neutral"},
+      {"speaker": "shenyan", "text": "万一我定错了呢？"},
+      {"speaker": "chenjianguo", "text": "看见没，署的是你的名，不是我的名。没人替你署名，就没人替你担错。", "expression": "stern"}
+    ],
+    "cards": [
+      {
+        "id": "zhao_taken",
+        "label": "赵志刚被带走问话",
+        "short": "赵志刚",
+        "kind": "zhao",
+        "desc": "赵志刚曾被警方带走问话，做完笔录后回家。他是死者对门邻居，也承认因电视声发生过口角。"
+      },
+      {
+        "id": "argument",
+        "label": "“钱、钱”的争吵",
+        "short": "争吵",
+        "kind": "testimony",
+        "desc": "王秀兰听见楼上为“钱”争吵，随后在23:30左右听到坠楼闷响。"
+      },
+      {
+        "id": "window",
+        "label": "五楼窄窗的擦痕",
+        "short": "五楼窗户",
+        "kind": "evidence",
+        "desc": "五楼窗台有新鲜擦痕，死者指甲里留有白灰，指向窗边挣扎。"
+      },
+      {
+        "id": "alcohol",
+        "label": "没有嘴印的酒瓶",
+        "short": "酒瓶",
+        "kind": "evidence",
+        "desc": "二锅头空瓶新开盖、无嘴印；老韩已戒酒八年，饮酒现场可能是事后伪装。"
+      },
+      {
+        "id": "register",
+        "label": "22:40—23:50 的登记记录",
+        "short": "出入登记",
+        "kind": "timeline",
+        "desc": "钱进22:40进入小区，23:50离开，停留时间覆盖23:30的坠楼时刻。"
+      },
+      {
+        "id": "blackout",
+        "label": "22:30—23:40 停电",
+        "short": "停电记录",
+        "kind": "timeline",
+        "desc": "案发时段整栋楼停电，楼道昏暗，五楼窗边的情况难以被目击者看清。"
+      },
+      {
+        "id": "debt",
+        "label": "两千元借条与记账本",
+        "short": "两千元",
+        "kind": "evidence",
+        "desc": "老韩的记账本写着“还钱 两千”，钱进包里的借条则证明债务关系和催债动机。"
+      }
+    ],
+    "slots": [
+      {
+        "id": "headline",
+        "label": "头条标题",
+        "x": 0.08, "y": 0.14, "w": 0.40, "h": 0.18,
+        "accepts": ["zhao_taken", "argument", "window", "alcohol", "register", "blackout", "debt"]
+      },
+      {
+        "id": "quote_left",
+        "label": "引述位 · 左",
+        "x": 0.08, "y": 0.38, "w": 0.25, "h": 0.13,
+        "accepts": ["zhao_taken", "argument", "window", "alcohol", "debt"]
+      },
+      {
+        "id": "quote_right",
+        "label": "引述位 · 右",
+        "x": 0.37, "y": 0.38, "w": 0.25, "h": 0.13,
+        "accepts": ["zhao_taken", "argument", "window", "alcohol", "debt"]
+      },
+      {
+        "id": "corner",
+        "label": "边角 · 问话对象",
+        "x": 0.72, "y": 0.16, "w": 0.20, "h": 0.18,
+        "accepts": ["zhao_taken", "argument", "window", "alcohol", "register", "blackout", "debt"]
+      },
+      {
+        "id": "timeline",
+        "label": "时间线位",
+        "x": 0.70, "y": 0.42, "w": 0.24, "h": 0.16,
+        "accepts": ["register", "blackout", "argument", "window"]
+      },
+      {
+        "id": "subtitle",
+        "label": "小标题",
+        "x": 0.08, "y": 0.57, "w": 0.54, "h": 0.10,
+        "accepts": [],
+        "allow_custom_text": true,
+        "options": [
+          {"id": "subtitle_neighbor", "text": "邻里反目？对门邻居被警方带走", "suggestive": true},
+          {"id": "subtitle_taken", "text": "对门邻居曾被带走问话，坠楼案疑云未散", "suggestive": true},
+          {"id": "subtitle_doubts", "text": "现场痕迹与时间线仍有疑点", "suggestive": false},
+          {"id": "subtitle_accident", "text": "警方初步认定醉酒意外，家属等待进一步调查", "suggestive": false}
+        ]
+      },
+      {
+        "id": "byline",
+        "label": "署名位",
+        "x": 0.08, "y": 0.73, "w": 0.35, "h": 0.08,
+        "accepts": []
+      }
+    ],
+    "subtitle_options": [
+      {"id": "subtitle_neighbor", "text": "邻里反目？对门邻居被警方带走", "suggestive": true},
+      {"id": "subtitle_taken", "text": "对门邻居曾被带走问话，坠楼案疑云未散", "suggestive": true},
+      {"id": "subtitle_doubts", "text": "现场痕迹与时间线仍有疑点", "suggestive": false},
+      {"id": "subtitle_accident", "text": "警方初步认定醉酒意外，家属等待进一步调查", "suggestive": false}
+    ],
+    "suggestive_titles": [
+      "邻里反目？对门邻居被警方带走",
+      "邻里反目？对门邻居被带走",
+      "对门邻居曾被带走问话，坠楼案疑云未散",
+      "对门邻居被警方带走，坠楼案另有隐情？",
+      "深夜争吵之后，对门邻居被带走问话"
+    ],
+    "neutral_title": "坠楼案疑点待查",
+    "neutral_titles": [
+      "坠楼案疑点待查",
+      "五号楼坠亡事件：现场痕迹与时间线待核实",
+      "警方初步结论为醉酒意外，进一步调查仍在进行"
+    ],
+    "reader_a": "对门那男的，怕是凶手吧？",
+    "reader_b": "哦，意外啊，可怜。",
+    "editor_a": "有爆点，好稿！",
+    "editor_b": "嗯……稳当。就是平了点，可惜。",
+    "signing": [
+      {"speaker": "", "text": "光标停在署名行。沈砚一个字一个字敲下：“本报记者 沈砚”。铅字特写缓缓压进版面。"},
+      {"speaker": "", "text": "沈砚凑近看那行铅字，没忍住，嘴角扬了一下。"},
+      {"speaker": "chenjianguo", "text": "署了名，就没人替你担错。回去睡吧，明天还得见报。", "expression": "grave"}
+    ]
+  },
+  "ending": {
+    "background": "S13_alley",
+    "A": [
+      {"speaker": "", "text": "三周后。沈砚抱着一摞样报出来，撞见赵志刚蹲在墙根，面前立着“水暖维修”的纸牌，背面空白，毛了边。"},
+      {"speaker": "zhaozhigang", "text": "报社的同志，跟您打听个事。老韩那案子，报上写我“被警方带走”。", "expression": "ashamed"},
+      {"speaker": "zhaozhigang", "text": "我就做了份笔录，问完话就回来了。可现在劳务市场的活，人家一打听……就摆摆手。", "expression": "evasive"},
+      {"speaker": "shenyan", "text": "……", "expression": "guilty"},
+      {"speaker": "zhaozhigang", "text": "我不告谁，真的。就想问问，那句话能不能改改？我儿子在学校，同学老问他。", "expression": "ashamed"},
+      {"speaker": "zhaozhigang", "text": "我在厂里当了十二年先进，这辈子没被人这么看过。", "expression": "sad"},
+      {"speaker": "", "text": "沈砚张了张嘴。那行铅字就在他包里的样报上，可他没敢说“是我写的”。"},
+      {"speaker": "shenyan", "text": "我……我帮您问问。", "expression": "guilty"},
+      {"speaker": "zhaozhigang", "text": "哎，谢谢同志，谢谢。", "expression": "ashamed"},
+      {"speaker": "", "text": "赵志刚重新蹲下，把纸牌翻了个面——空白朝外，舍不得让人看见名字。"},
+      {"speaker": "", "text": "编辑部。陈叔握着红笔，半天没动。"},
+      {"speaker": "shenyan", "text": "陈叔，咱们发个更正吧？", "expression": "guilty"},
+      {"speaker": "chenjianguo", "text": "能发。可一个下岗工人的更正，没版面。更正一登，等于把他名字再印一遍。", "expression": "grave"},
+      {"speaker": "chenjianguo", "text": "小沈，你今天撞见的这堵墙，有个名字，叫没办法。人家受了委屈，喊冤的地方都没有；咱们有一整版纸，却不认识他。", "expression": "stern"},
+      {"speaker": "shenyan", "text": "可我写的每一个字，都是真的。", "expression": "guilty"},
+      {"speaker": "chenjianguo", "text": "我知道。字是真的，摆一块儿，假了。这行最坑人的地方就在这儿——不用撒谎，也能冤枉人。", "expression": "stern"},
+      {"speaker": "", "text": "陈叔拉开抽屉找红笔。抽屉里压着一摞发黄的稿子，边角都起了毛。他看了一眼，把抽屉慢慢推回去，红笔也没找。"},
+      {"speaker": "", "text": "沈砚把那张报纸剪下来，对折，夹进采访本最里面一页。"},
+      {"speaker": "chenjianguo", "text": "下次署名之前，先想想墙根蹲着的那个人。", "expression": "grave"},
+      {"speaker": "", "text": "一个月后。沈砚再路过那条巷子，纸牌还立在墙根，被雨泡得发软，字迹糊成一团。人已经不在了。"},
+      {"speaker": "wangxiulan", "text": "赵志刚去了南方。走的时候，工装还是那身洗白的。", "expression": "sad"},
+      {"speaker": "shenyan", "text": "赵志刚最终离开了本市。他终究是被那篇报道逼走的；那句“是我写的”，沈砚一直没说出口。", "expression": "guilty"}
+    ],
+    "B": [
+      {"speaker": "", "text": "三周后。还是那条巷子。赵志刚的“水暖维修”纸牌立着，他蹲在旁边嗑瓜子。"},
+      {"speaker": "zhaozhigang", "text": "报社的同志，下班啊？", "expression": "neutral"},
+      {"speaker": "", "text": "见沈砚路过，赵志刚还抬手打了个招呼。沈砚松了口气，脚步都轻了。"},
+      {"speaker": "", "text": "编辑部。主编老周把报纸拍在桌上。"},
+      {"speaker": "editor", "text": "小沈，你这篇，我看了三遍，睡着两次。看看人家老刘，同一个坠楼案，人家写出个“独家”，头版。"},
+      {"speaker": "editor", "text": "你这篇呢？中缝，垫油条。"},
+      {"speaker": "shenyan", "text": "我……我查得挺细的。", "expression": "guilty"},
+      {"speaker": "editor", "text": "我没说你查得不对。我是说——没人看，再对也没用。"},
+      {"speaker": "", "text": "主编走了。陈叔端着保温杯进来，瞥了眼沈砚的脸色。"},
+      {"speaker": "chenjianguo", "text": "委屈了？", "expression": "neutral"},
+      {"speaker": "shenyan", "text": "我以为写对了就行了。", "expression": "sad"},
+      {"speaker": "chenjianguo", "text": "我年轻时候也这么想。写过一篇，一个字没敢多写——发出去，连个水花都没有。隔壁那条“对门邻居被带走”，倒上了头版。", "expression": "grave"},
+      {"speaker": "", "text": "陈叔拉开抽屉，里头压着一摞发黄的稿子。他看了一眼，又慢慢关上。"},
+      {"speaker": "shenyan", "text": "陈叔，你后悔吗？", "expression": "serious"},
+      {"speaker": "chenjianguo", "text": "后悔过。后来不后悔了。读者要的是“故事”，不是“真相”。把真相写得像故事，是本事；把故事写成真相，是本事里的本事。", "expression": "neutral"},
+      {"speaker": "chenjianguo", "text": "你今天只做到了前一半。", "expression": "stern"},
+      {"speaker": "", "text": "沈砚回到工位，把那张报纸剪下来，对折，夹进采访本最里面一页。"},
+      {"speaker": "chenjianguo", "text": "下次署名之前，先想清楚——你写的是给谁看的。", "expression": "grave"},
+      {"speaker": "", "text": "过了半个月，巷子里那块“水暖维修”的纸牌不见了。"},
+      {"speaker": "wangxiulan", "text": "赵志刚去了南方。早有人给他介绍活儿，他拖到年底才肯走。走前把工装洗得干干净净，叠在箱底。", "expression": "warm"},
+      {"speaker": "shenyan", "text": "赵志刚最终离开了本市。他没被那篇报道冤枉，可沈砚心里仍空着一块——他其实也值得一篇认真写出来的稿子，而自己终究没有写。", "expression": "guilty"}
+    ],
+    "common": [
+      {"speaker": "", "text": "收拾现场素材时，一枚旧厂徽从信封里滑出来。沈砚捡起来——背面刻着“某厂 · 1985”。"},
+      {"speaker": "shenyan", "text": "某厂……1985。", "expression": "surprised"},
+      {"speaker": "", "text": "他不认得，随手把厂徽丢进采访本夹层。镜头在厂徽上停了半秒，切走。"},
+      {"speaker": "", "text": "——序章 完——"}
+    ]
+  }
+}

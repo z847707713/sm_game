@@ -1,0 +1,390 @@
+class_name BylineState
+extends RefCounted
+
+## All mutable progress lives here. Scene scripts and UI never invent clue IDs
+## or story gates; chapter01.json owns content and this object owns save data.
+
+const SAVE_VERSION := 1
+
+var save_path := ""
+var data: Dictionary = {}
+var clues: Dictionary = {}
+var deductions: Dictionary = {}
+var flags: Dictionary = {}
+var asked: Dictionary = {}
+var layout_slots: Dictionary = {}
+var current_scene := "S01"
+var reporter_name := ""
+var confidence := 3
+var mistakes := 0
+var hints_used := 0
+var rescued := false
+var confrontation_round := 0
+var confrontation_done := false
+var signed := false
+var branch := ""
+var ending_done := false
+var play_seconds := 0.0
+
+
+func _init() -> void:
+	if OS.has_feature("editor"):
+		save_path = ProjectSettings.globalize_path("res://builds/saves/chapter01.json")
+	else:
+		save_path = OS.get_executable_path().get_base_dir().path_join("saves/chapter01.json")
+	var file := FileAccess.open("res://data/chapter01.json", FileAccess.READ)
+	if file == null:
+		push_error("无法读取 res://data/chapter01.json")
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY:
+		push_error("chapter01.json 不是合法 JSON 对象")
+		return
+	data = parsed
+	reset_progress()
+
+
+func reset_progress() -> void:
+	clues.clear()
+	deductions.clear()
+	flags.clear()
+	asked.clear()
+	layout_slots.clear()
+	current_scene = "S01"
+	reporter_name = ""
+	confidence = 3
+	mistakes = 0
+	hints_used = 0
+	rescued = false
+	confrontation_round = 0
+	confrontation_done = false
+	signed = false
+	branch = ""
+	ending_done = false
+	play_seconds = 0.0
+
+
+func clue_def(clue_id: String) -> Dictionary:
+	for clue in data.get("clues", []):
+		if clue.get("id", "") == clue_id:
+			return clue
+	return {}
+
+
+func deduction_def(deduction_id: String) -> Dictionary:
+	for deduction in data.get("deductions", []):
+		if deduction.get("id", "") == deduction_id:
+			return deduction
+	return {}
+
+
+func scene_def(scene_id: String) -> Dictionary:
+	for scene in data.get("scenes", []):
+		if scene.get("id", "") == scene_id:
+			return scene
+	return {}
+
+
+func character_def(character_id: String) -> Dictionary:
+	return data.get("characters", {}).get(character_id, {})
+
+
+func grant_clue(clue_id: String) -> bool:
+	if clue_id.is_empty() or clues.has(clue_id):
+		return false
+	if clue_def(clue_id).is_empty():
+		push_warning("剧本授予了未定义线索：%s" % clue_id)
+		return false
+	clues[clue_id] = true
+	return true
+
+
+func grant_all(ids: Array) -> Array:
+	var newly: Array = []
+	for raw_id in ids:
+		var clue_id := str(raw_id)
+		if grant_clue(clue_id):
+			newly.append(clue_id)
+	return newly
+
+
+func has_clue(clue_id: String) -> bool:
+	return clues.has(clue_id)
+
+
+func has_deduction(deduction_id: String) -> bool:
+	return deductions.has(deduction_id)
+
+
+func set_flag(flag: String, value: bool = true) -> void:
+	if not flag.is_empty():
+		flags[flag] = value
+
+
+func require_flags(values: Array) -> bool:
+	for value in values:
+		if not bool(flags.get(str(value), false)):
+			return false
+	return true
+
+
+func requirements_met(requirements: Dictionary) -> bool:
+	if requirements.is_empty():
+		return true
+	for value in requirements.get("flags", []):
+		if not bool(flags.get(str(value), false)):
+			return false
+	for value in requirements.get("not_flags", []):
+		if bool(flags.get(str(value), false)):
+			return false
+	for value in requirements.get("clues", []):
+		if not has_clue(str(value)):
+			return false
+	for value in requirements.get("deductions", []):
+		if not has_deduction(str(value)):
+			return false
+	return true
+
+
+func requirement_hint(requirements: Dictionary) -> String:
+	if requirements.is_empty():
+		return ""
+	for value in requirements.get("flags", []):
+		if not bool(flags.get(str(value), false)):
+			return "需要先完成相关对话或调查：%s" % str(value)
+	for value in requirements.get("clues", []):
+		if not has_clue(str(value)):
+			var clue := clue_def(str(value))
+			return "还缺少：%s" % clue.get("name", str(value))
+	for value in requirements.get("deductions", []):
+		if not has_deduction(str(value)):
+			var deduction := deduction_def(str(value))
+			return "还未推导出：%s" % deduction.get("result", str(value))
+	return "现在还不能进行这项调查。"
+
+
+func action_is_done(action: Dictionary) -> bool:
+	var flag := str(action.get("flag", ""))
+	return not flag.is_empty() and bool(flags.get(flag, false))
+
+
+func combine_clues(first_id: String, second_id: String) -> Dictionary:
+	if first_id == second_id:
+		return {}
+	for deduction in data.get("deductions", []):
+		var inputs: Array = deduction.get("inputs", [])
+		if inputs.size() != 2:
+			continue
+		if (str(inputs[0]) == first_id and str(inputs[1]) == second_id) \
+				or (str(inputs[0]) == second_id and str(inputs[1]) == first_id):
+			deductions[deduction["id"]] = true
+			return deduction
+	return {}
+
+
+func missing_gate() -> Array:
+	var missing: Array = []
+	for deduction_id in data.get("gate", {}).get("required", []):
+		if not has_deduction(str(deduction_id)):
+			missing.append(str(deduction_id))
+	return missing
+
+
+func gate_ready() -> bool:
+	return missing_gate().is_empty()
+
+
+func second_visit_unlocked() -> bool:
+	return has_clue("E03") and has_clue("E05") and (has_clue("T08") or has_clue("E07"))
+
+
+func scene_unlocked(scene_id: String) -> bool:
+	match scene_id:
+		"S01":
+			return require_flags(["visited_S01"])
+		"S10":
+			return second_visit_unlocked()
+		"S11":
+			return true
+		"S12":
+			return confrontation_done
+		"S13":
+			return signed
+		_:
+			return scene_def(scene_id).has("id")
+
+
+func scene_lock_hint(scene_id: String) -> String:
+	if scene_id == "S10":
+		return "先查到五楼窗台、死者手部的线索，以及当晚目击或出入记录。"
+	if scene_id == "S12":
+		return "先完成小饭馆对质。"
+	if scene_id == "S13":
+		return "完成拼版并签发报道。"
+	return "暂未开放。"
+
+
+func available_map_scenes() -> Array:
+	var result: Array = []
+	for scene in data.get("scenes", []):
+		var scene_id := str(scene.get("id", ""))
+		if scene_id.begins_with("S0") and scene_id != "S01" or scene_id in ["S10", "S11", "S12", "S13"]:
+			result.append(scene)
+	return result
+
+
+func register_mistake() -> void:
+	mistakes += 1
+	confidence = maxi(0, confidence - 1)
+
+
+func rescue_if_needed() -> bool:
+	if confidence > 0:
+		return false
+	rescued = true
+	hints_used += 1
+	confidence = 1
+	return true
+
+
+func confrontation_grade() -> String:
+	if mistakes == 0:
+		return "S"
+	if mistakes <= 2:
+		return "A"
+	return "B"
+
+
+func evaluate_layout() -> String:
+	if not branch.is_empty():
+		return branch
+	var zhao_slots: Array = []
+	var argument_slots: Array = []
+	for slot_id in layout_slots:
+		var card_id := str(layout_slots[slot_id])
+		if card_id == "zhao_taken":
+			zhao_slots.append(str(slot_id))
+		elif card_id == "argument":
+			argument_slots.append(str(slot_id))
+	var headline := str(layout_slots.get("headline", ""))
+	if headline == "zhao_taken":
+		return "A"
+	if not zhao_slots.is_empty() and not argument_slots.is_empty():
+		for zhao_slot in zhao_slots:
+			for argument_slot in argument_slots:
+				if slots_are_adjacent(zhao_slot, argument_slot):
+					return "A"
+	var subtitle := str(flags.get("selected_subtitle", ""))
+	var layout_data: Dictionary = data.get("layout", {})
+	for option in layout_data.get("subtitle_options", []):
+		if subtitle in [str(option.get("id", "")), str(option.get("text", ""))] \
+				and bool(option.get("suggestive", false)):
+			return "A"
+	for title in layout_data.get("suggestive_titles", []):
+		if subtitle == str(title):
+			return "A"
+	return "B"
+
+
+func slots_are_adjacent(first: String, second: String) -> bool:
+	if first == second:
+		return false
+	var pair := [first, second]
+	pair.sort()
+	var adjacent_pairs := [
+		["quote_left", "quote_right"],
+		["headline", "quote_left"],
+		["headline", "quote_right"],
+		["headline", "argument"],
+	]
+	for candidate in adjacent_pairs:
+		candidate.sort()
+		if pair == candidate:
+			return true
+	# Data-defined slot positions also count when their rectangles touch.
+	var layout: Dictionary = data.get("layout", {})
+	var first_rect := slot_rect(layout, first)
+	var second_rect := slot_rect(layout, second)
+	if first_rect.has("x") and second_rect.has("x"):
+		var a := Rect2(float(first_rect.x), float(first_rect.y), float(first_rect.w), float(first_rect.h))
+		var b := Rect2(float(second_rect.x), float(second_rect.y), float(second_rect.w), float(second_rect.h))
+		return a.grow(0.025).intersects(b)
+	return false
+
+
+func slot_rect(layout: Dictionary, slot_id: String) -> Dictionary:
+	for slot in layout.get("slots", []):
+		if slot.get("id", "") == slot_id:
+			return slot
+	return {}
+
+
+func save_game() -> bool:
+	var payload := {
+		"version": SAVE_VERSION,
+		"clues": clues.keys(),
+		"deductions": deductions.keys(),
+		"flags": flags,
+		"asked": asked,
+		"layout_slots": layout_slots,
+		"current_scene": current_scene,
+		"reporter_name": reporter_name,
+		"confidence": confidence,
+		"mistakes": mistakes,
+		"hints_used": hints_used,
+		"rescued": rescued,
+		"confrontation_round": confrontation_round,
+		"confrontation_done": confrontation_done,
+		"signed": signed,
+		"branch": branch,
+		"ending_done": ending_done,
+		"play_seconds": play_seconds,
+	}
+	DirAccess.make_dir_recursive_absolute(save_path.get_base_dir())
+	var file := FileAccess.open(save_path, FileAccess.WRITE)
+	if file == null:
+		push_error("存档写入失败：%s" % FileAccess.get_open_error())
+		return false
+	file.store_string(JSON.stringify(payload, "  "))
+	return true
+
+
+func has_save() -> bool:
+	return FileAccess.file_exists(save_path)
+
+
+func load_game() -> bool:
+	if not has_save():
+		return false
+	var file := FileAccess.open(save_path, FileAccess.READ)
+	if file == null:
+		return false
+	var parsed = JSON.parse_string(file.get_as_text())
+	if typeof(parsed) != TYPE_DICTIONARY or int(parsed.get("version", 0)) != SAVE_VERSION:
+		return false
+	reset_progress()
+	for clue_id in parsed.get("clues", []):
+		if not clue_def(str(clue_id)).is_empty():
+			clues[str(clue_id)] = true
+	for deduction_id in parsed.get("deductions", []):
+		if not deduction_def(str(deduction_id)).is_empty():
+			deductions[str(deduction_id)] = true
+	for key in parsed.get("flags", {}):
+		flags[str(key)] = parsed["flags"][key]
+	for key in parsed.get("asked", {}):
+		asked[str(key)] = parsed["asked"][key]
+	for key in parsed.get("layout_slots", {}):
+		layout_slots[str(key)] = str(parsed["layout_slots"][key])
+	current_scene = str(parsed.get("current_scene", "S02"))
+	reporter_name = str(parsed.get("reporter_name", ""))
+	confidence = int(parsed.get("confidence", 3))
+	mistakes = int(parsed.get("mistakes", 0))
+	hints_used = int(parsed.get("hints_used", 0))
+	rescued = bool(parsed.get("rescued", false))
+	confrontation_round = int(parsed.get("confrontation_round", 0))
+	confrontation_done = bool(parsed.get("confrontation_done", false))
+	signed = bool(parsed.get("signed", false))
+	branch = str(parsed.get("branch", ""))
+	ending_done = bool(parsed.get("ending_done", false))
+	play_seconds = float(parsed.get("play_seconds", 0.0))
+	return true

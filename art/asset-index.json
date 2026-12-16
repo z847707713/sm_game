@@ -1,0 +1,731 @@
+{
+  "generated_at": "2026-12-16T03:07:19.792293+00:00",
+  "models": [
+    "doubao-seedream-5.0-pro"
+  ],
+  "counts": {
+    "total": 81,
+    "ready": 33,
+    "missing": 48,
+    "invalid": 0
+  },
+  "assets": [
+    {
+      "id": "shenyan_00_neutral",
+      "category": "characters",
+      "subject": "沈砚，22岁男实习记者，身形清瘦，短发，穿略显宽大的深灰夹克、旧衬衫和长裤，挎帆布采访包，手拿小采访本和笔，神情认真好奇，带一点新人的拘谨。",
+      "status": "ready",
+      "source": "source/characters/shenyan_00_neutral.png",
+      "thumb": "preview/characters/shenyan_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7193204,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "chenjianguo_00_neutral",
+      "category": "characters",
+      "subject": "陈建国（陈叔），48岁男老记者，微胖，鬓角略白，穿旧深色夹克和毛衣，一手端掉漆搪瓷保温杯，另一手夹烟，眼神老练，带调侃和威严。",
+      "status": "ready",
+      "source": "source/characters/chenjianguo_00_neutral.png",
+      "thumb": "preview/characters/chenjianguo_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7613777,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "hanchanggui_00_neutral",
+      "category": "characters",
+      "subject": "韩长贵（老韩），58岁男性下岗工人兼修车匠，瘦削驼背，脸上皱纹深，穿洗得发白的蓝色旧工装，袖口有油污，手指粗糙，神情愁苦老实，不要血腥。",
+      "status": "ready",
+      "source": "source/characters/hanchanggui_00_neutral.png",
+      "thumb": "preview/characters/hanchanggui_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7175910,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "liubaoan_00_neutral",
+      "category": "characters",
+      "subject": "刘保安，55岁男小区门卫，中等身材微驼，穿旧保安棉大衣和棉帽，手拿手电筒和卷边登记本，表情爱搭讪又怕担责。",
+      "status": "ready",
+      "source": "source/characters/liubaoan_00_neutral.png",
+      "thumb": "preview/characters/liubaoan_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7629316,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "wangxiulan_00_neutral",
+      "category": "characters",
+      "subject": "王秀兰，50岁女楼下居民，微胖，短卷发，穿暗色棉袄并系围裙，套着袖套，手里端着择菜的搪瓷盆，神情热心肠。",
+      "status": "ready",
+      "source": "source/characters/wangxiulan_00_neutral.png",
+      "thumb": "preview/characters/wangxiulan_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7437054,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "zhaozhigang_00_neutral",
+      "category": "characters",
+      "subject": "赵志刚，35岁男下岗工人，肩背僵硬，穿洗得发白的工装，头发凌乱，眼神躲闪，拿着空白的水暖维修纸牌，神情窘迫而警觉。",
+      "status": "ready",
+      "source": "source/characters/zhaozhigang_00_neutral.png",
+      "thumb": "preview/characters/zhaozhigang_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7456497,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "zhangjie_00_neutral",
+      "category": "characters",
+      "subject": "张姐，40岁左右女小卖部老板娘，利落烫发，穿花色棉袄和围裙，手里抓着一把瓜子，身体微前倾，表情健谈又神秘。",
+      "status": "ready",
+      "source": "source/characters/zhangjie_00_neutral.png",
+      "thumb": "preview/characters/zhangjie_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7881291,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "laoli_00_neutral",
+      "category": "characters",
+      "subject": "老李，60岁男修车匠，精瘦，戴老花镜，穿油污厚重的旧围裙和袖套，手拿补胎锉刀，手指粗糙，表情沉默叹气。",
+      "status": "ready",
+      "source": "source/characters/laoli_00_neutral.png",
+      "thumb": "preview/characters/laoli_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7549569,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "mazhuren_00_neutral",
+      "category": "characters",
+      "subject": "马主任，50岁女居委会主任，端正微胖，穿深色外套，戴老花镜，腋下夹着档案夹，表情打官腔但保留人情味。",
+      "status": "ready",
+      "source": "source/characters/mazhuren_00_neutral.png",
+      "thumb": "preview/characters/mazhuren_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 6793638,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "qianjin_00_neutral",
+      "category": "characters",
+      "subject": "钱进，52岁男建材老板，矮胖，穿皮夹克和衬衫，夹着黑色皮包，手指戴一枚朴素金戒指，拿烟，表情假笑、眼神精明。",
+      "status": "ready",
+      "source": "source/characters/qianjin_00_neutral.png",
+      "thumb": "preview/characters/qianjin_00_neutral.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7269182,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S01_newsroom",
+      "category": "backgrounds",
+      "subject": "傍晚的晚报社编辑部：老旧办公桌、堆积的报纸和稿纸、CRT显示器、传真机、铁皮文件柜、暖黄日光灯、百叶窗，窗外灰蓝色老城轮廓。",
+      "status": "ready",
+      "source": "source/backgrounds/S01_newsroom.png",
+      "thumb": "preview/backgrounds/S01_newsroom.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7472896,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S02_gate",
+      "category": "backgrounds",
+      "subject": "夜晚的老旧厂家属院大门：生锈铁门、狭小门卫室、昏黄门灯、墙上旧奖状和公告栏、伸缩栏杆、远处单元楼黑洞洞的窗户，潮湿地面反光。",
+      "status": "ready",
+      "source": "source/backgrounds/S02_gate.png",
+      "thumb": "preview/backgrounds/S02_gate.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7399271,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S03_courtyard",
+      "category": "backgrounds",
+      "subject": "夜晚居民楼下的坠楼现场：警戒线、地面粉笔人形、旧垃圾桶、斑驳墙根和脱落墙皮、花坛、五层老楼仰视的压迫轮廓，无尸体无血腥。",
+      "status": "ready",
+      "source": "source/backgrounds/S03_courtyard.png",
+      "thumb": "preview/backgrounds/S03_courtyard.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7595682,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S04_stairwell",
+      "category": "backgrounds",
+      "subject": "夜晚五层老楼楼道内部：斑驳水泥墙、铁扶手、楼梯转角、老式电表箱、忽明忽暗的声控灯，五楼尽头一扇窄窗，窗外漆黑，纵深感强。",
+      "status": "ready",
+      "source": "source/backgrounds/S04_stairwell.png",
+      "thumb": "preview/backgrounds/S04_stairwell.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 5720581,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S05_wang_home",
+      "category": "backgrounds",
+      "subject": "夜晚一楼居民家：暖白白炽灯、旧布沙发、折叠餐桌、搪瓷杯、择菜盆、老式电视柜和CRT电视，窗花与旧日历，拥挤但整洁，生活气息。",
+      "status": "ready",
+      "source": "source/backgrounds/S05_wang_home.png",
+      "thumb": "preview/backgrounds/S05_wang_home.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7403300,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S06_zhao_door",
+      "category": "backgrounds",
+      "subject": "夜晚五楼对门住户门口：掉漆的绿色铁门、门缝灯光、门口鞋垫和旧鞋、墙面小广告残痕、昏暗楼道与一旁楼梯扶手，气氛克制不恐怖。",
+      "status": "ready",
+      "source": "source/backgrounds/S06_zhao_door.png",
+      "thumb": "preview/backgrounds/S06_zhao_door.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 6427102,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S07_shop",
+      "category": "backgrounds",
+      "subject": "夜晚小区内的小杂货店：玻璃柜台、摆满烟酒零食和日用品的木货架、公用电话、瓜子罐、旧冰柜、柜台后的暖灯，门外是夜色。",
+      "status": "ready",
+      "source": "source/backgrounds/S07_shop.png",
+      "thumb": "preview/backgrounds/S07_shop.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7010777,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S08_bike_shed",
+      "category": "backgrounds",
+      "subject": "夜晚旧居民楼旁的自行车棚与修车摊：生锈铁皮雨棚、几辆二八自行车、挂着的内胎、工具箱、打气筒、补胎盆和小马扎，一盏昏暗工作灯。",
+      "status": "ready",
+      "source": "source/backgrounds/S08_bike_shed.png",
+      "thumb": "preview/backgrounds/S08_bike_shed.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7232470,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S09_committee",
+      "category": "backgrounds",
+      "subject": "夜晚的居委会办公室：老旧办公桌、成堆档案盒和登记表、铁皮文件柜、热水瓶、木椅、墙上的拆迁通知和公告栏，绿色墙裙，日光灯冷清。",
+      "status": "ready",
+      "source": "source/backgrounds/S09_committee.png",
+      "thumb": "preview/backgrounds/S09_committee.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7352330,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S10_power_room",
+      "category": "backgrounds",
+      "subject": "夜晚老旧小区配电房：半开的铁门、灰色配电箱、闸刀和电表、墙上的停电通知、裸露电线、水泥地，一束冷白灯光，克制不恐怖。",
+      "status": "ready",
+      "source": "source/backgrounds/S10_power_room.png",
+      "thumb": "preview/backgrounds/S10_power_room.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7562268,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S10_rooftop",
+      "category": "backgrounds",
+      "subject": "夜晚老居民楼楼顶：水泥平台、晾衣绳、旧水箱、远处工业城市烟囱和低矮楼群，五楼窄窗的方向感，深蓝墨色天空与牛皮纸色云，无人物。",
+      "status": "ready",
+      "source": "source/backgrounds/S10_rooftop.png",
+      "thumb": "preview/backgrounds/S10_rooftop.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7188262,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S11_restaurant",
+      "category": "backgrounds",
+      "subject": "夜晚街边小饭馆：油腻木桌、长条凳、一碟花生米、啤酒瓶和玻璃杯、后厨蒸汽与暖灯、墙上旧菜单黑板、门边塑料门帘，生活气息浓。",
+      "status": "ready",
+      "source": "source/backgrounds/S11_restaurant.png",
+      "thumb": "preview/backgrounds/S11_restaurant.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7054424,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S12_layout",
+      "category": "backgrounds",
+      "subject": "深夜报社拼版桌：宽大桌面上摊开的报纸版面样纸、卡片、直尺、红笔、浆糊、铅字盒、台灯和搪瓷杯，背景是虚化的编辑部文件柜。",
+      "status": "ready",
+      "source": "source/backgrounds/S12_layout.png",
+      "thumb": "preview/backgrounds/S12_layout.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 8219635,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "S13_alley",
+      "category": "backgrounds",
+      "subject": "三周后黄昏的报社后巷：斑驳砖墙、墙根阴影、旧水暖维修纸牌、远处街道和骑自行车的人剪影、秋风卷起报纸，气氛克制怅然，无清晰人物面部。",
+      "status": "ready",
+      "source": "source/backgrounds/S13_alley.png",
+      "thumb": "preview/backgrounds/S13_alley.jpg",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 7644972,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "shenyan_01_serious",
+      "category": "characters",
+      "subject": "认真专注，眉头微蹙，握紧采访本，正在追问。",
+      "status": "ready",
+      "source": "source/characters/shenyan_01_serious.png",
+      "thumb": "preview/characters/shenyan_01_serious.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7582544,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "shenyan_02_surprised",
+      "category": "characters",
+      "subject": "惊讶错愕，眼睛睁大，身体微微后仰，采访本停在半空。",
+      "status": "ready",
+      "source": "source/characters/shenyan_02_surprised.png",
+      "thumb": "preview/characters/shenyan_02_surprised.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7699125,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "shenyan_03_guilty",
+      "category": "characters",
+      "subject": "愧疚低落，眼神避开镜头，肩膀下沉，把采访本抱在胸前。",
+      "status": "ready",
+      "source": "source/characters/shenyan_03_guilty.png",
+      "thumb": "preview/characters/shenyan_03_guilty.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7360911,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "chenjianguo_01_joking",
+      "category": "characters",
+      "subject": "调侃轻笑，眼角皱纹收起，端着保温杯，神态松弛。",
+      "status": "ready",
+      "source": "source/characters/chenjianguo_01_joking.png",
+      "thumb": "preview/characters/chenjianguo_01_joking.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7753138,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "chenjianguo_02_stern",
+      "category": "characters",
+      "subject": "严肃锐利，眉头压低，夹烟的手停住，目光直视前方。",
+      "status": "ready",
+      "source": "source/characters/chenjianguo_02_stern.png",
+      "thumb": "preview/characters/chenjianguo_02_stern.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7623143,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "chenjianguo_03_grave",
+      "category": "characters",
+      "subject": "沉重惋惜，眼神下垂，嘴角紧绷，保温杯握得很紧。",
+      "status": "ready",
+      "source": "source/characters/chenjianguo_03_grave.png",
+      "thumb": "preview/characters/chenjianguo_03_grave.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7715111,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "hanchanggui_01_sad",
+      "category": "characters",
+      "subject": "愁苦悲伤，眼眶微红，低头看着自己粗糙的手。",
+      "status": "ready",
+      "source": "source/characters/hanchanggui_01_sad.png",
+      "thumb": "preview/characters/hanchanggui_01_sad.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7557796,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "hanchanggui_02_anxious",
+      "category": "characters",
+      "subject": "焦急为难，眉头紧锁，双手不知所措地搓着衣角。",
+      "status": "ready",
+      "source": "source/characters/hanchanggui_02_anxious.png",
+      "thumb": "preview/characters/hanchanggui_02_anxious.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7420167,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "liubaoan_01_nervous",
+      "category": "characters",
+      "subject": "紧张心虚，眼神躲闪，缩着脖子，把手电筒攥紧。",
+      "status": "ready",
+      "source": "source/characters/liubaoan_01_nervous.png",
+      "thumb": "preview/characters/liubaoan_01_nervous.jpg",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 7938352,
+      "aspect_ok": true,
+      "aspect_warning": null
+    },
+    {
+      "id": "liubaoan_02_apologetic",
+      "category": "characters",
+      "subject": "赔笑抱歉，嘴角僵硬地上扬，微微耸肩。",
+      "status": "missing"
+    },
+    {
+      "id": "wangxiulan_01_warm",
+      "category": "characters",
+      "subject": "热心亲切，爽朗地笑，身体前倾，像在招呼邻居。",
+      "status": "missing"
+    },
+    {
+      "id": "wangxiulan_02_sad",
+      "category": "characters",
+      "subject": "悲伤惋惜，眼圈通红，用围裙角擦眼泪。",
+      "status": "missing"
+    },
+    {
+      "id": "zhaozhigang_01_evasive",
+      "category": "characters",
+      "subject": "躲闪戒备，目光飘向一旁，手扶着门缝，身体准备后退。",
+      "status": "missing"
+    },
+    {
+      "id": "zhaozhigang_02_angry",
+      "category": "characters",
+      "subject": "恼怒委屈，脸涨红，脖颈绷紧，双拳握紧。",
+      "status": "missing"
+    },
+    {
+      "id": "zhaozhigang_03_ashamed",
+      "category": "characters",
+      "subject": "窘迫羞愧，低下头，嘴角勉强抿着，手里的纸牌垂下。",
+      "status": "missing"
+    },
+    {
+      "id": "zhangjie_01_chatty",
+      "category": "characters",
+      "subject": "健谈兴奋，眉飞色舞，一只手比划着，另一只手抓瓜子。",
+      "status": "missing"
+    },
+    {
+      "id": "zhangjie_02_mysterious",
+      "category": "characters",
+      "subject": "神秘兮兮，压低声音，凑近镜头，手挡在嘴边。",
+      "status": "missing"
+    },
+    {
+      "id": "laoli_01_sigh",
+      "category": "characters",
+      "subject": "无奈叹气，摘下老花镜，低头摇头。",
+      "status": "missing"
+    },
+    {
+      "id": "laoli_02_cautious",
+      "category": "characters",
+      "subject": "谨慎迟疑，抬眼打量四周，压低声音说话。",
+      "status": "missing"
+    },
+    {
+      "id": "mazhuren_01_official",
+      "category": "characters",
+      "subject": "打官腔，表情公式化，扶了扶老花镜，抱紧档案夹。",
+      "status": "missing"
+    },
+    {
+      "id": "mazhuren_02_helpless",
+      "category": "characters",
+      "subject": "为难同情，眉头轻皱，嘴角放松，像终于说了实话。",
+      "status": "missing"
+    },
+    {
+      "id": "qianjin_01_fakesmile",
+      "category": "characters",
+      "subject": "热情假笑，嘴角上扬但眼神冷静，递烟的动作圆滑。",
+      "status": "missing"
+    },
+    {
+      "id": "qianjin_02_panic",
+      "category": "characters",
+      "subject": "慌乱戒备，笑容消失，眼神急转，手不自觉抓住皮包。",
+      "status": "missing"
+    },
+    {
+      "id": "qianjin_03_defeated",
+      "category": "characters",
+      "subject": "颓然认输，肩膀垮下，双手抱头，香烟夹在指间快要熄灭。",
+      "status": "missing"
+    },
+    {
+      "id": "E01_plastic_rope",
+      "category": "clues",
+      "subject": "半截旧塑料绳，断口凌乱，盘在地上，旁边有少量墙灰，不表现外人。",
+      "status": "missing"
+    },
+    {
+      "id": "E02_liquor_bottle",
+      "category": "clues",
+      "subject": "一只二锅头样式的空白酒瓶，新金属瓶盖单独放在旁边，瓶口干净，无可读商标文字。",
+      "status": "missing"
+    },
+    {
+      "id": "E03_window_scratches",
+      "category": "clues",
+      "subject": "老旧五楼窄窗台，石质表面有几道新鲜抓擦痕和蹬蹭灰印，一旁是生锈窗框。",
+      "status": "missing"
+    },
+    {
+      "id": "E04_wall_plaster",
+      "category": "clues",
+      "subject": "老旧墙根，墙皮有一片新鲜脱落，露出灰白底子，碎墙皮落在地面。",
+      "status": "missing"
+    },
+    {
+      "id": "E05_fingernail_lime",
+      "category": "clues",
+      "subject": "死者双手的法医物证照片式剪影，指甲缝里有灰白墙灰，只表现手部，无血腥，无尸体。",
+      "status": "missing"
+    },
+    {
+      "id": "E06_hand_scratches",
+      "category": "clues",
+      "subject": "一双有抓握伤的手的局部物证视图，手背有几道划痕，风格化剪影，无血腥。",
+      "status": "missing"
+    },
+    {
+      "id": "E07_visitor_register",
+      "category": "clues",
+      "subject": "一本卷边的小区出入登记本，翻开的空白表格页和一支圆珠笔，表格线不含可读文字，旁边有手电筒。",
+      "status": "missing"
+    },
+    {
+      "id": "E08_iou",
+      "category": "clues",
+      "subject": "一张从黑色皮包里露出半截的横格借条，纸张皱褶，只有模糊横格线而没有可读文字，旁边露出两叠钞票的轮廓。",
+      "status": "missing"
+    },
+    {
+      "id": "E09_factory_badge",
+      "category": "clues",
+      "subject": "一枚老旧圆形工厂徽章，别针和磨损珐琅清晰，中央只有抽象齿轮图案，没有文字和年份。",
+      "status": "missing"
+    },
+    {
+      "id": "E10_power_outage",
+      "category": "clues",
+      "subject": "配电房墙上的停电记录夹和老式电闸，记录纸只有空白表格线，旁边有保险丝和手电筒。",
+      "status": "missing"
+    },
+    {
+      "id": "E11_repair_ledger",
+      "category": "clues",
+      "subject": "修车摊工具箱里的旧记账本，铅笔压在纸页上，纸上只有抽象横线和代表欠款的圆圈标记，没有可读数字，旁边有扳手。",
+      "status": "missing"
+    },
+    {
+      "id": "T01_eight_years_sober",
+      "category": "clues",
+      "subject": "一只被推远的酒杯和一杯热茶并排，茶杯冒着热气，背景有家庭照片框的抽象轮廓，象征戒酒八年，无可读文字。",
+      "status": "missing"
+    },
+    {
+      "id": "T02_money_argument",
+      "category": "clues",
+      "subject": "楼道里两扇门之间的阴影，一只手重重拍在桌上的抽象剪影，桌上有散落钞票，气氛像争吵，不出现清晰人脸。",
+      "status": "missing"
+    },
+    {
+      "id": "T03_son_away",
+      "category": "clues",
+      "subject": "一封外地寄来的家信和一张南方城市工厂的简略剪影照片，信封无可读地址，旁边是老人的旧工作服。",
+      "status": "missing"
+    },
+    {
+      "id": "T04_police_accident",
+      "category": "clues",
+      "subject": "一份盖着圆形印章的初步调查档案夹，旁边放着警用手电筒和卷尺，纸面只有模糊线条，无可读结论。",
+      "status": "missing"
+    },
+    {
+      "id": "T05_broken_window",
+      "category": "clues",
+      "subject": "一扇生锈的楼道窄窗，窗扣断裂，旁边是半年未修的报修单和螺丝刀，纸张没有可读文字。",
+      "status": "missing"
+    },
+    {
+      "id": "T06_knocked_twice",
+      "category": "clues",
+      "subject": "老旧绿色防盗门上的两只敲门手套剪影，门只开一条缝，光影克制，不表现打斗。",
+      "status": "missing"
+    },
+    {
+      "id": "T07_laid_off",
+      "category": "clues",
+      "subject": "一件洗得发白的工装整齐叠放，上面压着劳务市场的空白求职纸牌和一顶旧帽子，纸牌无文字。",
+      "status": "missing"
+    },
+    {
+      "id": "T08_middle_man_upstairs",
+      "category": "clues",
+      "subject": "小卖部柜台前一个夹黑色皮包的中年男人背影，正接过一瓶白酒，门外是楼道夜色，不露正脸。",
+      "status": "missing"
+    },
+    {
+      "id": "T09_never_drinks",
+      "category": "clues",
+      "subject": "小店柜台上，一只手把白酒瓶推远，另一只手拿着香烟，旁边有一杯茶，象征滴酒不沾。",
+      "status": "missing"
+    },
+    {
+      "id": "T10_scraping_money",
+      "category": "clues",
+      "subject": "旧铁盒里的零钱、几张钞票和一本债务记录，旁边是修车工具，表现四处凑钱，无可读数字。",
+      "status": "missing"
+    },
+    {
+      "id": "T11_creditor_visits",
+      "category": "clues",
+      "subject": "居委会桌上的访客登记和两个茶杯，窗外一个夹皮包的男人背影，墙上有抽象公告栏，无可读文字。",
+      "status": "missing"
+    },
+    {
+      "id": "D01_police_conclusion",
+      "category": "clues",
+      "subject": "一份派出所初步结论档案、现场照片和印章，档案上只有不可读的横线与抽象印章，构图冷静纪实。",
+      "status": "missing"
+    },
+    {
+      "id": "D02_repair_requests",
+      "category": "clues",
+      "subject": "一叠报修单用夹子夹着，最上面是断窗扣的小图，旁边有日期抽屉的抽象格子，所有纸张无文字。",
+      "status": "missing"
+    },
+    {
+      "id": "D03_layoff_list",
+      "category": "clues",
+      "subject": "一张下岗名单档案纸和两枚厂徽，纸上只有一排排抽象标记，无可读姓名，旁边放着旧工装。",
+      "status": "missing"
+    },
+    {
+      "id": "DED01_disguised_alcohol",
+      "category": "deductions",
+      "subject": "一只新开盖且没有嘴印的酒瓶，与一杯被推开的茶之间由暗红细线连接，酒瓶上方有伪装面具的抽象剪影，表达饮酒现场是伪造。",
+      "status": "missing"
+    },
+    {
+      "id": "DED02_struggle_window",
+      "category": "deductions",
+      "subject": "窗台擦痕、指甲里的白灰和一双抓握的手，由暗红细线汇集到一扇窄窗前，表达窗边发生过搏斗。",
+      "status": "missing"
+    },
+    {
+      "id": "DED03_debt_argument",
+      "category": "deductions",
+      "subject": "写满抽象账目的记账本、散落的钱和争吵的两个人影，由暗红细线连接，表达争吵源于要账而非酒局。",
+      "status": "missing"
+    },
+    {
+      "id": "DED04_present_during_fall",
+      "category": "deductions",
+      "subject": "出入登记本上的一进一出两个时间符号、楼道挂钟和一个上楼的背影，由暗红细线连接，表达案发时在场且时间线矛盾，钟面不画数字。",
+      "status": "missing"
+    },
+    {
+      "id": "DED05_blackout_cover",
+      "category": "deductions",
+      "subject": "拉下的电闸、黑暗楼道和窗台擦痕被同一条暗红细线穿过，表达停电掩盖了作案过程。",
+      "status": "missing"
+    },
+    {
+      "id": "DED06_motive_debt",
+      "category": "deductions",
+      "subject": "老韩的修车摊记账本、两千元钞票的抽象捆扎和钱进的黑色皮包构成三角连接，表达催债动机，不出现可读数字。",
+      "status": "missing"
+    },
+    {
+      "id": "DED07_false_suspect",
+      "category": "deductions",
+      "subject": "一件下岗工装、两次敲门的门影和一个指向错误方向的暗红箭头，箭头断裂，表达误导性推论，不表现暴力。",
+      "status": "missing"
+    },
+    {
+      "id": "DED08_outsider_false_theory",
+      "category": "deductions",
+      "subject": "半截塑料绳、墙灰和一扇被误认为有人翻过的窗，暗红连线末端是一个断裂的问号，表达推不下去的错误推论。",
+      "status": "missing"
+    }
+  ]
+}

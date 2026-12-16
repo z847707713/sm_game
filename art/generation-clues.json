@@ -1,0 +1,51 @@
+{
+  "model": "doubao-seedream-5.0-pro",
+  "profile": "agent-plan_cn-beijing_personal",
+  "reference": "art/style-explore/A-piying.jpg",
+  "clues": {
+    "size": "2048x2048",
+    "prompt_prefix": "参考图只用于统一美术风格：中国皮影戏与剪纸剪影，牛皮纸暖黄、墨黑、暗红三色，镂空刀刻纹理，粗糙纸张颗粒，舞台侧光。不要参考其中人物或场景。游戏线索道具卡，单个或一组有明确含义的物品居中，完整入镜，俯视或微侧的静物构图，深褐色旧牛皮纸背景，一圈极细暗红纸边框，强烈轮廓光，造型简洁清晰，适合作为推理游戏图标。无人物，无任何可读文字、数字、字母、印章文字或水印，不要现代物品，不要血腥。道具："
+  },
+  "deductions": {
+    "size": "2048x2048",
+    "prompt_prefix": "参考图只用于统一美术风格：中国皮影戏与剪纸剪影，牛皮纸暖黄、墨黑、暗红三色，镂空刀刻纹理，粗糙纸张颗粒。游戏推论卡，用两组象征物和连接关系表达一个结论，居中构图，深褐色旧牛皮纸背景，暗红细线框，墨黑剪影，少量暗红强调，神秘克制，无人物正脸，无任何可读文字、数字、字母或水印。画面含义："
+  },
+  "jobs": [
+    {"id":"E01_plastic_rope","category":"clues","subject":"半截旧塑料绳，断口凌乱，盘在地上，旁边有少量墙灰，不表现外人。"},
+    {"id":"E02_liquor_bottle","category":"clues","subject":"一只二锅头样式的空白酒瓶，新金属瓶盖单独放在旁边，瓶口干净，无可读商标文字。"},
+    {"id":"E03_window_scratches","category":"clues","subject":"老旧五楼窄窗台，石质表面有几道新鲜抓擦痕和蹬蹭灰印，一旁是生锈窗框。"},
+    {"id":"E04_wall_plaster","category":"clues","subject":"老旧墙根，墙皮有一片新鲜脱落，露出灰白底子，碎墙皮落在地面。"},
+    {"id":"E05_fingernail_lime","category":"clues","subject":"死者双手的法医物证照片式剪影，指甲缝里有灰白墙灰，只表现手部，无血腥，无尸体。"},
+    {"id":"E06_hand_scratches","category":"clues","subject":"一双有抓握伤的手的局部物证视图，手背有几道划痕，风格化剪影，无血腥。"},
+    {"id":"E07_visitor_register","category":"clues","subject":"一本卷边的小区出入登记本，翻开的空白表格页和一支圆珠笔，表格线不含可读文字，旁边有手电筒。"},
+    {"id":"E08_iou","category":"clues","subject":"一张从黑色皮包里露出半截的横格借条，纸张皱褶，只有模糊横格线而没有可读文字，旁边露出两叠钞票的轮廓。"},
+    {"id":"E09_factory_badge","category":"clues","subject":"一枚老旧圆形工厂徽章，别针和磨损珐琅清晰，中央只有抽象齿轮图案，没有文字和年份。"},
+    {"id":"E10_power_outage","category":"clues","subject":"配电房墙上的停电记录夹和老式电闸，记录纸只有空白表格线，旁边有保险丝和手电筒。"},
+    {"id":"E11_repair_ledger","category":"clues","subject":"修车摊工具箱里的旧记账本，铅笔压在纸页上，纸上只有抽象横线和代表欠款的圆圈标记，没有可读数字，旁边有扳手。"},
+
+    {"id":"T01_eight_years_sober","category":"clues","subject":"一只被推远的酒杯和一杯热茶并排，茶杯冒着热气，背景有家庭照片框的抽象轮廓，象征戒酒八年，无可读文字。"},
+    {"id":"T02_money_argument","category":"clues","subject":"楼道里两扇门之间的阴影，一只手重重拍在桌上的抽象剪影，桌上有散落钞票，气氛像争吵，不出现清晰人脸。"},
+    {"id":"T03_son_away","category":"clues","subject":"一封外地寄来的家信和一张南方城市工厂的简略剪影照片，信封无可读地址，旁边是老人的旧工作服。"},
+    {"id":"T04_police_accident","category":"clues","subject":"一份盖着圆形印章的初步调查档案夹，旁边放着警用手电筒和卷尺，纸面只有模糊线条，无可读结论。"},
+    {"id":"T05_broken_window","category":"clues","subject":"一扇生锈的楼道窄窗，窗扣断裂，旁边是半年未修的报修单和螺丝刀，纸张没有可读文字。"},
+    {"id":"T06_knocked_twice","category":"clues","subject":"老旧绿色防盗门上的两只敲门手套剪影，门只开一条缝，光影克制，不表现打斗。"},
+    {"id":"T07_laid_off","category":"clues","subject":"一件洗得发白的工装整齐叠放，上面压着劳务市场的空白求职纸牌和一顶旧帽子，纸牌无文字。"},
+    {"id":"T08_middle_man_upstairs","category":"clues","subject":"小卖部柜台前一个夹黑色皮包的中年男人背影，正接过一瓶白酒，门外是楼道夜色，不露正脸。"},
+    {"id":"T09_never_drinks","category":"clues","subject":"小店柜台上，一只手把白酒瓶推远，另一只手拿着香烟，旁边有一杯茶，象征滴酒不沾。"},
+    {"id":"T10_scraping_money","category":"clues","subject":"旧铁盒里的零钱、几张钞票和一本债务记录，旁边是修车工具，表现四处凑钱，无可读数字。"},
+    {"id":"T11_creditor_visits","category":"clues","subject":"居委会桌上的访客登记和两个茶杯，窗外一个夹皮包的男人背影，墙上有抽象公告栏，无可读文字。"},
+
+    {"id":"D01_police_conclusion","category":"clues","subject":"一份派出所初步结论档案、现场照片和印章，档案上只有不可读的横线与抽象印章，构图冷静纪实。"},
+    {"id":"D02_repair_requests","category":"clues","subject":"一叠报修单用夹子夹着，最上面是断窗扣的小图，旁边有日期抽屉的抽象格子，所有纸张无文字。"},
+    {"id":"D03_layoff_list","category":"clues","subject":"一张下岗名单档案纸和两枚厂徽，纸上只有一排排抽象标记，无可读姓名，旁边放着旧工装。"},
+
+    {"id":"DED01_disguised_alcohol","category":"deductions","subject":"一只新开盖且没有嘴印的酒瓶，与一杯被推开的茶之间由暗红细线连接，酒瓶上方有伪装面具的抽象剪影，表达饮酒现场是伪造。"},
+    {"id":"DED02_struggle_window","category":"deductions","subject":"窗台擦痕、指甲里的白灰和一双抓握的手，由暗红细线汇集到一扇窄窗前，表达窗边发生过搏斗。"},
+    {"id":"DED03_debt_argument","category":"deductions","subject":"写满抽象账目的记账本、散落的钱和争吵的两个人影，由暗红细线连接，表达争吵源于要账而非酒局。"},
+    {"id":"DED04_present_during_fall","category":"deductions","subject":"出入登记本上的一进一出两个时间符号、楼道挂钟和一个上楼的背影，由暗红细线连接，表达案发时在场且时间线矛盾，钟面不画数字。"},
+    {"id":"DED05_blackout_cover","category":"deductions","subject":"拉下的电闸、黑暗楼道和窗台擦痕被同一条暗红细线穿过，表达停电掩盖了作案过程。"},
+    {"id":"DED06_motive_debt","category":"deductions","subject":"老韩的修车摊记账本、两千元钞票的抽象捆扎和钱进的黑色皮包构成三角连接，表达催债动机，不出现可读数字。"},
+    {"id":"DED07_false_suspect","category":"deductions","subject":"一件下岗工装、两次敲门的门影和一个指向错误方向的暗红箭头，箭头断裂，表达误导性推论，不表现暴力。"},
+    {"id":"DED08_outsider_false_theory","category":"deductions","subject":"半截塑料绳、墙灰和一扇被误认为有人翻过的窗，暗红连线末端是一个断裂的问号，表达推不下去的错误推论。"}
+  ]
+}

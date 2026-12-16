@@ -5,7 +5,38 @@
 - 类型：2D 叙事推理（剧情驱动 / 单元剧 / 本格指认）
 - 引擎：Godot 4（GDScript）
 - 体量：五章短篇集，单章约 1～1.5 小时
-- 当前阶段：设计文档 → 序章可玩 Demo
+- 当前阶段：序章可玩 Demo（调查、推理、对质、拼版与双结局已接入）
+
+## 运行 Demo
+
+使用 **Godot 4.8 stable** 验证。用 Godot 项目管理器导入本目录的 `project.godot`，按 F5；或运行：
+
+```powershell
+godot --path .
+```
+
+操作：
+
+- 鼠标点击场景编号或右侧清单调查；对话中点击 / `Enter` / `Space` 继续。
+- `N` 打开采访本，`R` 打开推理板，`M` 返回地图，`Esc` 关闭面板。
+- 推理板依次选择两条线索，再点“组合这两条线索”。
+- 对质第二回合先完成两次追问；信心归零不会 Game Over，陈叔会救场。
+- 拼版支持点击放置和拖放；标题与赵志刚卡片的位置决定 A / B 分支。
+- 编辑器运行时，自动存档位于 `builds/saves/`；导出后位于可执行文件旁的 `saves/`。标题页可“继续采访”。
+- 当前已有 33 张基础美术；缺失的表情、线索图和推论卡会回退到角色标准像或纸质占位卡，不影响流程。
+
+验证剧情数据与完整流程：
+
+```powershell
+python tools/validate_chapter.py
+godot --headless --path . --script res://tests/test_runner.gd
+```
+
+重新导出新增美术：
+
+```powershell
+python tools/export_game_art.py
+```
 
 ## 文档
 
@@ -13,6 +44,8 @@
 |---|---|
 | `docs/00-项目基调.md` | 上位设定：主题、五章结构、五拍玩法、设计原则、禁区 |
 | `docs/01-序章-豆腐块.md` | 序章《豆腐块》完整设计 + 全部剧本 |
+| `art/README.md` | 已选定的皮影/剪纸画风、角色与场景清单、资源规范 |
+| `art/gallery.html` | 本地美术验收画册（运行 `python tools/build_art_preview.py` 刷新） |
 | `AGENTS.md` | 协作约定：文档规范、设计红线、修改时必须同步的位置 |
 
 ## 玩法一句话

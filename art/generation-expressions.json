@@ -1,0 +1,44 @@
+{
+  "model": "doubao-seedream-5.0-pro",
+  "profile": "agent-plan_cn-beijing_personal",
+  "reference": "art/style-explore/A-piying.jpg",
+  "characters": {
+    "size": "1440x2560",
+    "prompt_prefix": "输入参考图是同一角色的标准像，必须保持人物身份、年龄、发型、服装、体型、随身道具、牛皮纸暖黄墨黑暗红配色和皮影剪纸风格一致，只改变表情与轻微姿态。单人全身立绘，正面微侧，居中，纯净深褐色牛皮纸纹理背景，无文字无水印。不要多人、分镜、写实照片、日漫大眼或更换服装。表情："
+  },
+  "jobs": [
+    {"id":"shenyan_01_serious","category":"characters","reference":"art/source/characters/shenyan_00_neutral.png","subject":"认真专注，眉头微蹙，握紧采访本，正在追问。"},
+    {"id":"shenyan_02_surprised","category":"characters","reference":"art/source/characters/shenyan_00_neutral.png","subject":"惊讶错愕，眼睛睁大，身体微微后仰，采访本停在半空。"},
+    {"id":"shenyan_03_guilty","category":"characters","reference":"art/source/characters/shenyan_00_neutral.png","subject":"愧疚低落，眼神避开镜头，肩膀下沉，把采访本抱在胸前。"},
+
+    {"id":"chenjianguo_01_joking","category":"characters","reference":"art/source/characters/chenjianguo_00_neutral.png","subject":"调侃轻笑，眼角皱纹收起，端着保温杯，神态松弛。"},
+    {"id":"chenjianguo_02_stern","category":"characters","reference":"art/source/characters/chenjianguo_00_neutral.png","subject":"严肃锐利，眉头压低，夹烟的手停住，目光直视前方。"},
+    {"id":"chenjianguo_03_grave","category":"characters","reference":"art/source/characters/chenjianguo_00_neutral.png","subject":"沉重惋惜，眼神下垂，嘴角紧绷，保温杯握得很紧。"},
+
+    {"id":"hanchanggui_01_sad","category":"characters","reference":"art/source/characters/hanchanggui_00_neutral.png","subject":"愁苦悲伤，眼眶微红，低头看着自己粗糙的手。"},
+    {"id":"hanchanggui_02_anxious","category":"characters","reference":"art/source/characters/hanchanggui_00_neutral.png","subject":"焦急为难，眉头紧锁，双手不知所措地搓着衣角。"},
+
+    {"id":"liubaoan_01_nervous","category":"characters","reference":"art/source/characters/liubaoan_00_neutral.png","subject":"紧张心虚，眼神躲闪，缩着脖子，把手电筒攥紧。"},
+    {"id":"liubaoan_02_apologetic","category":"characters","reference":"art/source/characters/liubaoan_00_neutral.png","subject":"赔笑抱歉，嘴角僵硬地上扬，微微耸肩。"},
+
+    {"id":"wangxiulan_01_warm","category":"characters","reference":"art/source/characters/wangxiulan_00_neutral.png","subject":"热心亲切，爽朗地笑，身体前倾，像在招呼邻居。"},
+    {"id":"wangxiulan_02_sad","category":"characters","reference":"art/source/characters/wangxiulan_00_neutral.png","subject":"悲伤惋惜，眼圈通红，用围裙角擦眼泪。"},
+
+    {"id":"zhaozhigang_01_evasive","category":"characters","reference":"art/source/characters/zhaozhigang_00_neutral.png","subject":"躲闪戒备，目光飘向一旁，手扶着门缝，身体准备后退。"},
+    {"id":"zhaozhigang_02_angry","category":"characters","reference":"art/source/characters/zhaozhigang_00_neutral.png","subject":"恼怒委屈，脸涨红，脖颈绷紧，双拳握紧。"},
+    {"id":"zhaozhigang_03_ashamed","category":"characters","reference":"art/source/characters/zhaozhigang_00_neutral.png","subject":"窘迫羞愧，低下头，嘴角勉强抿着，手里的纸牌垂下。"},
+
+    {"id":"zhangjie_01_chatty","category":"characters","reference":"art/source/characters/zhangjie_00_neutral.png","subject":"健谈兴奋，眉飞色舞，一只手比划着，另一只手抓瓜子。"},
+    {"id":"zhangjie_02_mysterious","category":"characters","reference":"art/source/characters/zhangjie_00_neutral.png","subject":"神秘兮兮，压低声音，凑近镜头，手挡在嘴边。"},
+
+    {"id":"laoli_01_sigh","category":"characters","reference":"art/source/characters/laoli_00_neutral.png","subject":"无奈叹气，摘下老花镜，低头摇头。"},
+    {"id":"laoli_02_cautious","category":"characters","reference":"art/source/characters/laoli_00_neutral.png","subject":"谨慎迟疑，抬眼打量四周，压低声音说话。"},
+
+    {"id":"mazhuren_01_official","category":"characters","reference":"art/source/characters/mazhuren_00_neutral.png","subject":"打官腔，表情公式化，扶了扶老花镜，抱紧档案夹。"},
+    {"id":"mazhuren_02_helpless","category":"characters","reference":"art/source/characters/mazhuren_00_neutral.png","subject":"为难同情，眉头轻皱，嘴角放松，像终于说了实话。"},
+
+    {"id":"qianjin_01_fakesmile","category":"characters","reference":"art/source/characters/qianjin_00_neutral.png","subject":"热情假笑，嘴角上扬但眼神冷静，递烟的动作圆滑。"},
+    {"id":"qianjin_02_panic","category":"characters","reference":"art/source/characters/qianjin_00_neutral.png","subject":"慌乱戒备，笑容消失，眼神急转，手不自觉抓住皮包。"},
+    {"id":"qianjin_03_defeated","category":"characters","reference":"art/source/characters/qianjin_00_neutral.png","subject":"颓然认输，肩膀垮下，双手抱头，香烟夹在指间快要熄灭。"}
+  ]
+}
