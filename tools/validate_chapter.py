@@ -101,7 +101,7 @@ def main() -> int:
             fail(errors, f"缺少场景 {scene_id}")
     backgrounds = {
         path.stem
-        for path in (ROOT / "art" / "source" / "backgrounds").glob("*")
+        for path in (ROOT / "assets" / "art" / "backgrounds").glob("*")
         if path.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
     }
     for scene in scenes:
