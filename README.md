@@ -9,7 +9,19 @@
 
 ## 运行 Demo
 
-使用 **Godot 4.8 stable** 验证。用 Godot 项目管理器导入本目录的 `project.godot`，按 F5；或运行：
+双击 **`run.bat`** 即可启动（首次运行会自动导入工程）。也可以使用 PowerShell 入口：
+
+```powershell
+.\run.ps1                 # 启动游戏
+.\run.ps1 -Mode editor    # 打开 Godot 编辑器
+.\run.ps1 -Mode test      # 校验剧情数据 + 运行 94 项集成测试
+.\run.ps1 -Mode data      # 仅校验剧情数据
+.\run.ps1 -Mode shots     # 重新生成 art/screenshots/ 关键界面截图
+```
+
+脚本优先使用 `.tools\godot\` 里的 Godot 4.8；也可通过 `GODOT_BIN` 环境变量或 PATH 中的 `godot` 指定。
+
+不用脚本时，用 Godot 4.8 stable 导入 `project.godot` 按 F5，或运行：
 
 ```powershell
 godot --path .
