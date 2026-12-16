@@ -400,4 +400,7 @@ func load_game() -> bool:
 	branch = str(parsed.get("branch", ""))
 	ending_done = bool(parsed.get("ending_done", false))
 	play_seconds = float(parsed.get("play_seconds", 0.0))
+	# 旧存档可能是在手动组合版本里存的：线索齐了但推论没拼，这里补一次自动连线。
+	if not auto_combine().is_empty():
+		save_game()
 	return true

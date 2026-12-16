@@ -79,6 +79,19 @@ func _run() -> void:
 	check(loaded.confrontation_done, "Loaded confrontation state should match")
 	check(loaded.deductions.size() == 8, "Loaded deductions should match")
 
+	# 旧版手动组合存档：线索齐、推论为空，读档时应自动补齐，避免卡死。
+	var legacy_path := ProjectSettings.globalize_path("res://builds/test-saves/legacy.json")
+	var legacy := BylineState.new()
+	legacy.save_path = legacy_path
+	for clue_id in game.state.clues.keys():
+		legacy.clues[str(clue_id)] = true
+	legacy.save_game()
+	var legacy_loaded := BylineState.new()
+	legacy_loaded.save_path = legacy_path
+	check(legacy_loaded.load_game(), "Legacy save should load")
+	check(legacy_loaded.deductions.size() == 8,
+		"Legacy save without deductions should auto-combine on load, got %d" % legacy_loaded.deductions.size())
+
 	await test_layout_and_ending()
 
 	print("TEST CHECKS: %d; FAILURES: %d" % [checks, failures.size()])
