@@ -14,6 +14,8 @@ var card_buttons: Dictionary = {}
 var preview_label: Label
 var editor_label: Label
 var subtitle_option: OptionButton
+var top_bar: Control
+var body: HBoxContainer
 var signing := false
 
 
@@ -24,9 +26,23 @@ func _ready() -> void:
 		cards[str(card["id"])] = card
 	slots = layout.get("slots", [])
 	_build_background()
-	add_child(game.make_top_bar("S12 · 深夜拼版桌", "你摆的顺序，就是读者脑子里的因果", false))
+	top_bar = game.make_top_bar("S12 · 深夜拼版桌", "你摆的顺序，就是读者脑子里的因果", false)
+	add_child(top_bar)
 	_build_body(layout)
 	game.state.save_game()
+	# Play the intro last so the screen can step aside for the dialogue portrait.
+	if not game.state.require_flags(["layout_intro_done"]):
+		game.state.set_flag("layout_intro_done")
+		game.state.save_game()
+		game.play_lines(layout.get("intro", []))
+
+
+## Dialogue (intro / signing) owns the screen: hide the desk so the portrait and
+## the text are not fighting a busy layout board.
+func set_dialogue_active(active: bool) -> void:
+	for node in [top_bar, body]:
+		if node != null and is_instance_valid(node):
+			node.visible = not active
 
 
 func _build_background() -> void:
@@ -44,11 +60,7 @@ func _build_background() -> void:
 
 
 func _build_body(layout: Dictionary) -> void:
-	if not game.state.require_flags(["layout_intro_done"]):
-		game.state.set_flag("layout_intro_done")
-		game.state.save_game()
-		game.play_lines(layout.get("intro", []))
-	var body := HBoxContainer.new()
+	body = HBoxContainer.new()
 	body.anchor_left = 0.025
 	body.anchor_right = 0.975
 	body.anchor_top = 0.13

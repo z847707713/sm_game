@@ -13,8 +13,12 @@ art/
 │  ├─ characters/       # 角色标准像与表情差分
 │  ├─ backgrounds/      # 场景背景
 │  └─ clues/            # 线索、推论与道具图
-└─ ../assets/art/       # 压缩后的 JPG 与 catalog.json，Godot 实际加载
+├─ derived/             # 派生资源（由脚本生成，不手改）
+│  └─ characters/       # 去背后的透明 PNG，导出脚本优先取这里
+└─ ../assets/art/       # 压缩后的 JPG / 角色 PNG 与 catalog.json，Godot 实际加载
 ```
+
+> 角色原图带深棕纸纹背景板，导出前必须 `python tools/cutout_characters.py` 去背，否则进入对话时会露出一块方板。场景与线索图不需要去背。
 
 ## 统一视觉规范
 

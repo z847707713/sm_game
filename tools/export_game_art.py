@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Compress generated art for Godot and emit a stable ID -> path catalog.
 
-Run after `python tools/generate_art.py ...`. Original art under art/source is
-never modified. Missing expressions simply do not appear in the catalog; the
-game falls back to each character's neutral portrait.
+Run after `python tools/generate_art.py ...` (and optionally
+`python tools/cutout_characters.py`). Original art under art/source is never
+modified; `tools/cutout_characters.py` writes transparent character PNGs to
+art/derived, which this script prefers over art/source.
+
+Characters keep an alpha channel and are exported as PNG. Everything else is
+flattened to JPG.
 """
 
 from __future__ import annotations
@@ -18,21 +22,25 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "art" / "source"
+DERIVED = ROOT / "art" / "derived"
 OUTPUT = ROOT / "assets" / "art"
 SUFFIXES = (".png", ".jpg", ".jpeg", ".webp")
+# category: (max_w, max_h, jpg_quality, keep_alpha)
 RULES = {
-    "characters": (720, 1280, 88),
-    "backgrounds": (1600, 900, 86),
-    "clues": (768, 768, 88),
-    "deductions": (768, 768, 88),
+    "characters": (720, 1280, 88, True),
+    "backgrounds": (1600, 900, 86, False),
+    "clues": (768, 768, 88, False),
+    "deductions": (768, 768, 88, False),
 }
 
 
-def find_source(category: Path, asset_id: str) -> Path | None:
-    for suffix in SUFFIXES:
-        candidate = category / f"{asset_id}{suffix}"
-        if candidate.is_file():
-            return candidate
+def find_source(category_name: str, asset_id: str) -> Path | None:
+    for base in (DERIVED, SOURCE):
+        category = base / category_name
+        for suffix in SUFFIXES:
+            candidate = category / f"{asset_id}{suffix}"
+            if candidate.is_file():
+                return candidate
     return None
 
 
@@ -43,23 +51,37 @@ def main() -> int:
     total_source = 0
     total_output = 0
 
-    for category_name, (max_w, max_h, quality) in RULES.items():
+    for category_name, (max_w, max_h, quality, keep_alpha) in RULES.items():
         source_dir = SOURCE / category_name
-        if not source_dir.is_dir():
+        derived_dir = DERIVED / category_name
+        if not source_dir.is_dir() and not derived_dir.is_dir():
             continue
         output_dir = OUTPUT / category_name
         output_dir.mkdir(parents=True, exist_ok=True)
+        asset_ids = set()
+        for base in (SOURCE, DERIVED):
+            folder = base / category_name
+            if folder.is_dir():
+                asset_ids.update(p.stem for p in folder.iterdir() if p.is_file() and p.suffix.lower() in SUFFIXES)
+
         category: dict[str, str] = {}
-        for source in sorted(source_dir.iterdir()):
-            if not source.is_file() or source.suffix.lower() not in SUFFIXES:
+        for asset_id in sorted(asset_ids):
+            source = find_source(category_name, asset_id)
+            if source is None:
                 continue
-            asset_id = source.stem
-            target = output_dir / f"{asset_id}.jpg"
+            suffix = ".png" if keep_alpha else ".jpg"
+            target = output_dir / f"{asset_id}{suffix}"
             with Image.open(source) as opened:
-                image = ImageOps.exif_transpose(opened).convert("RGB")
+                image = ImageOps.exif_transpose(opened)
                 original_size = image.size
-                image.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
-                image.save(target, "JPEG", quality=quality, optimize=True, progressive=True)
+                if keep_alpha:
+                    image = image.convert("RGBA")
+                    image.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+                    image.save(target, "PNG", optimize=True)
+                else:
+                    image = image.convert("RGB")
+                    image.thumbnail((max_w, max_h), Image.Resampling.LANCZOS)
+                    image.save(target, "JPEG", quality=quality, optimize=True, progressive=True)
                 final_size = image.size
             category[asset_id] = str(target.relative_to(ROOT)).replace("\\", "/")
             total_source += source.stat().st_size
@@ -68,6 +90,14 @@ def main() -> int:
                 f"{category_name}/{asset_id}: {original_size[0]}x{original_size[1]} "
                 f"-> {final_size[0]}x{final_size[1]}"
             )
+
+        # Drop stale exports left over from a previous format (e.g. character JPGs).
+        stale_suffix = ".jpg" if keep_alpha else ".png"
+        for leftover in output_dir.glob(f"*{stale_suffix}"):
+            if leftover.stem in asset_ids:
+                leftover.unlink()
+                print(f"removed stale {leftover.relative_to(ROOT)}")
+
         catalog[category_name] = dict(sorted(category.items()))
 
     payload = {

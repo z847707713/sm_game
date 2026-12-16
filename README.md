@@ -30,6 +30,7 @@ godot --path .
 操作：
 
 - 鼠标点击场景编号或右侧清单调查；对话中点击 / `Enter` / `Space` 继续。
+- 对话框右上角「自动 ▶」可切换自动播放，适合想连续看剧情的段落。
 - `N` 打开采访本，`R` 打开推理板，`M` 返回地图，`Esc` 关闭面板。
 - 推理板不需要手动拼：两条相关线索到手，推论会自动成立；进去看已成立的推论和还缺哪条即可。
 - 对质第二回合先完成两次追问；信心归零不会 Game Over，陈叔会救场。
@@ -47,8 +48,11 @@ godot --headless --path . --script res://tests/test_runner.gd
 重新导出新增美术：
 
 ```powershell
-python tools/export_game_art.py
+python tools/cutout_characters.py   # 角色去背，输出透明 PNG 到 art/derived/
+python tools/export_game_art.py     # 压缩并刷新 assets/art/catalog.json
 ```
+
+角色立绘必须先去背再导出：游戏把人物当"站在场景里的真人"画，底部被对话框裁切。未去背的原图会带一块深棕纸纹板，一眼看出是贴上去的。已去背的图缓存在 `art/derived/characters/`，加 `--overwrite` 才会重切。
 
 ## 文档
 
@@ -56,6 +60,7 @@ python tools/export_game_art.py
 |---|---|
 | `docs/00-项目基调.md` | 上位设定：主题、五章结构、五拍玩法、设计原则、禁区 |
 | `docs/01-序章-豆腐块.md` | 序章《豆腐块》完整设计 + 全部剧本 |
+| `docs/02-对话演出规范.md` | 对话分层、分块、节奏、立绘站位、微动与自动播放规则 |
 | `art/README.md` | 已选定的皮影/剪纸画风、角色与场景清单、资源规范 |
 | `art/gallery.html` | 本地美术验收画册（运行 `python tools/build_art_preview.py` 刷新） |
 | `AGENTS.md` | 协作约定：文档规范、设计红线、修改时必须同步的位置 |

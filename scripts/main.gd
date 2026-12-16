@@ -60,6 +60,10 @@ func _notification(what: int) -> void:
 
 
 func replace_screen(screen: Control) -> void:
+	# Leaving a screen mid-dialogue must not leave the pending done callback
+	# pointing at a freed node (e.g. pressing M while text is still playing).
+	if dialogue != null:
+		dialogue.stop()
 	if current_screen != null:
 		current_screen.queue_free()
 	current_screen = screen
@@ -159,7 +163,23 @@ func show_ending() -> void:
 
 
 func play_lines(lines: Array, on_done: Callable = Callable()) -> void:
-	dialogue.play(lines, on_done)
+	_set_screen_dialogue_mode(true)
+	dialogue.play(lines, func():
+		if on_done.is_valid():
+			on_done.call()
+		# Chained play_lines (confession -> aftermath) keeps the mode on until the
+		# last line is done.
+		if not dialogue.active:
+			_set_screen_dialogue_mode(false)
+	)
+
+
+## Screens that draw their own portrait or chrome step aside while dialogue owns
+## the screen, so the two portraits never stack on top of each other.
+func _set_screen_dialogue_mode(active: bool) -> void:
+	if current_screen != null and is_instance_valid(current_screen) \
+			and current_screen.has_method("set_dialogue_active"):
+		current_screen.set_dialogue_active(active)
 
 
 func show_gate_check() -> void:

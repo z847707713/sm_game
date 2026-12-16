@@ -4,7 +4,7 @@ extends RefCounted
 ## All mutable progress lives here. Scene scripts and UI never invent clue IDs
 ## or story gates; chapter01.json owns content and this object owns save data.
 
-const SAVE_VERSION := 1
+const SAVE_VERSION := 2
 
 var save_path := ""
 var data: Dictionary = {}
@@ -13,10 +13,14 @@ var deductions: Dictionary = {}
 var flags: Dictionary = {}
 var asked: Dictionary = {}
 var layout_slots: Dictionary = {}
+var wrong_notes: Array[String] = []
+var crossed_out: Dictionary = {}
 var current_scene := "S01"
+var location := "S01"
 var reporter_name := ""
 var confidence := 3
-var mistakes := 0
+var present_mistakes := 0
+var judge_mistakes := 0
 var hints_used := 0
 var rescued := false
 var confrontation_round := 0
@@ -25,6 +29,7 @@ var signed := false
 var branch := ""
 var ending_done := false
 var play_seconds := 0.0
+var transition_cursor: Dictionary = {}
 
 
 func _init() -> void:
@@ -50,10 +55,14 @@ func reset_progress() -> void:
 	flags.clear()
 	asked.clear()
 	layout_slots.clear()
+	wrong_notes.clear()
+	crossed_out.clear()
 	current_scene = "S01"
+	location = "S01"
 	reporter_name = ""
 	confidence = 3
-	mistakes = 0
+	present_mistakes = 0
+	judge_mistakes = 0
 	hints_used = 0
 	rescued = false
 	confrontation_round = 0
@@ -62,6 +71,7 @@ func reset_progress() -> void:
 	branch = ""
 	ending_done = false
 	play_seconds = 0.0
+	transition_cursor.clear()
 
 
 func clue_def(clue_id: String) -> Dictionary:
@@ -168,31 +178,72 @@ func action_is_done(action: Dictionary) -> bool:
 	return not flag.is_empty() and bool(flags.get(flag, false))
 
 
-func auto_combine() -> Array:
-	var created: Array = []
+## Deductions are never auto-created anymore. Once both inputs are owned the
+## deduction waits for the player's judgment.
+func pending_deductions() -> Array:
+	var result: Array = []
 	for deduction in data.get("deductions", []):
 		var deduction_id := str(deduction.get("id", ""))
-		var inputs: Array = deduction.get("inputs", [])
-		if deduction_id.is_empty() or inputs.size() != 2 or deductions.has(deduction_id):
-			continue
-		if has_clue(str(inputs[0])) and has_clue(str(inputs[1])):
-			deductions[deduction_id] = true
-			created.append(deduction)
-	return created
+		if deduction_state(deduction_id) == "pending":
+			result.append(deduction)
+	return result
 
 
-func combine_clues(first_id: String, second_id: String) -> Dictionary:
-	if first_id == second_id:
-		return {}
-	for deduction in data.get("deductions", []):
-		var inputs: Array = deduction.get("inputs", [])
-		if inputs.size() != 2:
-			continue
-		if (str(inputs[0]) == first_id and str(inputs[1]) == second_id) \
-				or (str(inputs[0]) == second_id and str(inputs[1]) == first_id):
-			deductions[deduction["id"]] = true
-			return deduction
-	return {}
+func deduction_inputs_met(deduction_id: String) -> bool:
+	var deduction := deduction_def(deduction_id)
+	var inputs: Array = deduction.get("inputs", [])
+	if inputs.size() != 2:
+		return false
+	return has_clue(str(inputs[0])) and has_clue(str(inputs[1]))
+
+
+func deduction_state(deduction_id: String) -> String:
+	if deductions.has(deduction_id):
+		return "established"
+	if crossed_out.has(deduction_id):
+		return "crossed"
+	if not deduction_inputs_met(deduction_id):
+		return "locked"
+	var deduction := deduction_def(deduction_id)
+	if not bool(deduction.get("judgeable", true)):
+		return "doubt"
+	return "pending"
+
+
+func judge_deduction(deduction_id: String, choice: int) -> Dictionary:
+	var deduction := deduction_def(deduction_id)
+	if deduction.is_empty() or deduction_state(deduction_id) != "pending":
+		return {"ok": false, "wrong_note": ""}
+	if choice == int(deduction.get("answer_index", 0)):
+		deductions[deduction_id] = true
+		return {"ok": true, "wrong_note": ""}
+	judge_mistakes += 1
+	var note := str(deduction.get("wrong_note", ""))
+	if not note.is_empty() and not wrong_notes.has(note):
+		wrong_notes.append(note)
+	return {"ok": false, "wrong_note": note}
+
+
+func can_cross_out(deduction_id: String) -> bool:
+	if deduction_state(deduction_id) != "doubt":
+		return false
+	match deduction_id:
+		"DED07":
+			return has_clue("T12")
+		"DED08":
+			return has_deduction("DED02")
+		_:
+			return false
+
+
+func cross_out_deduction(deduction_id: String) -> bool:
+	if not can_cross_out(deduction_id):
+		return false
+	crossed_out[deduction_id] = true
+	var note := str(deduction_def(deduction_id).get("wrong_note", ""))
+	if not note.is_empty() and not wrong_notes.has(note):
+		wrong_notes.append(note)
+	return true
 
 
 func missing_gate() -> Array:
@@ -207,48 +258,108 @@ func gate_ready() -> bool:
 	return missing_gate().is_empty()
 
 
-func second_visit_unlocked() -> bool:
-	return has_clue("E03") and has_clue("E05") and (has_clue("T08") or has_clue("E07"))
-
-
 func scene_unlocked(scene_id: String) -> bool:
 	match scene_id:
-		"S01":
-			return require_flags(["visited_S01"])
-		"S10":
-			return second_visit_unlocked()
-		"S11":
+		"S01", "S11":
 			return true
 		"S12":
 			return confrontation_done
 		"S13":
 			return signed
-		_:
-			return scene_def(scene_id).has("id")
+	var scene := scene_def(scene_id)
+	if scene.is_empty():
+		return false
+	var unlock_flag := str(scene.get("unlock", ""))
+	if unlock_flag.is_empty():
+		return true
+	return bool(flags.get(unlock_flag, false))
 
 
-func scene_lock_hint(scene_id: String) -> String:
-	if scene_id == "S10":
-		return "先查到五楼窗台、死者手部的线索，以及当晚目击或出入记录。"
-	if scene_id == "S12":
-		return "先完成小饭馆对质。"
-	if scene_id == "S13":
-		return "完成拼版并签发报道。"
-	return "暂未开放。"
+func unlock_scene(scene_id: String) -> bool:
+	if scene_id in ["S01", "S11", "S12", "S13"]:
+		return false
+	if scene_def(scene_id).is_empty():
+		return false
+	if scene_unlocked(scene_id):
+		return false
+	flags["unlocked_" + scene_id] = true
+	return true
+
+
+func visited_scene(scene_id: String) -> bool:
+	return bool(flags.get("visited_" + scene_id, false))
+
+
+func scene_exits(scene_id: String) -> Array:
+	var scene := scene_def(scene_id)
+	var result: Array = scene.get("exits", [])
+	return result if typeof(result) == TYPE_ARRAY else []
+
+
+func exit_to(from_scene: String, to_scene: String) -> Dictionary:
+	for raw_exit in scene_exits(from_scene):
+		if typeof(raw_exit) != TYPE_DICTIONARY:
+			continue
+		if str(raw_exit.get("to", "")) == to_scene:
+			return raw_exit
+	return {}
+
+
+func can_move(from_scene: String, to_scene: String) -> bool:
+	if from_scene.is_empty() or to_scene.is_empty():
+		return false
+	if exit_to(from_scene, to_scene).is_empty():
+		return false
+	return scene_unlocked(to_scene)
+
+
+func transition_line(from_scene: String, to_scene: String) -> String:
+	var exit := exit_to(from_scene, to_scene)
+	var raw = exit.get("transition", [])
+	var lines: Array = []
+	if typeof(raw) == TYPE_ARRAY:
+		lines = raw
+	elif typeof(raw) == TYPE_STRING and not str(raw).is_empty():
+		lines = [raw]
+	if lines.is_empty():
+		return ""
+	var key := "%s>%s" % [from_scene, to_scene]
+	var index := int(transition_cursor.get(key, 0))
+	transition_cursor[key] = index + 1
+	return str(lines[index % lines.size()])
 
 
 func available_map_scenes() -> Array:
 	var result: Array = []
 	for scene in data.get("scenes", []):
 		var scene_id := str(scene.get("id", ""))
-		if scene_id.begins_with("S0") and scene_id != "S01" or scene_id in ["S10", "S11", "S12", "S13"]:
+		if scene_id in ["S01", "S11", "S12", "S13"]:
+			continue
+		if scene.has("map_pos"):
 			result.append(scene)
 	return result
 
 
-func register_mistake() -> void:
-	mistakes += 1
+func unlocked_unvisited_map_scenes() -> Array:
+	var result: Array = []
+	for scene in available_map_scenes():
+		var scene_id := str(scene.get("id", ""))
+		if scene_unlocked(scene_id) and not visited_scene(scene_id):
+			result.append(scene)
+	return result
+
+
+func register_present_mistake() -> void:
+	present_mistakes += 1
 	confidence = maxi(0, confidence - 1)
+
+
+func register_judge_mistake() -> void:
+	judge_mistakes += 1
+
+
+func register_mistake() -> void:
+	register_present_mistake()
 
 
 func rescue_if_needed() -> bool:
@@ -260,12 +371,17 @@ func rescue_if_needed() -> bool:
 	return true
 
 
+func total_mistakes() -> int:
+	return present_mistakes + judge_mistakes
+
+
 func confrontation_grade() -> String:
-	if mistakes == 0:
+	var total := total_mistakes()
+	if total == 0:
 		return "S"
-	if mistakes <= 2:
+	if total <= 2:
 		return "A"
-	return "B"
+	return "C"
 
 
 func evaluate_layout() -> String:
@@ -340,10 +456,14 @@ func save_game() -> bool:
 		"flags": flags,
 		"asked": asked,
 		"layout_slots": layout_slots,
+		"wrong_notes": wrong_notes,
+		"crossed_out": crossed_out.keys(),
 		"current_scene": current_scene,
+		"location": location,
 		"reporter_name": reporter_name,
 		"confidence": confidence,
-		"mistakes": mistakes,
+		"present_mistakes": present_mistakes,
+		"judge_mistakes": judge_mistakes,
 		"hints_used": hints_used,
 		"rescued": rescued,
 		"confrontation_round": confrontation_round,
@@ -352,6 +472,7 @@ func save_game() -> bool:
 		"branch": branch,
 		"ending_done": ending_done,
 		"play_seconds": play_seconds,
+		"transition_cursor": transition_cursor,
 	}
 	DirAccess.make_dir_recursive_absolute(save_path.get_base_dir())
 	var file := FileAccess.open(save_path, FileAccess.WRITE)
@@ -373,25 +494,42 @@ func load_game() -> bool:
 	if file == null:
 		return false
 	var parsed = JSON.parse_string(file.get_as_text())
-	if typeof(parsed) != TYPE_DICTIONARY or int(parsed.get("version", 0)) != SAVE_VERSION:
+	if typeof(parsed) != TYPE_DICTIONARY:
+		return false
+	var version := int(parsed.get("version", 0))
+	if version <= 0 or version > SAVE_VERSION:
 		return false
 	reset_progress()
 	for clue_id in parsed.get("clues", []):
 		if not clue_def(str(clue_id)).is_empty():
 			clues[str(clue_id)] = true
-	for deduction_id in parsed.get("deductions", []):
-		if not deduction_def(str(deduction_id)).is_empty():
-			deductions[str(deduction_id)] = true
+	# Version 1 saves treated deductions as automatic facts. Keep their clues and
+	# world progress, but drop deductions so the player judges them again.
+	if version >= 2:
+		for deduction_id in parsed.get("deductions", []):
+			if not deduction_def(str(deduction_id)).is_empty():
+				deductions[str(deduction_id)] = true
+		for note in parsed.get("wrong_notes", []):
+			var text := str(note)
+			if not text.is_empty() and not wrong_notes.has(text):
+				wrong_notes.append(text)
+		for deduction_id in parsed.get("crossed_out", []):
+			if not deduction_def(str(deduction_id)).is_empty():
+				crossed_out[str(deduction_id)] = true
 	for key in parsed.get("flags", {}):
 		flags[str(key)] = parsed["flags"][key]
 	for key in parsed.get("asked", {}):
 		asked[str(key)] = parsed["asked"][key]
 	for key in parsed.get("layout_slots", {}):
 		layout_slots[str(key)] = str(parsed["layout_slots"][key])
-	current_scene = str(parsed.get("current_scene", "S02"))
+	for key in parsed.get("transition_cursor", {}):
+		transition_cursor[str(key)] = int(parsed["transition_cursor"][key])
+	current_scene = str(parsed.get("current_scene", "S01"))
+	location = str(parsed.get("location", current_scene if current_scene in ["S01", "S03"] else "S01"))
 	reporter_name = str(parsed.get("reporter_name", ""))
 	confidence = int(parsed.get("confidence", 3))
-	mistakes = int(parsed.get("mistakes", 0))
+	present_mistakes = int(parsed.get("present_mistakes", parsed.get("mistakes", 0)))
+	judge_mistakes = int(parsed.get("judge_mistakes", 0)) if version >= 2 else 0
 	hints_used = int(parsed.get("hints_used", 0))
 	rescued = bool(parsed.get("rescued", false))
 	confrontation_round = int(parsed.get("confrontation_round", 0))
@@ -400,7 +538,6 @@ func load_game() -> bool:
 	branch = str(parsed.get("branch", ""))
 	ending_done = bool(parsed.get("ending_done", false))
 	play_seconds = float(parsed.get("play_seconds", 0.0))
-	# 旧存档可能是在手动组合版本里存的：线索齐了但推论没拼，这里补一次自动连线。
-	if not auto_combine().is_empty():
+	if version < SAVE_VERSION:
 		save_game()
 	return true

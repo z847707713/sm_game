@@ -2,6 +2,7 @@ extends Control
 
 var game: BylineMain
 var busy := false
+var top_bar: Control
 
 
 func _ready() -> void:
@@ -17,15 +18,21 @@ func _ready() -> void:
 	shade.color = Color(0.05, 0.04, 0.03, 0.35)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
-	add_child(game.make_top_bar(
+	top_bar = game.make_top_bar(
 		"S13 · 巷口余波",
 		"分支 %s · 赵志刚已离开本市" % ("A" if game.state.branch == "A" else "B"),
 		false
-	))
+	)
+	add_child(top_bar)
 	if game.state.ending_done:
 		_show_summary()
 	else:
 		_play_ending()
+
+
+func set_dialogue_active(active: bool) -> void:
+	if top_bar != null and is_instance_valid(top_bar):
+		top_bar.visible = not active
 
 
 func _play_ending() -> void:

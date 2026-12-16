@@ -4,6 +4,10 @@ var game: BylineMain
 var scene_data: Dictionary = {}
 var scene_id := ""
 var actions_box: VBoxContainer
+var top_bar: Control
+var header_panel: Control
+var hotspot_layer: Control
+var action_panel: Control
 var running := false
 var entry_playing := false
 
@@ -13,11 +17,12 @@ func _ready() -> void:
 	scene_id = game.state.current_scene
 	scene_data = game.state.scene_def(scene_id)
 	_build_background()
-	add_child(game.make_top_bar(
+	top_bar = game.make_top_bar(
 		str(scene_data.get("title", scene_id)),
 		"现场调查 · 线索会自动收入采访本",
 		true
-	))
+	)
+	add_child(top_bar)
 	_build_scene_header()
 	_build_hotspots()
 	_build_action_panel()
@@ -25,6 +30,14 @@ func _ready() -> void:
 	if not str(scene_data.get("id", "")).is_empty() and not game.state.require_flags(["visited_" + scene_id]):
 		entry_playing = true
 		game.play_lines(scene_data.get("entry", []), _on_entry_finished)
+
+
+## Called by main while a dialogue owns the screen: hide the investigation chrome
+## so the standing portrait reads against the scene instead of against buttons.
+func set_dialogue_active(active: bool) -> void:
+	for node in [top_bar, header_panel, hotspot_layer, action_panel]:
+		if node != null and is_instance_valid(node):
+			node.visible = not active
 
 
 func _build_background() -> void:
@@ -49,16 +62,16 @@ func _build_background() -> void:
 
 
 func _build_scene_header() -> void:
-	var header := BylineUI.panel(Color("201a14", 0.91), Color("5f4d38"))
-	header.anchor_left = 0.025
-	header.anchor_top = 0.13
-	header.anchor_right = 0.68
-	header.offset_top = 94
-	header.offset_bottom = 154
-	add_child(header)
+	header_panel = BylineUI.panel(Color("201a14", 0.91), Color("5f4d38"))
+	header_panel.anchor_left = 0.025
+	header_panel.anchor_top = 0.13
+	header_panel.anchor_right = 0.68
+	header_panel.offset_top = 94
+	header_panel.offset_bottom = 154
+	add_child(header_panel)
 	var hbox := HBoxContainer.new()
 	hbox.add_theme_constant_override("separation", 14)
-	header.add_child(hbox)
+	header_panel.add_child(hbox)
 	hbox.add_child(BylineUI.label(scene_id, 15, BylineUI.GOLD))
 	var desc := BylineUI.wrapped(str(scene_data.get("map_description", "观察现场，和知情人交谈。")), 15, BylineUI.PAPER_DIM)
 	desc.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -68,13 +81,13 @@ func _build_scene_header() -> void:
 func _build_hotspots() -> void:
 	if scene_id == "S01":
 		return
-	var layer := Control.new()
-	layer.anchor_left = 0.025
-	layer.anchor_top = 0.25
-	layer.anchor_right = 0.685
-	layer.anchor_bottom = 0.88
-	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(layer)
+	hotspot_layer = Control.new()
+	hotspot_layer.anchor_left = 0.025
+	hotspot_layer.anchor_top = 0.25
+	hotspot_layer.anchor_right = 0.685
+	hotspot_layer.anchor_bottom = 0.88
+	hotspot_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(hotspot_layer)
 	var index := 0
 	for action in scene_data.get("interactions", []):
 		if game.state.action_is_done(action) and bool(action.get("once", true)):
@@ -88,7 +101,7 @@ func _build_hotspots() -> void:
 		marker.offset_bottom = 38
 		var style := BylineUI.style_box(Color("6d3428", 0.94), BylineUI.GOLD, 1, 19)
 		marker.add_theme_stylebox_override("normal", style)
-		layer.add_child(marker)
+		hotspot_layer.add_child(marker)
 		index += 1
 	var hint := BylineUI.label("点击场景中的编号勘查；也可以直接使用右侧调查清单。", 13, Color("d0bd99"))
 	hint.anchor_left = 0.035
@@ -100,15 +113,15 @@ func _build_hotspots() -> void:
 
 
 func _build_action_panel() -> void:
-	var panel := BylineUI.panel(Color("1d1813", 0.97), Color("66523a"))
-	panel.anchor_left = 0.715
-	panel.anchor_top = 0.13
-	panel.anchor_right = 0.975
-	panel.anchor_bottom = 0.955
-	add_child(panel)
+	action_panel = BylineUI.panel(Color("1d1813", 0.97), Color("66523a"))
+	action_panel.anchor_left = 0.715
+	action_panel.anchor_top = 0.13
+	action_panel.anchor_right = 0.975
+	action_panel.anchor_bottom = 0.955
+	add_child(action_panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 8)
-	panel.add_child(vbox)
+	action_panel.add_child(vbox)
 	vbox.add_child(BylineUI.title("调查 / 话题", 23))
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL

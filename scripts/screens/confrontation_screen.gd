@@ -6,6 +6,10 @@ var round_index := 0
 var dock: VBoxContainer
 var claim_label: Label
 var round_title: Label
+var portrait: TextureRect
+var header_bar: Control
+var claim_panel: Control
+var dock_panel: Control
 var busy := false
 
 
@@ -40,16 +44,25 @@ func _build_background() -> void:
 	shade.color = Color(0.05, 0.035, 0.025, 0.42)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
-	var portrait := TextureRect.new()
-	portrait.texture = BylineArt.portrait(game.state.character_def("qianjin"), _qianjin_expression())
-	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.anchor_left = 0.69
-	portrait.anchor_top = 0.12
-	portrait.anchor_right = 0.98
-	portrait.anchor_bottom = 0.73
-	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(portrait)
+	var portrait_rect := TextureRect.new()
+	portrait_rect.texture = BylineArt.portrait(game.state.character_def("qianjin"), _qianjin_expression())
+	portrait_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait_rect.anchor_left = 0.69
+	portrait_rect.anchor_top = 0.12
+	portrait_rect.anchor_right = 0.98
+	portrait_rect.anchor_bottom = 0.73
+	portrait_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(portrait_rect)
+	portrait = portrait_rect
+
+
+## Dialogue owns the screen during intro / asks / confession: hide the standing
+## portrait and the round chrome so nothing stacks or competes with the text.
+func set_dialogue_active(active: bool) -> void:
+	for node in [header_bar, claim_panel, dock_panel, portrait]:
+		if node != null and is_instance_valid(node):
+			node.visible = not active
 
 
 func _qianjin_expression() -> String:
@@ -61,14 +74,14 @@ func _qianjin_expression() -> String:
 
 
 func _build_header() -> void:
-	var bar := BylineUI.panel(Color("1c1712", 0.97), Color("6c563d"))
-	bar.anchor_left = 0.025
-	bar.anchor_right = 0.975
-	bar.offset_top = 14
-	bar.offset_bottom = 76
-	add_child(bar)
+	header_bar = BylineUI.panel(Color("1c1712", 0.97), Color("6c563d"))
+	header_bar.anchor_left = 0.025
+	header_bar.anchor_right = 0.975
+	header_bar.offset_top = 14
+	header_bar.offset_bottom = 76
+	add_child(header_bar)
 	var row := HBoxContainer.new()
-	bar.add_child(row)
+	header_bar.add_child(row)
 	row.add_child(BylineUI.title("S11 · 小饭馆对质", 23))
 	row.add_child(BylineUI.spacer())
 	round_title = BylineUI.label("", 15, BylineUI.GOLD)
@@ -80,30 +93,30 @@ func _build_header() -> void:
 
 
 func _build_claim() -> void:
-	var panel := BylineUI.panel(Color("211a14", 0.95), Color("67523a"))
-	panel.anchor_left = 0.045
-	panel.anchor_top = 0.14
-	panel.anchor_right = 0.66
-	panel.anchor_bottom = 0.39
-	add_child(panel)
+	claim_panel = BylineUI.panel(Color("211a14", 0.95), Color("67523a"))
+	claim_panel.anchor_left = 0.045
+	claim_panel.anchor_top = 0.14
+	claim_panel.anchor_right = 0.66
+	claim_panel.anchor_bottom = 0.39
+	add_child(claim_panel)
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 10)
-	panel.add_child(vbox)
+	claim_panel.add_child(vbox)
 	vbox.add_child(BylineUI.label("钱进", 16, BylineUI.GOLD))
 	claim_label = BylineUI.wrapped("", 23, BylineUI.PAPER)
 	vbox.add_child(claim_label)
 
 
 func _build_dock() -> void:
-	var panel := BylineUI.panel(Color("1e1813", 0.97), Color("67523a"))
-	panel.anchor_left = 0.045
-	panel.anchor_top = 0.43
-	panel.anchor_right = 0.66
-	panel.anchor_bottom = 0.665
-	add_child(panel)
+	dock_panel = BylineUI.panel(Color("1e1813", 0.97), Color("67523a"))
+	dock_panel.anchor_left = 0.045
+	dock_panel.anchor_top = 0.43
+	dock_panel.anchor_right = 0.66
+	dock_panel.anchor_bottom = 0.665
+	add_child(dock_panel)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	panel.add_child(scroll)
+	dock_panel.add_child(scroll)
 	dock = VBoxContainer.new()
 	dock.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dock.add_theme_constant_override("separation", 8)
