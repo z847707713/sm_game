@@ -119,3 +119,83 @@ static func set_anchor_rect(control: Control, left: float, top: float, right: fl
 	control.offset_top = 0
 	control.offset_right = 0
 	control.offset_bottom = 0
+
+
+## Semi-transparent breathing circle used for scene investigation hotspots.
+## The name only appears on hover; there is no number badge.
+static func hotspot_dot(caption: String, action: Callable) -> Button:
+	var dot := HotspotDot.new()
+	dot.setup(caption, action)
+	return dot
+
+
+## Round button with an optional count badge in the corner (investigation lens).
+static func badge_button(icon_text: String, count: int, action: Callable) -> Button:
+	var result := button(icon_text, action)
+	result.custom_minimum_size = Vector2(64, 52)
+	result.size = Vector2(64, 52)
+	result.focus_mode = Control.FOCUS_NONE
+	result.add_theme_font_size_override("font_size", 22)
+	var normal := style_box(Color("2a221b", 0.86), Color("b08a4f"), 2, 26)
+	var hover := style_box(Color("3b2d21", 0.96), GOLD, 2, 26)
+	result.add_theme_stylebox_override("normal", normal)
+	result.add_theme_stylebox_override("hover", hover)
+	if count > 0:
+		var badge := label(str(count), 12, Color("1d1712"))
+		badge.name = "Badge"
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		var badge_style := style_box(GOLD, Color("2a2015"), 1, 10)
+		badge_style.content_margin_left = 0
+		badge_style.content_margin_right = 0
+		badge_style.content_margin_top = 0
+		badge_style.content_margin_bottom = 0
+		badge.add_theme_stylebox_override("normal", badge_style)
+		badge.anchor_left = 1.0
+		badge.anchor_top = 0.0
+		badge.anchor_right = 1.0
+		badge.anchor_bottom = 0.0
+		badge.offset_left = -22
+		badge.offset_top = 2
+		badge.offset_right = 0
+		badge.offset_bottom = 22
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		result.add_child(badge)
+	return result
+
+
+class HotspotDot extends Button:
+	var name_label: Label
+	var pulse_tween: Tween
+
+	func setup(caption: String, action: Callable) -> void:
+		custom_minimum_size = Vector2(56, 56)
+		size = Vector2(56, 56)
+		text = ""
+		tooltip_text = caption
+		focus_mode = Control.FOCUS_NONE
+		var normal := BylineUI.style_box(Color(0.86, 0.74, 0.46, 0.30), Color(0.94, 0.82, 0.54, 0.9), 2, 28)
+		var hover := BylineUI.style_box(Color(0.94, 0.80, 0.48, 0.52), Color(1.0, 0.92, 0.72, 1.0), 2, 28)
+		var pressed_style := BylineUI.style_box(Color(0.70, 0.52, 0.30, 0.6), Color(1.0, 0.92, 0.72, 1.0), 2, 28)
+		add_theme_stylebox_override("normal", normal)
+		add_theme_stylebox_override("hover", hover)
+		add_theme_stylebox_override("pressed", pressed_style)
+		add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		if action.is_valid():
+			pressed.connect(action)
+		name_label = BylineUI.label(caption, 15, Color("fff0cd"))
+		name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		name_label.add_theme_color_override("font_outline_color", Color("1b1510"))
+		name_label.add_theme_constant_override("outline_size", 6)
+		name_label.visible = false
+		add_child(name_label)
+		mouse_entered.connect(func(): name_label.visible = true)
+		mouse_exited.connect(func(): name_label.visible = false)
+
+	func _ready() -> void:
+		name_label.position = Vector2(size.x + 8, 14)
+		self_modulate.a = 0.72
+		pulse_tween = create_tween().set_loops()
+		pulse_tween.set_trans(Tween.TRANS_SINE)
+		pulse_tween.tween_property(self, "self_modulate:a", 1.0, 0.7)
+		pulse_tween.tween_property(self, "self_modulate:a", 0.5, 0.7)

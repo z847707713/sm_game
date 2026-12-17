@@ -37,6 +37,7 @@ func _ready() -> void:
 	dialogue = BylineDialogue.new()
 	dialogue.setup(state)
 	dialogue.clue_granted.connect(_on_clue_granted)
+	dialogue.scenes_unlocked.connect(_on_scenes_unlocked)
 	add_child(dialogue)
 	show_title()
 
@@ -82,6 +83,7 @@ func show_title() -> void:
 func new_game() -> void:
 	state.reset_progress()
 	state.current_scene = "S01"
+	state.location = "S01"
 	show_scene("S01")
 
 
@@ -98,11 +100,39 @@ func continue_game() -> void:
 
 
 func show_map() -> void:
+	if state.location in ["", "title", "map", "S12", "S13", "S11"]:
+		state.location = "S03" if state.scene_unlocked("S03") else "S01"
 	state.current_scene = "map"
 	state.save_game()
 	var map_screen = preload("res://scripts/screens/map_screen.gd").new()
 	map_screen.game = self
 	replace_screen(map_screen)
+
+
+## Move along the spatial graph. Direct exits play one transition; a node on
+## the section map reached through intermediate rooms plays every edge's
+## narration in order (never landing in the intermediate investigation screen).
+func travel_to(to_scene: String) -> void:
+	if dialogue.visible or active_modal != null:
+		return
+	var from_scene := state.location
+	if from_scene.is_empty() or from_scene == to_scene \
+			or from_scene in ["map", "S11", "S12", "S13", "title"]:
+		show_scene(to_scene)
+		return
+	var path := state.shortest_path(from_scene, to_scene)
+	if path.is_empty():
+		toast(state.scene_lock_hint(to_scene))
+		return
+	var lines: Array = []
+	for index in range(path.size() - 1):
+		var line := state.transition_line(str(path[index]), str(path[index + 1]))
+		if not line.is_empty():
+			lines.append({"speaker": "", "text": line})
+	if lines.is_empty():
+		show_scene(to_scene)
+		return
+	play_lines(lines, func(): show_scene(to_scene))
 
 
 func show_scene(scene_id: String) -> void:
@@ -128,6 +158,7 @@ func show_scene(scene_id: String) -> void:
 		toast(state.scene_lock_hint(scene_id))
 		return
 	state.current_scene = scene_id
+	state.location = scene_id
 	var investigation = preload("res://scripts/screens/investigation_screen.gd").new()
 	investigation.game = self
 	replace_screen(investigation)
@@ -138,6 +169,7 @@ func show_confrontation() -> void:
 		show_gate_check()
 		return
 	state.current_scene = "S11"
+	state.location = "S11"
 	state.save_game()
 	var confrontation = preload("res://scripts/screens/confrontation_screen.gd").new()
 	confrontation.game = self
@@ -148,15 +180,34 @@ func show_layout() -> void:
 	if not state.confrontation_done:
 		show_map()
 		return
+	if not state.layout_ready():
+		show_layout_block()
+		return
 	state.current_scene = "S12"
+	state.location = "S12"
 	state.save_game()
 	var layout = preload("res://scripts/screens/layout_screen.gd").new()
 	layout.game = self
 	replace_screen(layout)
 
 
+func show_layout_block() -> void:
+	var missing := state.missing_before_layout()
+	var gate: Dictionary = state.data.get("gate", {})
+	var lines: Array = [{
+		"speaker": "chenjianguo",
+		"text": "别急着排版。发稿之前，还有一条线没理清。",
+		"expression": "stern",
+	}]
+	for deduction_id in missing:
+		var hint := str(gate.get("hints", {}).get(deduction_id, "再回现场看看，有没有谁还没问过。"))
+		lines.append({"speaker": "chenjianguo", "text": hint, "expression": "neutral"})
+	play_lines(lines, show_map)
+
+
 func show_ending() -> void:
 	state.current_scene = "S13"
+	state.location = "S13"
 	var ending = preload("res://scripts/screens/ending_screen.gd").new()
 	ending.game = self
 	replace_screen(ending)
@@ -206,13 +257,14 @@ func open_notebook(initial_tab: String = "clues") -> void:
 	open_modal(notebook)
 
 
-func open_evidence_picker(use_deductions: bool, correct_ids: Array, on_selected: Callable, on_cancel: Callable = Callable()) -> void:
+func open_evidence_picker(use_deductions: bool, correct_ids: Array, on_selected: Callable, on_cancel: Callable = Callable(), target_sentence: String = "") -> void:
 	if active_modal != null:
 		return
 	var picker = preload("res://scripts/screens/evidence_picker.gd").new()
 	picker.game = self
 	picker.use_deductions = use_deductions
 	picker.correct_ids = correct_ids
+	picker.target_sentence = target_sentence
 	picker.selected_callback = on_selected
 	picker.cancel_callback = on_cancel
 	open_modal(picker)
@@ -262,17 +314,30 @@ func _on_clue_granted(clue_id: String) -> void:
 	var clue := state.clue_def(clue_id)
 	state.save_game()
 	toast("收入采访本 · %s" % clue.get("name", clue_id), BylineUI.GREEN)
-	announce_deductions()
 
 
-## 线索到手后自动连线，并把新成立的推论提示给玩家。
-func announce_deductions() -> void:
-	var created := state.auto_combine()
-	if created.is_empty():
+func _on_scenes_unlocked(ids: Array) -> void:
+	state.save_game()
+	for raw_id in ids:
+		var scene_id := str(raw_id)
+		var scene := state.scene_def(scene_id)
+		toast("新增可去地点：%s" % scene.get("title", scene_id), BylineUI.GOLD)
+		if current_screen != null and is_instance_valid(current_screen) \
+				and current_screen.has_method("pulse_scene"):
+			current_screen.pulse_scene(scene_id)
+
+
+## 输入凑齐后不自动成立，改为弹出判断面板（R 推理板）。
+func announce_deductions(auto_open: bool = true) -> void:
+	var pending := state.pending_deductions()
+	if pending.is_empty():
 		return
 	state.save_game()
-	for deduction in created:
-		toast("推论成立 · %s" % deduction.get("result", deduction.get("id", "")), BylineUI.GOLD)
+	if auto_open and not dialogue.visible and active_modal == null \
+			and state.current_scene not in ["S11", "S12", "S13", "title"]:
+		open_notebook("deductions")
+	else:
+		toast("新线索能推出推论 · 按 R 判断", BylineUI.GOLD)
 
 
 func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = true) -> Control:
@@ -301,8 +366,6 @@ func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = 
 		title_box.add_child(BylineUI.label(subtitle, 12, BylineUI.PAPER_DIM))
 	if show_map:
 		hbox.add_child(BylineUI.small_button("小区地图 M", show_map_pressed))
-	hbox.add_child(BylineUI.small_button("采访本 N", func(): open_notebook("clues")))
-	hbox.add_child(BylineUI.small_button("推理板 R", func(): open_notebook("deductions")))
 	return bar
 
 

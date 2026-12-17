@@ -52,24 +52,35 @@ func _play_ending() -> void:
 
 
 func _show_summary() -> void:
+	var total_clues: int = game.state.data.get("clues", []).size()
+	var total_deductions: int = game.state.data.get("deductions", []).size()
 	var center := CenterContainer.new()
 	BylineUI.set_full_rect(center)
 	var panel := BylineUI.panel(Color("1d1813", 0.98), Color("806849"))
-	panel.custom_minimum_size = Vector2(620, 470)
+	panel.custom_minimum_size = Vector2(640, 520)
 	center.add_child(panel)
 	var vbox := VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 13)
+	vbox.add_theme_constant_override("separation", 11)
 	panel.add_child(vbox)
 	vbox.add_child(BylineUI.label("序章 完", 16, BylineUI.GOLD))
 	vbox.add_child(BylineUI.title("豆腐块", 40))
 	var branch_text := "A · 字是真的，摆在一起，假了。" if game.state.branch == "A" else "B · 没有冤枉谁，也没有人看见。"
 	vbox.add_child(BylineUI.wrapped(branch_text, 20, BylineUI.PAPER))
 	vbox.add_child(HSeparator.new())
-	vbox.add_child(BylineUI.label("线索收集：%d / 25" % game.state.clues.size(), 17, BylineUI.PAPER_DIM))
-	vbox.add_child(BylineUI.label("推论成立：%d / 8" % game.state.deductions.size(), 17, BylineUI.PAPER_DIM))
-	vbox.add_child(BylineUI.label("对质评价：%s · 失误 %d 次 · 提示 %d 次" % [game.state.confrontation_grade(), game.state.mistakes, game.state.hints_used], 17, BylineUI.PAPER_DIM))
-	vbox.add_child(BylineUI.label("署名：本报记者 %s" % game.state.reporter_name, 17, BylineUI.PAPER_DIM))
-	vbox.add_child(BylineUI.wrapped("共同伏笔：旧厂徽背面刻着“某厂 · 1985”。赵志刚已离开本市；陈叔抽屉里那摞没发出的稿子仍在。", 15, BylineUI.GOLD))
+	vbox.add_child(BylineUI.label("线索收集：%d / %d" % [game.state.clues.size(), total_clues], 16, BylineUI.PAPER_DIM))
+	vbox.add_child(BylineUI.label("推论成立：%d / %d" % [game.state.deductions.size(), total_deductions], 16, BylineUI.PAPER_DIM))
+	vbox.add_child(BylineUI.label(
+		"对质评价：%s · 出示失误 %d 次 · 判断失误 %d 次 · 提示 %d 次" % [
+			game.state.confrontation_grade(),
+			game.state.present_mistakes,
+			game.state.judge_mistakes,
+			game.state.hints_used,
+		],
+		16,
+		BylineUI.PAPER_DIM
+	))
+	vbox.add_child(BylineUI.label("署名：本报记者 %s" % game.state.reporter_name, 16, BylineUI.PAPER_DIM))
+	vbox.add_child(BylineUI.wrapped("共同伏笔：旧厂徽背面刻着“某厂 · 1985”。赵志刚已离开本市；陈叔抽屉里那摞没发出的稿子仍在。", 14, BylineUI.GOLD))
 	vbox.add_child(BylineUI.spacer())
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_END

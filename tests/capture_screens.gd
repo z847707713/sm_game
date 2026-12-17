@@ -21,20 +21,41 @@ func _run() -> void:
 	await capture("01-title")
 
 	game.state.reset_progress()
-	game.state.current_scene = "S02"
+	for scene_def in game.state.data.get("scenes", []):
+		var unlock_flag := str(scene_def.get("unlock", ""))
+		if not unlock_flag.is_empty():
+			game.state.flags[unlock_flag] = true
+	game.state.flags["visited_S03"] = true
+	game.state.location = "S03"
 	for clue in game.state.data.get("clues", []):
 		game.state.clues[clue["id"]] = true
 	for deduction in game.state.data.get("deductions", []):
-		game.state.deductions[deduction["id"]] = true
+		if bool(deduction.get("judgeable", true)):
+			game.state.deductions[deduction["id"]] = true
 	game.show_map()
 	await settle()
 	await capture("02-map")
 
-	game.state.set_flag("visited_S03")
 	game.show_scene("S03")
 	await skip_dialogue()
 	await settle()
 	await capture("03-investigation")
+	if game.current_screen.has_method("_on_move_pressed"):
+		game.current_screen._on_move_pressed()
+		await settle()
+		await capture("03b-investigation-move")
+		game.current_screen._on_move_pressed()
+		await settle()
+	if game.current_screen.has_method("_show_topics"):
+		game.current_screen._show_topics()
+		await settle()
+		for i in range(12):
+			await process_frame
+		await capture("03c-investigation-topics")
+		game.current_screen._clear_topics()
+		game.current_screen.topic_open = false
+		game.current_screen._apply_mode_visibility(false)
+		await settle()
 
 	game.open_notebook("clues")
 	await settle()

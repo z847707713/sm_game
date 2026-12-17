@@ -16,6 +16,7 @@ extends Control
 ##   An optional auto-play mode advances after a readable pause.
 
 signal clue_granted(clue_id: String)
+signal scenes_unlocked(ids: Array)
 signal finished
 
 const PAUSE_SENTENCE := 0.16
@@ -68,14 +69,15 @@ func _init() -> void:
 	BylineUI.set_full_rect(dim)
 	add_child(dim)
 
-	# The portrait stands on the scene floor: its feet are clipped by the dialogue
-	# panel instead of floating on a paper card above it. Character art is exported
-	# with an alpha channel (see tools/cutout_characters.py).
+	# Upper-body close-up: scale by frame width so the head sits near the top
+	# edge and the lower body runs off-screen behind the dialogue panel. The clip
+	# ends at the panel's bottom edge, so no hard cut ever shows in mid-air.
+	# Character art is exported with an alpha channel (see tools/cutout_characters.py).
 	portrait_frame = Control.new()
-	portrait_frame.anchor_left = 0.66
-	portrait_frame.anchor_top = 0.12
-	portrait_frame.anchor_right = 1.0
-	portrait_frame.anchor_bottom = 0.72
+	portrait_frame.anchor_left = 0.25
+	portrait_frame.anchor_top = 0.0
+	portrait_frame.anchor_right = 0.75
+	portrait_frame.anchor_bottom = 0.965
 	portrait_frame.clip_contents = true
 	portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(portrait_frame)
@@ -88,6 +90,7 @@ func _init() -> void:
 	portrait.anchor_right = 1.0
 	portrait.anchor_bottom = 0.0
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	portrait.resized.connect(func(): portrait.pivot_offset = portrait.size * 0.5)
 	portrait_frame.add_child(portrait)
 
 	panel = BylineUI.panel(Color("1c1712", 0.98), Color("756044"))
@@ -98,31 +101,9 @@ func _init() -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(panel)
 
-	# Soft fade so the clipped legs dissolve into the panel instead of ending on
-	# a hard horizontal line.
-	var fade := TextureRect.new()
-	var fade_gradient := Gradient.new()
-	fade_gradient.set_color(0, Color(0.11, 0.09, 0.07, 0.0))
-	fade_gradient.set_color(1, Color(0.11, 0.09, 0.07, 0.98))
-	var fade_texture := GradientTexture2D.new()
-	fade_texture.gradient = fade_gradient
-	fade_texture.fill_from = Vector2(0, 0)
-	fade_texture.fill_to = Vector2(0, 1)
-	fade_texture.width = 8
-	fade_texture.height = 64
-	fade.texture = fade_texture
-	fade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fade.stretch_mode = TextureRect.STRETCH_SCALE
-	fade.anchor_left = 0.035
-	fade.anchor_right = 0.965
-	fade.anchor_top = 0.648
-	fade.anchor_bottom = 0.688
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(fade)
-
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 300)
+	margin.add_theme_constant_override("margin_right", 24)
 	margin.add_theme_constant_override("margin_top", 10)
 	margin.add_theme_constant_override("margin_bottom", 8)
 	panel.add_child(margin)
@@ -194,12 +175,13 @@ func _build_chunks(lines: Array) -> Array:
 			continue
 		var expression := str(line.get("expression", "neutral"))
 		var grants := _line_grants(line)
+		var unlocks := _line_unlocks(line)
 		var narration := speaker.is_empty()
 		var limit := CHUNK_LIMIT_NARRATION if narration else CHUNK_LIMIT_DIALOGUE
 		var same_speaker := can_append and not current.is_empty() and str(current.get("speaker", "")) == speaker
 		var same_face := narration or str(current.get("expression", "")) == expression
 		var fits := int(str(current.get("text", "")).length()) + text.length() + 1 <= limit
-		if grants.is_empty() and same_speaker and same_face and fits:
+		if grants.is_empty() and unlocks.is_empty() and same_speaker and same_face and fits:
 			current["text"] = str(current.get("text", "")) + "\n" + text
 		else:
 			current = {
@@ -207,12 +189,16 @@ func _build_chunks(lines: Array) -> Array:
 				"expression": expression,
 				"text": text,
 				"grants": [],
+				"unlocks": [],
 			}
 			result.append(current)
 		var bucket: Array = current.get("grants", [])
 		bucket.append_array(grants)
 		current["grants"] = bucket
-		can_append = grants.is_empty()
+		var unlock_bucket: Array = current.get("unlocks", [])
+		unlock_bucket.append_array(unlocks)
+		current["unlocks"] = unlock_bucket
+		can_append = grants.is_empty() and unlocks.is_empty()
 	return result
 
 
@@ -226,6 +212,19 @@ func _line_grants(line: Dictionary) -> Array:
 			ids.append(raw)
 	if line.has("grants") and typeof(line["grants"]) == TYPE_ARRAY:
 		ids.append_array(line["grants"])
+	return ids
+
+
+func _line_unlocks(line: Dictionary) -> Array:
+	var ids: Array = []
+	if line.has("unlock"):
+		var raw = line["unlock"]
+		if typeof(raw) == TYPE_ARRAY:
+			ids.append_array(raw)
+		elif typeof(raw) == TYPE_STRING and not str(raw).is_empty():
+			ids.append(raw)
+	if line.has("unlocks") and typeof(line["unlocks"]) == TYPE_ARRAY:
+		ids.append_array(line["unlocks"])
 	return ids
 
 
@@ -245,17 +244,17 @@ func _show_chunk() -> void:
 		speaker_label.add_theme_color_override("font_color", BylineUI.GOLD)
 
 	var expression := str(current_chunk.get("expression", "neutral"))
-	var texture: Texture2D = null
+	# 旁白不换人：保留上一位说话人的立绘，避免人物在旁白时反复消失。
 	if not character.is_empty():
-		texture = BylineArt.portrait(character, expression)
-	portrait.texture = texture
-	portrait.visible = texture != null
-	if texture != null:
-		_fit_portrait()
-	var portrait_key := "%s|%s" % [speaker, expression]
-	if texture != null and portrait_key != _last_portrait_key:
-		_pulse_portrait()
-	_last_portrait_key = portrait_key
+		var texture := BylineArt.portrait(character, expression)
+		portrait.texture = texture
+		portrait.visible = texture != null
+		if texture != null:
+			_fit_portrait()
+		var portrait_key := "%s|%s" % [speaker, expression]
+		if texture != null and portrait_key != _last_portrait_key:
+			_pulse_portrait()
+		_last_portrait_key = portrait_key
 
 	var body := str(current_chunk.get("text", ""))
 	if narration:
@@ -271,6 +270,7 @@ func _show_chunk() -> void:
 	auto_wait = 0.0
 	hint_label.text = "点击显示完整文字"
 	_apply_grants(current_chunk)
+	_apply_unlocks(current_chunk)
 	_fade_text_in()
 
 
@@ -319,6 +319,16 @@ func _apply_grants(chunk: Dictionary) -> void:
 		var clue_id := str(raw_id)
 		if state.grant_clue(clue_id):
 			clue_granted.emit(clue_id)
+
+
+func _apply_unlocks(chunk: Dictionary) -> void:
+	var newly: Array = []
+	for raw_id in chunk.get("unlocks", []):
+		var scene_id := str(raw_id)
+		if state.unlock_scene(scene_id):
+			newly.append(scene_id)
+	if not newly.is_empty():
+		scenes_unlocked.emit(newly)
 
 
 func _process(delta: float) -> void:
@@ -406,20 +416,17 @@ func _fade_text_in() -> void:
 	_text_tween.tween_property(text_label, "modulate:a", 1.0, 0.09)
 
 
-## Scale the portrait to the frame width, anchored to the top: the head stays
-## visible and the legs run behind the dialogue panel, which reads as "standing
-## in the scene" instead of "a card floating above it".
+## Scale the portrait to the frame width, anchored to the top edge: the figure
+## is an upper-body close-up whose legs disappear behind the dialogue panel.
 func _fit_portrait() -> void:
 	if portrait.texture == null:
 		return
 	var viewport_width := get_viewport_rect().size.x
-	var frame_width := viewport_width * (1.0 - portrait_frame.anchor_left)
+	var frame_width := viewport_width * (portrait_frame.anchor_right - portrait_frame.anchor_left)
 	if frame_width <= 1.0:
 		frame_width = 460.0
 	var aspect := float(portrait.texture.get_height()) / float(portrait.texture.get_width())
-	var target_height := frame_width * aspect
-	portrait.offset_bottom = target_height
-	portrait.pivot_offset = Vector2(frame_width * 0.5, target_height)
+	portrait.offset_bottom = frame_width * aspect
 
 
 func _pulse_portrait() -> void:
