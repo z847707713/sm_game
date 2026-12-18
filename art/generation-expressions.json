@@ -1,10 +1,12 @@
 {
   "model": "doubao-seedream-5.0-pro",
   "profile": "agent-plan_cn-beijing_personal",
-  "reference": "art/style-explore/A-piying.jpg",
+  "reference": "art/style-explore/anime-reference/reference.png",
+  "style_version": "character-anime-v2",
   "characters": {
     "size": "1440x2560",
-    "prompt_prefix": "输入参考图是同一角色的标准像，必须保持人物身份、年龄、发型、服装、体型、随身道具、牛皮纸暖黄墨黑暗红配色和皮影剪纸风格一致，只改变表情与轻微姿态。单人全身立绘，正面微侧，居中，纯净深褐色牛皮纸纹理背景，无文字无水印。不要多人、分镜、写实照片、日漫大眼或更换服装。表情："
+    "prompt_prefix": "输入参考图是同一角色的动漫标准像。必须保持人物身份、年龄、动漫五官、发型、服装、体型、随身道具和整体配色一致，延续干净流畅的动画线稿、通透的眼睛、清楚的赛璐璐明暗色块与少量柔和高光，只改变表情和轻微姿态。不要写实照片、厚涂、皮影、剪纸、版画、做旧纸纹、褐色滤镜或旧舞台光晕。表情与动作：",
+    "prompt_suffix": "单人全身立绘，正面微侧，居中，从头到脚完整可见，背景为与标准像一致的简洁纯色或极轻微渐变，便于后期去背。不要多人、分镜、边框、水印、标志、可读文字或更换服装。"
   },
   "jobs": [
     {"id":"shenyan_01_serious","category":"characters","reference":"art/source/characters/shenyan_00_neutral.png","subject":"认真专注，眉头微蹙，握紧采访本，正在追问。"},

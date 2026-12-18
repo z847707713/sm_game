@@ -1,0 +1,30 @@
+{
+  "selected_at": "2026-12-18",
+  "scope": {
+    "characters": "shenyan_v2.png",
+    "backgrounds": "newsroom_v3.png",
+    "clues_and_deductions": "retain the existing paper/silhouette direction"
+  },
+  "style_reference": {
+    "file": "reference.png",
+    "sha256": "7cde3c4527676d62b0d354132f55f155a532e034e69a4b51ff2b109d3fb6532d"
+  },
+  "approved_samples": [
+    {
+      "id": "shenyan_00_neutral",
+      "file": "shenyan_v2.png",
+      "sha256": "dbad408928b818d538f9936b1f680e66f0a8ed34fe3132f8c4716561ab02a7af",
+      "prompt": "character-prompt-v2.txt",
+      "final_source": "art/source/characters/shenyan_00_neutral.png"
+    },
+    {
+      "id": "S01_newsroom",
+      "file": "newsroom_v3.png",
+      "sha256": "728efdfa4dfa543eba44d62c3e1aa43fefb3ee1b71677fcbdd465eebcfb11b9d",
+      "prompt": "background-prompt-v3.txt",
+      "final_source": "art/source/backgrounds/S01_newsroom.png"
+    }
+  ],
+  "archive": "art/source/_archive/20261218-piying-to-anime/",
+  "note": "SHA256 values describe the selected sample files before any later resize or re-encoding. Structural validation does not replace visual review of the remaining generated assets."
+}

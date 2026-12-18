@@ -170,7 +170,7 @@ def main() -> int:
             continue
 
         group = config[category]
-        prompt = group["prompt_prefix"] + job["subject"]
+        prompt = group["prompt_prefix"] + job["subject"] + group.get("prompt_suffix", "")
         size = group["size"]
         reference = ROOT / job.get("reference", config["reference"])
         if not reference.is_file():
@@ -203,6 +203,12 @@ def main() -> int:
                 "json",
                 prompt,
             ]
+            manifest["records"][job_id] = {
+                "status": "submitting",
+                "file": str(output_dir.relative_to(ROOT) / f"{job_id}.png"),
+                "updated_at": utc_now(),
+            }
+            save_manifest(manifest)
             print(f"[gen ] {job_id} ({size}) ...", flush=True)
             try:
                 result = subprocess.run(

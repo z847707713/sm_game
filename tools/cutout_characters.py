@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 """Remove the flat paper backdrop from character portraits.
 
-The generated portraits sit on a near-flat warm-brown texture. A flood fill from
-the image border handles it for figures whose silhouette is closed, but dark
-clothing sits close to the backdrop colour, so the reliable path is a matting
-model (rembg / isnet-general-use). This script writes transparent PNGs to
+The generated portraits sit on a simple solid or gently graduated backdrop.
+The reliable path for complex hair, props and clothing edges is a matting model
+(rembg / isnet-general-use). This script writes transparent PNGs to
 art/derived/characters, which export_game_art.py prefers over art/source.
 
 Usage:
@@ -15,12 +14,14 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault("REMBG_HOME", str(ROOT / ".tools" / "rembg"))
 SOURCE = ROOT / "art" / "source" / "characters"
 DERIVED = ROOT / "art" / "derived" / "characters"
 PREVIEW = ROOT / "art" / "preview" / "_cutout_test"

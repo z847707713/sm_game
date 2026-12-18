@@ -1,66 +1,70 @@
 {
   "model": "doubao-seedream-5.0-pro",
-  "updated_at": "2026-12-16T02:22:46.490499+00:00",
+  "updated_at": "2026-12-18T08:54:48.966297+00:00",
   "records": {
     "shenyan_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\shenyan_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7193204,
-      "usage": null,
-      "updated_at": "2026-12-16T02:09:48.980463+00:00"
+      "bytes": 5674166,
+      "updated_at": "2026-12-18T08:35:06.947870+00:00"
     },
     "chenjianguo_00_neutral": {
       "status": "existing",
       "file": "art\\source\\characters\\chenjianguo_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "bytes": 7613777,
-      "updated_at": "2026-12-16T01:38:13.289289+00:00"
+      "bytes": 6096480,
+      "updated_at": "2026-12-18T08:35:06.949648+00:00"
     },
     "hanchanggui_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\hanchanggui_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7175910,
-      "usage": null,
-      "updated_at": "2026-12-16T02:11:22.738631+00:00"
+      "bytes": 6537622,
+      "updated_at": "2026-12-18T08:35:06.951327+00:00"
     },
     "liubaoan_00_neutral": {
-      "status": "existing",
+      "status": "succeeded",
       "file": "art\\source\\characters\\liubaoan_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "bytes": 7629316,
-      "updated_at": "2026-12-16T01:38:13.291779+00:00"
+      "format": "PNG",
+      "bytes": 5944586,
+      "usage": null,
+      "updated_at": "2026-12-18T08:36:35.062226+00:00"
     },
     "wangxiulan_00_neutral": {
-      "status": "existing",
+      "status": "succeeded",
       "file": "art\\source\\characters\\wangxiulan_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "bytes": 7437054,
-      "updated_at": "2026-12-16T01:38:13.294246+00:00"
+      "format": "PNG",
+      "bytes": 5701978,
+      "usage": null,
+      "updated_at": "2026-12-18T08:38:00.161558+00:00"
     },
     "zhaozhigang_00_neutral": {
-      "status": "existing",
+      "status": "succeeded",
       "file": "art\\source\\characters\\zhaozhigang_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "bytes": 7456497,
-      "updated_at": "2026-12-16T01:38:13.295884+00:00"
+      "format": "PNG",
+      "bytes": 6009737,
+      "usage": null,
+      "updated_at": "2026-12-18T08:39:34.388260+00:00"
     },
     "zhangjie_00_neutral": {
-      "status": "existing",
+      "status": "succeeded",
       "file": "art\\source\\characters\\zhangjie_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "bytes": 7881291,
-      "updated_at": "2026-12-16T01:38:13.297264+00:00"
+      "format": "PNG",
+      "bytes": 6856134,
+      "usage": null,
+      "updated_at": "2026-12-18T08:40:57.874599+00:00"
     },
     "laoli_00_neutral": {
       "status": "succeeded",
@@ -68,9 +72,9 @@
       "width": 1440,
       "height": 2560,
       "format": "PNG",
-      "bytes": 7549569,
+      "bytes": 6339928,
       "usage": null,
-      "updated_at": "2026-12-16T01:39:50.379826+00:00"
+      "updated_at": "2026-12-18T08:42:21.863774+00:00"
     },
     "mazhuren_00_neutral": {
       "status": "succeeded",
@@ -78,9 +82,9 @@
       "width": 1440,
       "height": 2560,
       "format": "PNG",
-      "bytes": 6793638,
+      "bytes": 5345137,
       "usage": null,
-      "updated_at": "2026-12-16T01:41:09.806228+00:00"
+      "updated_at": "2026-12-18T08:43:48.418850+00:00"
     },
     "qianjin_00_neutral": {
       "status": "succeeded",
@@ -88,19 +92,17 @@
       "width": 1440,
       "height": 2560,
       "format": "PNG",
-      "bytes": 7269182,
+      "bytes": 6500266,
       "usage": null,
-      "updated_at": "2026-12-16T01:42:42.876191+00:00"
+      "updated_at": "2026-12-18T08:45:06.814371+00:00"
     },
     "S01_newsroom": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S01_newsroom.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
-      "bytes": 7472896,
-      "usage": null,
-      "updated_at": "2026-12-16T01:44:25.879065+00:00"
+      "bytes": 7189212,
+      "updated_at": "2026-12-18T08:45:06.817148+00:00"
     },
     "S02_gate": {
       "status": "succeeded",
@@ -108,9 +110,9 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 7399271,
+      "bytes": 6450704,
       "usage": null,
-      "updated_at": "2026-12-16T01:45:49.718723+00:00"
+      "updated_at": "2026-12-18T08:46:25.220882+00:00"
     },
     "S03_courtyard": {
       "status": "succeeded",
@@ -118,9 +120,9 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 7595682,
+      "bytes": 7720296,
       "usage": null,
-      "updated_at": "2026-12-16T01:47:17.236133+00:00"
+      "updated_at": "2026-12-18T08:47:49.345713+00:00"
     },
     "S04_stairwell": {
       "status": "succeeded",
@@ -128,9 +130,9 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 5720581,
+      "bytes": 6695134,
       "usage": null,
-      "updated_at": "2026-12-16T01:48:48.027839+00:00"
+      "updated_at": "2026-12-18T08:49:07.994147+00:00"
     },
     "S05_wang_home": {
       "status": "succeeded",
@@ -138,9 +140,9 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 7403300,
+      "bytes": 6997978,
       "usage": null,
-      "updated_at": "2026-12-16T01:51:15.700751+00:00"
+      "updated_at": "2026-12-18T08:50:39.563016+00:00"
     },
     "S06_zhao_door": {
       "status": "succeeded",
@@ -148,9 +150,9 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 6427102,
+      "bytes": 5673314,
       "usage": null,
-      "updated_at": "2026-12-16T01:53:29.890296+00:00"
+      "updated_at": "2026-12-18T08:51:59.730556+00:00"
     },
     "S07_shop": {
       "status": "succeeded",
@@ -158,9 +160,9 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 7010777,
+      "bytes": 6558044,
       "usage": null,
-      "updated_at": "2026-12-16T01:55:37.489860+00:00"
+      "updated_at": "2026-12-18T08:53:21.462006+00:00"
     },
     "S08_bike_shed": {
       "status": "succeeded",
@@ -168,19 +170,14 @@
       "width": 2560,
       "height": 1440,
       "format": "PNG",
-      "bytes": 7232470,
+      "bytes": 7336746,
       "usage": null,
-      "updated_at": "2026-12-16T01:57:12.741397+00:00"
+      "updated_at": "2026-12-18T08:54:47.145787+00:00"
     },
     "S09_committee": {
-      "status": "succeeded",
-      "file": "art\\source\\backgrounds\\S09_committee.png",
-      "width": 2560,
-      "height": 1440,
-      "format": "PNG",
-      "bytes": 7352330,
-      "usage": null,
-      "updated_at": "2026-12-16T01:58:37.874209+00:00"
+      "status": "failed",
+      "returncode": 1,
+      "updated_at": "2026-12-18T08:54:48.966280+00:00"
     },
     "S10_power_room": {
       "status": "succeeded",

@@ -1,6 +1,10 @@
 # 《署名》美术资源
 
-> 已选方向：**A · 皮影 / 剪纸剪影**。样张见 `style-explore/A-piying.jpg`。
+> 当前方向（2026-12-18 起）：**角色与场景采用二维动漫风**。角色以沈砚第二版为基准，场景以 S01 第三版为基准；风格参考和各轮样图见 `style-explore/anime-reference/`。
+>
+> **线索、道具与推论卡暂不换风**，继续使用皮影 / 剪纸剪影与牛皮纸档案质感。旧皮影风角色和场景原图、透明立绘及导出资源已归档到 `source/_archive/20261218-piying-to-anime/`。
+>
+> **迁移进度（2026-12-18 暂停）**：10 张角色标准像与 S01–S08 共 8 张场景已生成并通过文件校验；因 Agent Plan 月度额度耗尽，S09、S10 两张、S11、S12、S13 共 6 张场景及 24 张表情尚未生成。`assets/art/` 正式导出资源暂未切换为这批半成品，恢复后先运行两份生成清单，再重新抠图、预览和导出。**续跑步骤、剩余清单和赵志刚 / 沈砚的年龄修订提示词见 `resume-plan.md`。**
 >
 > 本目录保存 AI 生成原图、筛选记录和后续处理后的游戏资源。角色与场景均以 2003 年前后的中国北方工业小城为背景；画面中不生成需要准确阅读的文字，报纸、证件、招牌上的文字由 Godot 后期叠加。
 
@@ -8,7 +12,7 @@
 
 ```text
 art/
-├─ style-explore/       # 三轮风格样张（已选定 A）
+├─ style-explore/       # 旧皮影样张与本轮动漫风参考、各轮对比页
 ├─ source/              # 模型生成的原始图，不直接视为最终游戏资源
 │  ├─ characters/       # 角色标准像与表情差分
 │  ├─ backgrounds/      # 场景背景
@@ -18,16 +22,23 @@ art/
 └─ ../assets/art/       # 压缩后的 JPG / 角色 PNG 与 catalog.json，Godot 实际加载
 ```
 
-> 角色原图带深棕纸纹背景板，导出前必须 `python tools/cutout_characters.py` 去背，否则进入对话时会露出一块方板。场景与线索图不需要去背。
+> 角色原图带纯色或轻微渐变背景，导出前必须 `python tools/cutout_characters.py --overwrite` 重新去背，否则可能露出旧背景或继续使用归档前的透明立绘。场景与线索图不需要去背。
 
 ## 统一视觉规范
 
-- **造型**：人物以侧面或微侧面的皮影/剪纸轮廓为主，结合少量正面五官；轮廓必须能区分年龄、体型、职业与性格。
-- **色彩**：牛皮纸暖黄、墨黑、暗红为主；场景可少量使用灰绿、锈褐，不使用高饱和蓝紫。
-- **质感**：镂空刀刻、纸张纤维、油墨颗粒、旧舞台光晕；不做光滑塑料质感。
+### 角色与场景
+
+- **造型**：二维动画人物，干净流畅的线稿、通透的动漫眼睛、成组概括的头发和赛璐璐块状阴影；轮廓必须能区分年龄、体型、职业与性格。所有角色必须像同一部二维动画里的角色、处在同一平面和同一个世界，禁止单个角色半写实化、厚涂化或像从另一套画风贴过来。
+- **色彩**：贴近 `style-explore/anime-reference/reference.png` 的整体色彩关系；角色服装以灰蓝、旧褐、墨色等朴素年代色为主，场景可用暖黄灯光与冷蓝暮色对比。
+- **质感**：平整色块、少量柔和高光；减少皮肤、布料、墙面和金属的写实纹理。不要厚涂、照片级材质、三维渲染感、密集噪点或大面积褐色做旧滤镜。
 - **年代**：旧夹克、工装、中山装、的确良衬衫、帆布包、搪瓷杯、CRT 电视、自行车、BP 机。
-- **避免**：写实照片脸、日漫大眼、仙侠/古装、现代智能手机、现代汽车、现代小区、炫光特效、恐怖血腥。
+- **避免**：写实照片脸、皮影镂空、剪纸刀刻、仙侠/古装、现代潮流服饰、现代智能手机、现代液晶显示器、炫光特效、恐怖血腥。
 - **文字**：生成图中出现的乱码文字不作为信息；关键日期、姓名、线索内容一律在 UI 中排版。
+
+### 线索、道具与推论卡
+
+- 暂时沿用皮影 / 剪纸剪影、牛皮纸暖黄、墨黑和暗红，与档案、报纸 UI 保持一致。
+- 本轮不随角色和场景批量换风；若以后单独调整，仍需保证道具轮廓清晰、具体文字由 UI 呈现。
 
 ## 角色识别设计
 
@@ -67,9 +78,9 @@ art/
 
 任务清单分为三份：
 
-- `generation-jobs.json`：10 张角色标准像 + 14 张场景（已完成）
-- `generation-expressions.json`：24 张表情差分，每张引用对应角色标准像
-- `generation-clues.json`：25 张线索道具 + 8 张推论卡；线索 ID 已与序章文档核对一致
+- `generation-jobs.json`：10 张角色标准像 + 14 张场景；当前动漫风批次沿用已确认的沈砚与 S01，其余重新生成
+- `generation-expressions.json`：24 张表情差分，每张引用对应角色的新动漫风标准像
+- `generation-clues.json`：26 张线索道具 + 9 张推论卡（配置共 35 项）；本轮保持原纸质 / 剪影风格，线索 ID 已与序章文档核对一致
 
 生成脚本使用本机 `arkcli` 的 Agent Plan 图像资源，**不会自动重试失败请求**；已有原图会跳过，因此中断后可安全重跑。所有任务共用 `generation-manifest.json`，按唯一 ID 记录状态。
 
@@ -81,8 +92,10 @@ python tools/generate_art.py --config art/generation-clues.json
 python tools/generate_art.py --list   # 查看当前清单的待生成项
 python tools/generate_art.py --only qianjin_00_neutral --force
                                       # 只重生成一项；旧图归档到 source/_archive/
+python tools/cutout_characters.py --overwrite
+                                      # 换风或重生成标准像后，必须刷新全部透明立绘
 python tools/build_art_preview.py     # 汇总三份清单，刷新 gallery.html 与 asset-index.json
-python tools/export_game_art.py       # 压缩已有原图并刷新 assets/art/catalog.json
+python tools/export_game_art.py       # 优先使用 derived 透明立绘，压缩背景并刷新 catalog.json
 ```
 
 每次生成的文件尺寸、大小、状态和用量遥测记录在 `generation-manifest.json`；失败时的 stdout/stderr 保存在 `art/logs/`。`source/` 是原图，`preview/` 只是压缩验收缩略图，Godot 只引用 `assets/art/` 中由 `export_game_art.py` 导出的资源，不直接加载 `source/` 或 `preview/`。

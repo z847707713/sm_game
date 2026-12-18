@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T03:07:19.792293+00:00",
+  "generated_at": "2026-12-18T08:59:16.365049+00:00",
   "models": [
     "doubao-seedream-5.0-pro"
   ],
   "counts": {
-    "total": 81,
-    "ready": 33,
-    "missing": 48,
+    "total": 83,
+    "ready": 18,
+    "missing": 65,
     "invalid": 0
   },
   "assets": [
@@ -19,7 +19,7 @@
       "thumb": "preview/characters/shenyan_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7193204,
+      "bytes": 5674166,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -32,7 +32,7 @@
       "thumb": "preview/characters/chenjianguo_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7613777,
+      "bytes": 6096480,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -45,7 +45,7 @@
       "thumb": "preview/characters/hanchanggui_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7175910,
+      "bytes": 6537622,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -58,7 +58,7 @@
       "thumb": "preview/characters/liubaoan_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7629316,
+      "bytes": 5944586,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -71,7 +71,7 @@
       "thumb": "preview/characters/wangxiulan_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7437054,
+      "bytes": 5701978,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -84,7 +84,7 @@
       "thumb": "preview/characters/zhaozhigang_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7456497,
+      "bytes": 6009737,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -97,7 +97,7 @@
       "thumb": "preview/characters/zhangjie_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7881291,
+      "bytes": 6856134,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -110,7 +110,7 @@
       "thumb": "preview/characters/laoli_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7549569,
+      "bytes": 6339928,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -123,7 +123,7 @@
       "thumb": "preview/characters/mazhuren_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 6793638,
+      "bytes": 5345137,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -136,7 +136,7 @@
       "thumb": "preview/characters/qianjin_00_neutral.jpg",
       "width": 1440,
       "height": 2560,
-      "bytes": 7269182,
+      "bytes": 6500266,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -149,7 +149,7 @@
       "thumb": "preview/backgrounds/S01_newsroom.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 7472896,
+      "bytes": 7189212,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -162,7 +162,7 @@
       "thumb": "preview/backgrounds/S02_gate.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 7399271,
+      "bytes": 6450704,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -175,7 +175,7 @@
       "thumb": "preview/backgrounds/S03_courtyard.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 7595682,
+      "bytes": 7720296,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -188,7 +188,7 @@
       "thumb": "preview/backgrounds/S04_stairwell.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 5720581,
+      "bytes": 6695134,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -201,7 +201,7 @@
       "thumb": "preview/backgrounds/S05_wang_home.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 7403300,
+      "bytes": 6997978,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -214,7 +214,7 @@
       "thumb": "preview/backgrounds/S06_zhao_door.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 6427102,
+      "bytes": 5673314,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -227,7 +227,7 @@
       "thumb": "preview/backgrounds/S07_shop.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 7010777,
+      "bytes": 6558044,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -240,7 +240,7 @@
       "thumb": "preview/backgrounds/S08_bike_shed.jpg",
       "width": 2560,
       "height": 1440,
-      "bytes": 7232470,
+      "bytes": 7336746,
       "aspect_ok": true,
       "aspect_warning": null
     },
@@ -248,196 +248,91 @@
       "id": "S09_committee",
       "category": "backgrounds",
       "subject": "夜晚的居委会办公室：老旧办公桌、成堆档案盒和登记表、铁皮文件柜、热水瓶、木椅、墙上的拆迁通知和公告栏，绿色墙裙，日光灯冷清。",
-      "status": "ready",
-      "source": "source/backgrounds/S09_committee.png",
-      "thumb": "preview/backgrounds/S09_committee.jpg",
-      "width": 2560,
-      "height": 1440,
-      "bytes": 7352330,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "S10_power_room",
       "category": "backgrounds",
       "subject": "夜晚老旧小区配电房：半开的铁门、灰色配电箱、闸刀和电表、墙上的停电通知、裸露电线、水泥地，一束冷白灯光，克制不恐怖。",
-      "status": "ready",
-      "source": "source/backgrounds/S10_power_room.png",
-      "thumb": "preview/backgrounds/S10_power_room.jpg",
-      "width": 2560,
-      "height": 1440,
-      "bytes": 7562268,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "S10_rooftop",
       "category": "backgrounds",
-      "subject": "夜晚老居民楼楼顶：水泥平台、晾衣绳、旧水箱、远处工业城市烟囱和低矮楼群，五楼窄窗的方向感，深蓝墨色天空与牛皮纸色云，无人物。",
-      "status": "ready",
-      "source": "source/backgrounds/S10_rooftop.png",
-      "thumb": "preview/backgrounds/S10_rooftop.jpg",
-      "width": 2560,
-      "height": 1440,
-      "bytes": 7188262,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "subject": "夜晚老居民楼楼顶：水泥平台、晾衣绳、旧水箱、远处工业城市烟囱和低矮楼群，五楼窄窗的方向感，深蓝灰色天空与薄云，无人物。",
+      "status": "missing"
     },
     {
       "id": "S11_restaurant",
       "category": "backgrounds",
       "subject": "夜晚街边小饭馆：油腻木桌、长条凳、一碟花生米、啤酒瓶和玻璃杯、后厨蒸汽与暖灯、墙上旧菜单黑板、门边塑料门帘，生活气息浓。",
-      "status": "ready",
-      "source": "source/backgrounds/S11_restaurant.png",
-      "thumb": "preview/backgrounds/S11_restaurant.jpg",
-      "width": 2560,
-      "height": 1440,
-      "bytes": 7054424,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "S12_layout",
       "category": "backgrounds",
       "subject": "深夜报社拼版桌：宽大桌面上摊开的报纸版面样纸、卡片、直尺、红笔、浆糊、铅字盒、台灯和搪瓷杯，背景是虚化的编辑部文件柜。",
-      "status": "ready",
-      "source": "source/backgrounds/S12_layout.png",
-      "thumb": "preview/backgrounds/S12_layout.jpg",
-      "width": 2560,
-      "height": 1440,
-      "bytes": 8219635,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "S13_alley",
       "category": "backgrounds",
       "subject": "三周后黄昏的报社后巷：斑驳砖墙、墙根阴影、旧水暖维修纸牌、远处街道和骑自行车的人剪影、秋风卷起报纸，气氛克制怅然，无清晰人物面部。",
-      "status": "ready",
-      "source": "source/backgrounds/S13_alley.png",
-      "thumb": "preview/backgrounds/S13_alley.jpg",
-      "width": 2560,
-      "height": 1440,
-      "bytes": 7644972,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "shenyan_01_serious",
       "category": "characters",
       "subject": "认真专注，眉头微蹙，握紧采访本，正在追问。",
-      "status": "ready",
-      "source": "source/characters/shenyan_01_serious.png",
-      "thumb": "preview/characters/shenyan_01_serious.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7582544,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "shenyan_02_surprised",
       "category": "characters",
       "subject": "惊讶错愕，眼睛睁大，身体微微后仰，采访本停在半空。",
-      "status": "ready",
-      "source": "source/characters/shenyan_02_surprised.png",
-      "thumb": "preview/characters/shenyan_02_surprised.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7699125,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "shenyan_03_guilty",
       "category": "characters",
       "subject": "愧疚低落，眼神避开镜头，肩膀下沉，把采访本抱在胸前。",
-      "status": "ready",
-      "source": "source/characters/shenyan_03_guilty.png",
-      "thumb": "preview/characters/shenyan_03_guilty.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7360911,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "chenjianguo_01_joking",
       "category": "characters",
       "subject": "调侃轻笑，眼角皱纹收起，端着保温杯，神态松弛。",
-      "status": "ready",
-      "source": "source/characters/chenjianguo_01_joking.png",
-      "thumb": "preview/characters/chenjianguo_01_joking.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7753138,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "chenjianguo_02_stern",
       "category": "characters",
       "subject": "严肃锐利，眉头压低，夹烟的手停住，目光直视前方。",
-      "status": "ready",
-      "source": "source/characters/chenjianguo_02_stern.png",
-      "thumb": "preview/characters/chenjianguo_02_stern.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7623143,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "chenjianguo_03_grave",
       "category": "characters",
       "subject": "沉重惋惜，眼神下垂，嘴角紧绷，保温杯握得很紧。",
-      "status": "ready",
-      "source": "source/characters/chenjianguo_03_grave.png",
-      "thumb": "preview/characters/chenjianguo_03_grave.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7715111,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "hanchanggui_01_sad",
       "category": "characters",
       "subject": "愁苦悲伤，眼眶微红，低头看着自己粗糙的手。",
-      "status": "ready",
-      "source": "source/characters/hanchanggui_01_sad.png",
-      "thumb": "preview/characters/hanchanggui_01_sad.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7557796,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "hanchanggui_02_anxious",
       "category": "characters",
       "subject": "焦急为难，眉头紧锁，双手不知所措地搓着衣角。",
-      "status": "ready",
-      "source": "source/characters/hanchanggui_02_anxious.png",
-      "thumb": "preview/characters/hanchanggui_02_anxious.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7420167,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "liubaoan_01_nervous",
       "category": "characters",
       "subject": "紧张心虚，眼神躲闪，缩着脖子，把手电筒攥紧。",
-      "status": "ready",
-      "source": "source/characters/liubaoan_01_nervous.png",
-      "thumb": "preview/characters/liubaoan_01_nervous.jpg",
-      "width": 1440,
-      "height": 2560,
-      "bytes": 7938352,
-      "aspect_ok": true,
-      "aspect_warning": null
+      "status": "missing"
     },
     {
       "id": "liubaoan_02_apologetic",
@@ -725,6 +620,18 @@
       "id": "DED08_outsider_false_theory",
       "category": "deductions",
       "subject": "半截塑料绳、墙灰和一扇被误认为有人翻过的窗，暗红连线末端是一个断裂的问号，表达推不下去的错误推论。",
+      "status": "missing"
+    },
+    {
+      "id": "T12_late_night_call",
+      "category": "clues",
+      "subject": "深夜小卖部柜台上的一部投币公用电话，听筒线缠着胶布，旁边压着一包赊账的烟和半张记着“借钱”二字的草纸，暖黄灯下带一点市井气。",
+      "status": "missing"
+    },
+    {
+      "id": "DED09_only_two_left",
+      "category": "deductions",
+      "subject": "五号楼剖面剪影：熄灯的五楼只剩两扇门透出微光，时间线上一枚“22:40—23:50”的印章压住五楼，楼下小卖部一盏灯亮着，表达“坠楼那会儿楼上只剩两个人”。",
       "status": "missing"
     }
   ]

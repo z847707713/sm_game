@@ -187,7 +187,7 @@ p {{ margin:10px 0 0; color:#b9ad9d; font-size:13px; line-height:1.65; }}
 </head>
 <body>
 <h1>《署名》美术验收画册</h1>
-<p class="note">皮影 / 剪纸方向。点击图片查看原图。生成成功只代表文件可用，人物神态、结构错误、场景细节与风格是否满意仍需逐张目测。<br>本页由 <code>python tools/build_art_preview.py</code> 生成；重新运行可刷新进度。</p>
+<p class="note">角色与场景：二维动漫风；线索、道具与推论卡：纸质档案 / 剪影风。点击图片查看原图。生成成功只代表文件可用，人物神态、结构错误、场景细节与风格是否满意仍需逐张目测。<br>本页由 <code>python tools/build_art_preview.py</code> 生成；重新运行可刷新进度。</p>
 <div class="toolbar">
 <button class="active" data-filter="all">全部</button>
 <button data-filter="characters">角色</button>
