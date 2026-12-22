@@ -172,9 +172,28 @@ def main() -> int:
         group = config[category]
         prompt = group["prompt_prefix"] + job["subject"] + group.get("prompt_suffix", "")
         size = group["size"]
-        reference = ROOT / job.get("reference", config["reference"])
-        if not reference.is_file():
-            raise RuntimeError(f"{job_id} 的参考图不存在：{reference}")
+        reference_values = job.get("references")
+        if reference_values is None:
+            primary_reference = job.get("reference", config["reference"])
+            if job.get("reference") and group.get("include_style_with_job_reference"):
+                reference_values = [config["reference"], primary_reference]
+            else:
+                reference_values = [primary_reference]
+            reference_values = [
+                *reference_values,
+                *group.get("extra_references", []),
+            ]
+
+        references = []
+        seen_references = set()
+        for value in reference_values:
+            reference = ROOT / value
+            if not reference.is_file():
+                raise RuntimeError(f"{job_id} 的参考图不存在：{reference}")
+            reference_key = reference.resolve()
+            if reference_key not in seen_references:
+                seen_references.add(reference_key)
+                references.append(reference)
 
         with tempfile.TemporaryDirectory(prefix=f"byline-{job_id}-") as tmp:
             staging = Path(tmp)
@@ -187,8 +206,6 @@ def main() -> int:
                 config["model"],
                 "--modality",
                 "image",
-                "--input",
-                f"reference_image:@{reference}",
                 "--inline-local",
                 "--size",
                 size,
@@ -197,6 +214,11 @@ def main() -> int:
                 "--watermark=false",
                 "--save-to",
                 str(staging),
+                *[
+                    value
+                    for reference in references
+                    for value in ("--input", f"reference_image:@{reference}")
+                ],
                 "--no-gallery",
                 "--no-open",
                 "--format",

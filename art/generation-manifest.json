@@ -1,6 +1,6 @@
 {
   "model": "doubao-seedream-5.0-pro",
-  "updated_at": "2026-12-18T08:54:48.966297+00:00",
+  "updated_at": "2026-12-22T05:35:29.975128+00:00",
   "records": {
     "shenyan_00_neutral": {
       "status": "existing",
@@ -8,15 +8,18 @@
       "width": 1440,
       "height": 2560,
       "bytes": 5674166,
-      "updated_at": "2026-12-18T08:35:06.947870+00:00"
+      "updated_at": "2026-12-21T08:43:55.099730+00:00"
     },
     "chenjianguo_00_neutral": {
-      "status": "existing",
+      "status": "succeeded",
       "file": "art\\source\\characters\\chenjianguo_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "bytes": 6096480,
-      "updated_at": "2026-12-18T08:35:06.949648+00:00"
+      "bytes": 1544669,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:28.390733+00:00"
     },
     "hanchanggui_00_neutral": {
       "status": "existing",
@@ -24,77 +27,66 @@
       "width": 1440,
       "height": 2560,
       "bytes": 6537622,
-      "updated_at": "2026-12-18T08:35:06.951327+00:00"
+      "updated_at": "2026-12-21T08:43:55.107949+00:00"
     },
     "liubaoan_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\liubaoan_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
       "bytes": 5944586,
-      "usage": null,
-      "updated_at": "2026-12-18T08:36:35.062226+00:00"
+      "updated_at": "2026-12-21T08:43:55.111042+00:00"
     },
     "wangxiulan_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\wangxiulan_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
       "bytes": 5701978,
-      "usage": null,
-      "updated_at": "2026-12-18T08:38:00.161558+00:00"
+      "updated_at": "2026-12-21T08:43:55.113729+00:00"
     },
     "zhaozhigang_00_neutral": {
       "status": "succeeded",
       "file": "art\\source\\characters\\zhaozhigang_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 6009737,
-      "usage": null,
-      "updated_at": "2026-12-18T08:39:34.388260+00:00"
+      "bytes": 1621532,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "zhangjie_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\zhangjie_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
       "bytes": 6856134,
-      "usage": null,
-      "updated_at": "2026-12-18T08:40:57.874599+00:00"
+      "updated_at": "2026-12-21T08:43:55.121081+00:00"
     },
     "laoli_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\laoli_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
       "bytes": 6339928,
-      "usage": null,
-      "updated_at": "2026-12-18T08:42:21.863774+00:00"
+      "updated_at": "2026-12-21T08:43:55.124000+00:00"
     },
     "mazhuren_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\mazhuren_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
       "bytes": 5345137,
-      "usage": null,
-      "updated_at": "2026-12-18T08:43:48.418850+00:00"
+      "updated_at": "2026-12-21T08:43:55.127154+00:00"
     },
     "qianjin_00_neutral": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\characters\\qianjin_00_neutral.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
       "bytes": 6500266,
-      "usage": null,
-      "updated_at": "2026-12-18T08:45:06.814371+00:00"
+      "updated_at": "2026-12-21T08:43:55.130304+00:00"
     },
     "S01_newsroom": {
       "status": "existing",
@@ -102,227 +94,778 @@
       "width": 2560,
       "height": 1440,
       "bytes": 7189212,
-      "updated_at": "2026-12-18T08:45:06.817148+00:00"
+      "updated_at": "2026-12-21T08:43:55.133080+00:00"
     },
     "S02_gate": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S02_gate.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 6450704,
-      "usage": null,
-      "updated_at": "2026-12-18T08:46:25.220882+00:00"
+      "updated_at": "2026-12-21T08:43:55.136184+00:00"
     },
     "S03_courtyard": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S03_courtyard.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 7720296,
-      "usage": null,
-      "updated_at": "2026-12-18T08:47:49.345713+00:00"
+      "updated_at": "2026-12-21T08:43:55.138948+00:00"
     },
     "S04_stairwell": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S04_stairwell.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 6695134,
-      "usage": null,
-      "updated_at": "2026-12-18T08:49:07.994147+00:00"
+      "updated_at": "2026-12-21T08:43:55.141913+00:00"
     },
     "S05_wang_home": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S05_wang_home.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 6997978,
-      "usage": null,
-      "updated_at": "2026-12-18T08:50:39.563016+00:00"
+      "updated_at": "2026-12-21T08:43:55.144967+00:00"
     },
     "S06_zhao_door": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S06_zhao_door.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 5673314,
-      "usage": null,
-      "updated_at": "2026-12-18T08:51:59.730556+00:00"
+      "updated_at": "2026-12-21T08:43:55.147463+00:00"
     },
     "S07_shop": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S07_shop.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 6558044,
-      "usage": null,
-      "updated_at": "2026-12-18T08:53:21.462006+00:00"
+      "updated_at": "2026-12-21T08:43:55.150437+00:00"
     },
     "S08_bike_shed": {
-      "status": "succeeded",
+      "status": "existing",
       "file": "art\\source\\backgrounds\\S08_bike_shed.png",
       "width": 2560,
       "height": 1440,
-      "format": "PNG",
       "bytes": 7336746,
-      "usage": null,
-      "updated_at": "2026-12-18T08:54:47.145787+00:00"
+      "updated_at": "2026-12-21T08:43:55.153235+00:00"
     },
     "S09_committee": {
-      "status": "failed",
-      "returncode": 1,
-      "updated_at": "2026-12-18T08:54:48.966280+00:00"
+      "status": "succeeded",
+      "file": "art\\source\\backgrounds\\S09_committee.png",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 1419605,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:29.975128+00:00"
     },
     "S10_power_room": {
       "status": "succeeded",
       "file": "art\\source\\backgrounds\\S10_power_room.png",
-      "width": 2560,
-      "height": 1440,
-      "format": "PNG",
-      "bytes": 7562268,
-      "usage": null,
-      "updated_at": "2026-12-16T01:59:56.448834+00:00"
+      "width": 2048,
+      "height": 1152,
+      "bytes": 1544210,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:29.975128+00:00"
     },
     "S10_rooftop": {
       "status": "succeeded",
       "file": "art\\source\\backgrounds\\S10_rooftop.png",
-      "width": 2560,
-      "height": 1440,
-      "format": "PNG",
-      "bytes": 7188262,
-      "usage": null,
-      "updated_at": "2026-12-16T02:01:26.288535+00:00"
+      "width": 2048,
+      "height": 1152,
+      "bytes": 1605585,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:29.975128+00:00"
     },
     "S11_restaurant": {
       "status": "succeeded",
       "file": "art\\source\\backgrounds\\S11_restaurant.png",
-      "width": 2560,
-      "height": 1440,
-      "format": "PNG",
-      "bytes": 7054424,
-      "usage": null,
-      "updated_at": "2026-12-16T02:02:48.669350+00:00"
+      "width": 2048,
+      "height": 1152,
+      "bytes": 2026848,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:29.975128+00:00"
     },
     "S12_layout": {
       "status": "succeeded",
       "file": "art\\source\\backgrounds\\S12_layout.png",
-      "width": 2560,
-      "height": 1440,
-      "format": "PNG",
-      "bytes": 8219635,
-      "usage": null,
-      "updated_at": "2026-12-16T02:04:28.175663+00:00"
+      "width": 2048,
+      "height": 1152,
+      "bytes": 1849847,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:29.975128+00:00"
     },
     "S13_alley": {
       "status": "succeeded",
       "file": "art\\source\\backgrounds\\S13_alley.png",
-      "width": 2560,
-      "height": 1440,
-      "format": "PNG",
-      "bytes": 7644972,
-      "usage": null,
-      "updated_at": "2026-12-16T02:05:54.220884+00:00"
+      "width": 2048,
+      "height": 1152,
+      "bytes": 1903880,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T05:35:29.975128+00:00"
     },
     "shenyan_01_serious": {
       "status": "succeeded",
       "file": "art\\source\\characters\\shenyan_01_serious.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7582544,
-      "usage": null,
-      "updated_at": "2026-12-16T02:16:51.889537+00:00"
+      "bytes": 1855137,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "shenyan_02_surprised": {
       "status": "succeeded",
       "file": "art\\source\\characters\\shenyan_02_surprised.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7699125,
-      "usage": null,
-      "updated_at": "2026-12-16T02:17:34.800813+00:00"
+      "bytes": 1933030,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "shenyan_03_guilty": {
       "status": "succeeded",
       "file": "art\\source\\characters\\shenyan_03_guilty.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7360911,
-      "usage": null,
-      "updated_at": "2026-12-16T02:18:18.908959+00:00"
+      "bytes": 1842275,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "chenjianguo_01_joking": {
       "status": "succeeded",
       "file": "art\\source\\characters\\chenjianguo_01_joking.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7753138,
-      "usage": null,
-      "updated_at": "2026-12-16T02:19:02.178817+00:00"
+      "bytes": 1360496,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "chenjianguo_02_stern": {
       "status": "succeeded",
       "file": "art\\source\\characters\\chenjianguo_02_stern.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7623143,
-      "usage": null,
-      "updated_at": "2026-12-16T02:19:52.033943+00:00"
+      "bytes": 1553834,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "chenjianguo_03_grave": {
       "status": "succeeded",
       "file": "art\\source\\characters\\chenjianguo_03_grave.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7715111,
-      "usage": null,
-      "updated_at": "2026-12-16T02:20:35.778197+00:00"
+      "bytes": 1456286,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "hanchanggui_01_sad": {
       "status": "succeeded",
       "file": "art\\source\\characters\\hanchanggui_01_sad.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7557796,
-      "usage": null,
-      "updated_at": "2026-12-16T02:21:23.291176+00:00"
+      "bytes": 2125685,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "hanchanggui_02_anxious": {
       "status": "succeeded",
       "file": "art\\source\\characters\\hanchanggui_02_anxious.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7420167,
-      "usage": null,
-      "updated_at": "2026-12-16T02:22:03.965384+00:00"
+      "bytes": 2069449,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "liubaoan_01_nervous": {
       "status": "succeeded",
       "file": "art\\source\\characters\\liubaoan_01_nervous.png",
       "width": 1440,
       "height": 2560,
-      "format": "PNG",
-      "bytes": 7938352,
-      "usage": null,
-      "updated_at": "2026-12-16T02:22:42.292186+00:00"
+      "bytes": 1800386,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     },
     "liubaoan_02_apologetic": {
-      "status": "failed",
-      "returncode": 1,
-      "updated_at": "2026-12-16T02:22:46.490478+00:00"
+      "status": "succeeded",
+      "file": "art\\source\\characters\\liubaoan_02_apologetic.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1820200,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "E01_plastic_rope": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E01_plastic_rope.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 895125,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E02_liquor_bottle": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E02_liquor_bottle.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 712553,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E03_window_scratches": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E03_window_scratches.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1469052,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E04_wall_plaster": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E04_wall_plaster.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1167014,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E05_fingernail_lime": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E05_fingernail_lime.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 931425,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E06_hand_scratches": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E06_hand_scratches.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 786862,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E07_visitor_register": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E07_visitor_register.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 776877,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E08_iou": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E08_iou.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 747962,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E09_factory_badge": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E09_factory_badge.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1146503,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E10_power_outage": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E10_power_outage.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 765082,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "E11_repair_ledger": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\E11_repair_ledger.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1036704,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T01_eight_years_sober": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T01_eight_years_sober.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 743114,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T02_money_argument": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T02_money_argument.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 995969,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T03_son_away": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T03_son_away.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 955035,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T04_police_accident": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T04_police_accident.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 864988,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T05_broken_window": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T05_broken_window.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1239855,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T06_knocked_twice": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T06_knocked_twice.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 919623,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T07_laid_off": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T07_laid_off.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1084096,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T08_middle_man_upstairs": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T08_middle_man_upstairs.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1056111,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T09_never_drinks": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T09_never_drinks.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1094549,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T10_scraping_money": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T10_scraping_money.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 886758,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T11_creditor_visits": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T11_creditor_visits.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1096491,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "D01_police_conclusion": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\D01_police_conclusion.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 865325,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "D02_repair_requests": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\D02_repair_requests.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 832689,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "D03_layoff_list": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\D03_layoff_list.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 829140,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED01_disguised_alcohol": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED01_disguised_alcohol.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 901654,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED02_struggle_window": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED02_struggle_window.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1088436,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED03_debt_argument": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED03_debt_argument.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1025457,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED04_present_during_fall": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED04_present_during_fall.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 907100,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED05_blackout_cover": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED05_blackout_cover.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 779866,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED06_motive_debt": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED06_motive_debt.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1260411,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED07_false_suspect": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED07_false_suspect.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1001734,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED08_outsider_false_theory": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED08_outsider_false_theory.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 1014233,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "T12_late_night_call": {
+      "status": "succeeded",
+      "file": "art\\source\\clues\\T12_late_night_call.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 929085,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "DED09_only_two_left": {
+      "status": "succeeded",
+      "file": "art\\source\\deductions\\DED09_only_two_left.png",
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG",
+      "bytes": 763545,
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:18:29.602797+00:00"
+    },
+    "wangxiulan_01_warm": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\wangxiulan_01_warm.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1779851,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "wangxiulan_02_sad": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\wangxiulan_02_sad.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1714334,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "zhaozhigang_01_evasive": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\zhaozhigang_01_evasive.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1658735,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "zhaozhigang_02_angry": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\zhaozhigang_02_angry.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1705275,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "zhaozhigang_03_ashamed": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\zhaozhigang_03_ashamed.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1737941,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "zhangjie_01_chatty": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\zhangjie_01_chatty.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 2034165,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "zhangjie_02_mysterious": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\zhangjie_02_mysterious.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 2300409,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "laoli_01_sigh": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\laoli_01_sigh.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 2121935,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "laoli_02_cautious": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\laoli_02_cautious.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 2079652,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "mazhuren_01_official": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\mazhuren_01_official.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1381532,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "mazhuren_02_helpless": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\mazhuren_02_helpless.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1425256,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "qianjin_01_fakesmile": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\qianjin_01_fakesmile.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1980636,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "qianjin_02_panic": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\qianjin_02_panic.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1940084,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
+    },
+    "qianjin_03_defeated": {
+      "status": "succeeded",
+      "file": "art\\source\\characters\\qianjin_03_defeated.png",
+      "width": 1440,
+      "height": 2560,
+      "bytes": 1964169,
+      "format": "png",
+      "provider": "bing-image-creator",
+      "model": "MAI-Image-2.6-Flash",
+      "updated_at": "2026-12-22T03:53:01.206661+00:00"
     }
   }
 }

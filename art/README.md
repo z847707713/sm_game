@@ -2,9 +2,9 @@
 
 > 当前方向（2026-12-18 起）：**角色与场景采用二维动漫风**。角色以沈砚第二版为基准，场景以 S01 第三版为基准；风格参考和各轮样图见 `style-explore/anime-reference/`。
 >
-> **线索、道具与推论卡暂不换风**，继续使用皮影 / 剪纸剪影与牛皮纸档案质感。旧皮影风角色和场景原图、透明立绘及导出资源已归档到 `source/_archive/20261218-piying-to-anime/`。
+> **线索、道具与推论卡也已改用二维动漫画风**（2026-12-21 修正）：与角色/场景同一套手绘赛璐璐风格——干净深色轮廓线、平整色块、少量明确阴影，深灰蓝纯色背景 + 极细暗红边框；不再使用皮影/剪纸风。旧皮影风角色和场景原图、透明立绘及导出资源已归档到 `source/_archive/20261218-piying-to-anime/`。
 >
-> **迁移进度（2026-12-18 暂停）**：10 张角色标准像与 S01–S08 共 8 张场景已生成并通过文件校验；因 Agent Plan 月度额度耗尽，S09、S10 两张、S11、S12、S13 共 6 张场景及 24 张表情尚未生成。`assets/art/` 正式导出资源暂未切换为这批半成品，恢复后先运行两份生成清单，再重新抠图、预览和导出。**续跑步骤、剩余清单和赵志刚 / 沈砚的年龄修订提示词见 `resume-plan.md`。**
+> **迁移进度（2026-12-22 更新）**：10 张角色标准像（含 24 张表情差分，`source/characters/` 共 34 张）、14 张场景（S01–S13，其中 S10 两张）与 35 张线索/推论卡已全部有图，验收画册 **ready 83 / 83**。陈建国、赵志刚标准像已用 Bing Image Creator 图生图重做为统一二维动画风（赵志刚补全左手）；24 张表情差分全部用 Bing 图生图完成；场景 S09_committee、S10_power_room、S10_rooftop、S11_restaurant、S12_layout、S13_alley 均改用 Bing 重出（1248×832 裁 16:9 放大到 2048×1152；旧 ChatGPT / Gemini / 魔搭版本已归档到 `free-image-out/scenes/_rejected/`），S01–S08 保留 Seedream 2560×1440。**35 张线索/推论卡**已用具体分镜式情景画面重做并入库（`source/clues/` 26 张、`source/deductions/` 9 张，1024×1024 PNG）。上述 Bing 批次模型为 `MAI-Image-2.6-Flash`，经 Bing Image Creator + OpenCode 应用内浏览器登录态生成，逐张做过无水印检测与五指/文字验收。**`assets/art/` 正式导出资源仍未切换为这批新图，全部定稿前不要跑 `export_game_art.py`。续跑与归档说明见 `resume-plan.md`。**
 >
 > 本目录保存 AI 生成原图、筛选记录和后续处理后的游戏资源。角色与场景均以 2003 年前后的中国北方工业小城为背景；画面中不生成需要准确阅读的文字，报纸、证件、招牌上的文字由 Godot 后期叠加。
 
@@ -16,7 +16,8 @@ art/
 ├─ source/              # 模型生成的原始图，不直接视为最终游戏资源
 │  ├─ characters/       # 角色标准像与表情差分
 │  ├─ backgrounds/      # 场景背景
-│  └─ clues/            # 线索、推论与道具图
+│  ├─ clues/            # 26 张线索与道具图
+│  └─ deductions/       # 9 张推论卡
 ├─ derived/             # 派生资源（由脚本生成，不手改）
 │  └─ characters/       # 去背后的透明 PNG，导出脚本优先取这里
 └─ ../assets/art/       # 压缩后的 JPG / 角色 PNG 与 catalog.json，Godot 实际加载
@@ -37,8 +38,8 @@ art/
 
 ### 线索、道具与推论卡
 
-- 暂时沿用皮影 / 剪纸剪影、牛皮纸暖黄、墨黑和暗红，与档案、报纸 UI 保持一致。
-- 本轮不随角色和场景批量换风；若以后单独调整，仍需保证道具轮廓清晰、具体文字由 UI 呈现。
+- 与角色/场景统一为二维动漫画风（手绘赛璐璐、干净深色轮廓线、平整色块、少量明确阴影），深灰蓝纯色背景 + 极细暗红边框，卡片感与档案、报纸 UI 保持一致。
+- 道具轮廓清晰、居中，具体文字由 UI 呈现；画面内不生成可读文字、数字或乱码。
 
 ## 角色识别设计
 
@@ -80,9 +81,9 @@ art/
 
 - `generation-jobs.json`：10 张角色标准像 + 14 张场景；当前动漫风批次沿用已确认的沈砚与 S01，其余重新生成
 - `generation-expressions.json`：24 张表情差分，每张引用对应角色的新动漫风标准像
-- `generation-clues.json`：26 张线索道具 + 9 张推论卡（配置共 35 项）；本轮保持原纸质 / 剪影风格，线索 ID 已与序章文档核对一致
+- `generation-clues.json`：26 张线索道具 + 9 张推论卡（配置共 35 项）；2026-12-21 起改为二维动漫画风（赛璐璐道具卡/推论卡，深灰蓝背景 + 暗红细框），线索 ID 已与序章文档核对一致
 
-生成脚本使用本机 `arkcli` 的 Agent Plan 图像资源，**不会自动重试失败请求**；已有原图会跳过，因此中断后可安全重跑。所有任务共用 `generation-manifest.json`，按唯一 ID 记录状态。
+生成脚本使用本机 `arkcli` 的 Agent Plan 图像资源，**不会自动重试失败请求**；已有原图会跳过，因此中断后可安全重跑。所有任务共用 `generation-manifest.json`，按唯一 ID 记录状态。2026-12-22 实际完成的 Bing 批次（角色重做、24 张表情、6 张场景、35 张线索/推论）由 `free-image-out/` 原图与 `art/logs/register-*.py` 入库，三份配置里的 Seedream 提示词仍保留作后续参考。
 
 ```powershell
 pip install -r tools/requirements.txt
@@ -98,6 +99,26 @@ python tools/build_art_preview.py     # 汇总三份清单，刷新 gallery.html
 python tools/export_game_art.py       # 优先使用 derived 透明立绘，压缩背景并刷新 catalog.json
 ```
 
+**Bing Image Creator 通道：free-image-gen 技能（2026-12-22 当前主力）**
+
+2026-12-22 完成的 35 张线索/推论卡、24 张表情差分、陈建国/赵志刚标准像重做，以及 S09_committee、S10_power_room、S10_rooftop、S11_restaurant、S12_layout、S13_alley 共 6 张场景，均经 `free-image-gen` 技能的 Bing Image Creator 渠道生成：由 OpenCode 应用内浏览器（`tools.browser.*`，标签页在对话旁可见）操作，需先由用户本人在该浏览器登录微软账号并关闭「在我创建的图像上显示水印」。角色/表情用「上传图像」传同角色参考图做图生图，人物用 2:3 图生图后居中裁 9:16 放大到 1440×2560（`art/logs/register-characters.py`、`art/logs/register-expressions.py`）；场景用 3:2 文生图后裁 16:9 放大到 2048×1152（`art/logs/register-scenes.py`）。保存前用 `opencode_browser_save.py` 下载并检测右上角 `Made with AI` 水印，无水印才入库。完整流程见技能 `references/opencode-browser.md`。
+
+**备选通道：MCode 自带图像模型**
+
+火山 Agent Plan 月度额度耗尽时走这条，完整提示词与参数存放在 `generation-mcode.json`：
+
+```powershell
+# 1. 参考图先上传成临时 URL，提示词里按顺序用 图1 / 图2 指代
+mcode-tools upload_temp_url "art/style-explore/anime-reference/reference.png"
+mcode-tools upload_temp_url "art/style-explore/anime-reference/shenyan_v2.png"
+# 2. 拼好 requests 数组后调用（参考图填进 reference_images[].url）
+mcode-tools connector call connector__matrix__generate_image --args-file art/logs/mcode-args.json
+# 3. 取回产物
+mcode-tools get_asset_url <node_id>
+```
+
+出图消耗充值积分，余额不足时返回 `402`（需至少 100 积分可用额度）；签到免费积分不能用于图像生成，所以单批张数有限。生成的原图先放 `style-explore/mcode-<日期>/`，核验通过再装入 `source/characters/`。
+
 每次生成的文件尺寸、大小、状态和用量遥测记录在 `generation-manifest.json`；失败时的 stdout/stderr 保存在 `art/logs/`。`source/` 是原图，`preview/` 只是压缩验收缩略图，Godot 只引用 `assets/art/` 中由 `export_game_art.py` 导出的资源，不直接加载 `source/` 或 `preview/`。
 
 ## 生成与验收约定
@@ -105,6 +126,6 @@ python tools/export_game_art.py       # 优先使用 derived 透明立绘，压�
 1. 每个角色先生成 `*_00_neutral` 标准像，再以标准像为人物参考生成表情差分。
 2. 表情差分保留同一服装、体型、发型与构图，只改变眉眼、嘴部和姿态。
 3. 场景图先作为完整背景使用；可交互热点随后在 Godot 中叠加，不要求模型准确画出所有道具。
-4. 线索图以单体道具为主，统一为牛皮纸卡片底；证词和档案使用抽象图形/文件夹构图，具体文字由 UI 显示。
+4. 线索/推论卡用具体、一眼能懂的分镜式画面（道具特写或情景剪影），深灰蓝纯色底 + 极细暗红圆角边框；画面内不出现可读文字、数字、乱码或水印，具体文字由 UI 显示。
 5. 生成图可能出现多余手指、乱码、重复物件或结构错误。筛选后记录到 manifest；明显不合格的图不进入 `game/`。
 6. `source/` 原图体积较大，是否纳入 Git 由 `.gitignore` 控制；需要保留可重新生成的提示词与文件映射。
