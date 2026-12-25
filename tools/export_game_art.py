@@ -97,6 +97,13 @@ def main() -> int:
             if leftover.stem in asset_ids:
                 leftover.unlink()
                 print(f"removed stale {leftover.relative_to(ROOT)}")
+        # Drop Godot import sidecars whose exported file no longer exists.
+        for sidecar in output_dir.glob("*.import"):
+            resource_name = sidecar.name[: -len(".import")]
+            if not (output_dir / resource_name).is_file() \
+                    and Path(resource_name).stem in asset_ids:
+                sidecar.unlink()
+                print(f"removed stale {sidecar.relative_to(ROOT)}")
 
         catalog[category_name] = dict(sorted(category.items()))
 

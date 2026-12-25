@@ -97,18 +97,18 @@ func _build_background() -> void:
 		bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		var tint: Array = scene_data.get("modulate", [0.82, 0.80, 0.74])
 		if tint.size() >= 3:
-			bg.modulate = Color(float(tint[0]) + 0.18, float(tint[1]) + 0.18, float(tint[2]) + 0.18, 1)
+			bg.modulate = Color(float(tint[0]) + 0.20, float(tint[1]) + 0.20, float(tint[2]) + 0.24, 1)
 		else:
-			bg.modulate = Color(0.82, 0.80, 0.74, 1)
+			bg.modulate = Color(0.86, 0.86, 0.90, 1)
 		BylineUI.set_full_rect(bg)
 		add_child(bg)
 	else:
 		var color := ColorRect.new()
-		color.color = Color("2a231b")
+		color.color = Color("1c232f")
 		BylineUI.set_full_rect(color)
 		add_child(color)
 	var shade := ColorRect.new()
-	shade.color = Color(0.04, 0.032, 0.025, 0.30)
+	shade.color = Color(0.025, 0.035, 0.055, 0.28)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
 
@@ -121,7 +121,7 @@ func _build_scene_header() -> void:
 	top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(top_bar)
 	var plaque := PanelContainer.new()
-	var style := BylineUI.style_box(Color("1c1712", 0.80), Color("5b4b38"), 1, 5)
+	var style := BylineUI.style_box(Color("1b222e", 0.84), Color("465062"), 1, 5)
 	style.content_margin_left = 16
 	style.content_margin_right = 18
 	style.content_margin_top = 6
@@ -254,7 +254,7 @@ func _build_action_bar() -> void:
 	action_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(action_root)
 	action_dock = PanelContainer.new()
-	var dock_style := BylineUI.style_box(Color("17130f", 0.88), Color("6b573e"), 1, 4)
+	var dock_style := BylineUI.style_box(Color("161c26", 0.88), Color("465062"), 1, 4)
 	dock_style.content_margin_left = 10
 	dock_style.content_margin_right = 10
 	dock_style.content_margin_top = 8
@@ -281,18 +281,18 @@ func _make_action_card(key: String, kind: String, caption: String, action: Calla
 	card.focus_mode = Control.FOCUS_NONE
 	card.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	card.custom_minimum_size = Vector2(168, 62)
-	var ink_color := Color("1b1510") if active else BylineUI.PAPER
-	var icon_color := Color("8e3d32") if active else Color("c2a266")
-	var accent_color := Color("8e3d32") if active else Color("5d4a35")
+	var ink_color := Color("1a202a") if active else BylineUI.PAPER
+	var icon_color := BylineUI.RED if active else Color("c9a978")
+	var accent_color := BylineUI.RED if active else Color("465062")
 	var normal: StyleBoxFlat
 	if active:
-		normal = BylineUI.style_box(Color("d8c39a", 0.97), Color("a9844a"), 2, 3)
+		normal = BylineUI.style_box(Color("ded8ca", 0.97), BylineUI.RED_BRIGHT, 2, 3)
 	else:
-		normal = BylineUI.style_box(Color("231c15", 0.94), Color("5d4a35"), 1, 3)
+		normal = BylineUI.style_box(Color("202836", 0.94), Color("3c4656"), 1, 3)
 	card.add_theme_stylebox_override("normal", normal)
-	var hover_bg := Color("e6d4ad", 0.99) if active else Color("33271b", 0.97)
+	var hover_bg := Color("efe8da", 0.99) if active else Color("2b3546", 0.97)
 	card.add_theme_stylebox_override("hover", BylineUI.style_box(hover_bg, BylineUI.GOLD, 2, 3))
-	var pressed_bg := Color("c7b28a", 0.99) if active else Color("1b1611", 0.98)
+	var pressed_bg := Color("cdc7b8", 0.99) if active else Color("1a212d", 0.98)
 	card.add_theme_stylebox_override("pressed", BylineUI.style_box(pressed_bg, BylineUI.RED_BRIGHT, 2, 3))
 	card.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	card.pressed.connect(action)
@@ -325,8 +325,8 @@ func _make_action_card(key: String, kind: String, caption: String, action: Calla
 	caption_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(caption_label)
 	card.mouse_entered.connect(func():
-		icon.set_ink(Color("1b1510") if active else Color("efd091"))
-		caption_label.add_theme_color_override("font_color", Color("1b1510") if active else Color("f4e6c8"))
+		icon.set_ink(Color("1a202a") if active else Color("f2e3c4"))
+		caption_label.add_theme_color_override("font_color", Color("1a202a") if active else Color("fff6e4"))
 		accent.color = BylineUI.RED_BRIGHT if active else BylineUI.GOLD
 	)
 	card.mouse_exited.connect(func():
@@ -335,11 +335,11 @@ func _make_action_card(key: String, kind: String, caption: String, action: Calla
 		accent.color = accent_color
 	)
 	if badge_count > 0:
-		var badge := BylineUI.label(str(badge_count), 12, Color("f4e8cf"))
+		var badge := BylineUI.label(str(badge_count), 12, Color("fff6e4"))
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var badge_style := BylineUI.style_box(Color("9a4237"), Color("e6cfa0"), 1, 9)
+		var badge_style := BylineUI.style_box(Color("a04037"), Color("3a1a17"), 1, 9)
 		badge_style.content_margin_left = 0
 		badge_style.content_margin_right = 0
 		badge_style.content_margin_top = 0
@@ -437,7 +437,7 @@ func _build_list_button() -> void:
 
 func _build_exit_bar() -> void:
 	exit_bar = PanelContainer.new()
-	var style := BylineUI.style_box(Color("1c1712", 0.82), Color("574836"))
+	var style := BylineUI.style_box(Color("1b222e", 0.86), Color("3c4656"))
 	style.content_margin_left = 10
 	style.content_margin_right = 10
 	style.content_margin_top = 6
@@ -521,7 +521,7 @@ func _flash_pulse_exits() -> void:
 		if button == null or not is_instance_valid(button):
 			continue
 		var tween := create_tween()
-		tween.tween_property(button, "modulate", Color(1.45, 1.28, 0.78, 1.0), 0.15)
+		tween.tween_property(button, "modulate", Color(1.3, 1.18, 0.86, 1.0), 0.15)
 		tween.tween_property(button, "modulate", Color(1, 1, 1, 1), 0.15)
 	pulse_ids.clear()
 
@@ -552,22 +552,22 @@ func _make_topic_option(label_text: String, action: Callable) -> Button:
 	option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	option.custom_minimum_size = Vector2(0, 46)
 	option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var normal := BylineUI.style_box(Color("181310", 0.97), Color("7c6446"), 1, 2)
+	var normal := BylineUI.style_box(Color("18202b", 0.97), Color("4a5568"), 1, 2)
 	normal.shadow_color = Color(0, 0, 0, 0.4)
 	normal.shadow_size = 5
 	normal.shadow_offset = Vector2(0, 2)
 	option.add_theme_stylebox_override("normal", normal)
-	var hover := BylineUI.style_box(BylineUI.PAPER, BylineUI.GOLD, 2, 2)
+	var hover := BylineUI.style_box(BylineUI.PAPER, BylineUI.RED_BRIGHT, 2, 2)
 	hover.shadow_color = Color(0, 0, 0, 0.4)
 	hover.shadow_size = 5
 	hover.shadow_offset = Vector2(0, 2)
 	option.add_theme_stylebox_override("hover", hover)
-	var pressed_style := BylineUI.style_box(Color("bfa87c"), BylineUI.RED_BRIGHT, 2, 2)
+	var pressed_style := BylineUI.style_box(Color("cdc7b8"), BylineUI.RED_BRIGHT, 2, 2)
 	option.add_theme_stylebox_override("pressed", pressed_style)
 	option.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	option.pressed.connect(action)
 	var accent := ColorRect.new()
-	accent.color = Color("7c6446")
+	accent.color = Color("4a5568")
 	accent.anchor_left = 0.0
 	accent.anchor_top = 0.0
 	accent.anchor_right = 0.0
@@ -594,13 +594,13 @@ func _make_topic_option(label_text: String, action: Callable) -> Button:
 	row.add_child(caption)
 	option.mouse_entered.connect(func():
 		pointer.add_theme_color_override("font_color", BylineUI.RED_BRIGHT)
-		caption.add_theme_color_override("font_color", Color("1b1510"))
+		caption.add_theme_color_override("font_color", Color("1a202a"))
 		accent.color = BylineUI.RED_BRIGHT
 	)
 	option.mouse_exited.connect(func():
 		pointer.add_theme_color_override("font_color", BylineUI.GOLD)
 		caption.add_theme_color_override("font_color", BylineUI.PAPER)
-		accent.color = Color("7c6446")
+		accent.color = Color("4a5568")
 	)
 	return option
 
@@ -612,10 +612,10 @@ func _build_fallback_layer() -> void:
 	fallback_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(fallback_layer)
 	var dim := ColorRect.new()
-	dim.color = Color(0.04, 0.032, 0.025, 0.45)
+	dim.color = Color(0.02, 0.028, 0.045, 0.45)
 	BylineUI.set_full_rect(dim)
 	fallback_layer.add_child(dim)
-	var panel := BylineUI.panel(Color("1d1813", 0.94), Color("6b573e"))
+	var panel := BylineUI.panel(Color("18202b", 0.95), Color("3c4656"))
 	panel.anchor_left = 0.16
 	panel.anchor_top = 0.14
 	panel.anchor_right = 0.62
@@ -851,7 +851,7 @@ func _start_topic(topic: Dictionary) -> void:
 		return
 	var requirements: Dictionary = topic.get("requires", {})
 	if not game.state.requirements_met(requirements):
-		game.toast(game.state.requirement_hint(requirements), Color("d9a477"))
+		game.toast(game.state.requirement_hint(requirements), Color("e0a887"))
 		return
 	if game.state.action_is_done(topic):
 		return
@@ -889,7 +889,7 @@ func _start_action(action: Dictionary) -> void:
 	_close_exit_bar()
 	var requirements: Dictionary = action.get("requires", {})
 	if not game.state.requirements_met(requirements):
-		game.toast(game.state.requirement_hint(requirements), Color("d9a477"))
+		game.toast(game.state.requirement_hint(requirements), Color("e0a887"))
 		return
 	if game.state.action_is_done(action):
 		return
@@ -973,7 +973,7 @@ func _close_fallback() -> void:
 ## 不再借彩色 emoji 表现操作。
 class ActionIcon extends Control:
 	var kind := "talk"
-	var ink := Color("c2a266")
+	var ink := Color("c9a978")
 
 	func setup(icon_kind: String, color: Color) -> void:
 		kind = icon_kind

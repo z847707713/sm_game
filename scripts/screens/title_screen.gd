@@ -9,11 +9,11 @@ func _ready() -> void:
 	bg.texture = BylineArt.background("S01_newsroom")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(0.52, 0.48, 0.42, 1)
+	bg.modulate = Color(0.82, 0.84, 0.88, 1)
 	BylineUI.set_full_rect(bg)
 	add_child(bg)
 	var shade := ColorRect.new()
-	shade.color = Color(0.055, 0.043, 0.032, 0.62)
+	shade.color = Color(0.035, 0.048, 0.072, 0.56)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
 
@@ -59,7 +59,7 @@ func _ready() -> void:
 	var quit_button := BylineUI.button("退出", func(): get_tree().quit())
 	quit_button.custom_minimum_size = Vector2(110, 50)
 	buttons.add_child(quit_button)
-	vbox.add_child(BylineUI.label("鼠标点击 / Enter 推进对话 · N 采访本 · R 推理板 · M 地图", 13, Color("8f8373")))
+	vbox.add_child(BylineUI.label("鼠标点击 / Enter 推进对话 · N 采访本 · R 推理板 · M 地图", 13, Color("8b95a6")))
 
 
 func _on_new_game() -> void:

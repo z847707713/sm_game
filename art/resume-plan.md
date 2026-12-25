@@ -17,7 +17,8 @@
 
 - 已生成原图在 `art/source/characters/`（34 张：10 标准像 + 24 表情）、`art/source/backgrounds/`（14 张）、`art/source/clues/`、`art/source/deductions/`。
 - 已抠图透明立绘在 `art/derived/characters/`（34 张）。
-- **`assets/art/` 正式导出资源尚未切换**，游戏目前仍使用旧版完整资源；全部验收通过后再运行 `python tools/export_game_art.py`。
+- **`assets/art/` 已切换为全部新图**（2026-12-22 运行 `python tools/export_game_art.py` 导出 34 角色 PNG / 14 场景 JPG / 26 线索 JPG / 9 推论 JPG，共 83 张，并清理了旧角色 `.jpg.import` 残留）。
+- 游戏 UI 已同步统一为动漫风：`scripts/ui_kit.gd` 与各 screen 由旧棕纸/金字/楷体改为深灰蓝面板、暖米白文字、暗红细边框与无衬线标题；采访本/推理板与对质材料弹窗的线索/推论图已加统一的暗底细框卡片，材料弹窗补上缩略图。
 - 旧图与旧导出资源归档：`art/source/_archive/20261218-piying-to-anime/`；陈建国旧标准像归档在 `art/source/_archive/chenjianguo_00_neutral/`。
 - Bing 原图与废弃候选：`free-image-out/expressions/raw/`、`free-image-out/expressions/_rejected/`、`free-image-out/characters/raw/`、`free-image-out/characters/_rejected/`、`free-image-out/scenes/raw/`、`free-image-out/scenes/_rejected/`、`free-image-out/clues/`。
 
@@ -58,4 +59,4 @@
 - 重点检查：陈建国/赵志刚与沈砚并排是否像同一部二维动画的角色；24 张表情与对应标准像的发型、服装、道具一致。
 - 场景检查：无写实材质、无可读/伪文字、无现代物品、无水印。
 - 线索与推论卡：二维动漫画风统一；不得出现可读文字、数字或乱码文字。
-- 正式导出前不要运行 `export_game_art.py`，否则会把半成品写进 `assets/art/`。
+- 单张重做验证通过后，随时可重跑 `export_game_art.py` 刷新 `assets/art/`（脚本会自动清掉被替换格式的旧 `.import`）。

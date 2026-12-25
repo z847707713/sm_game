@@ -17,7 +17,7 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	BylineUI.set_full_rect(center)
 	add_child(center)
-	var panel := BylineUI.panel(Color("1d1813", 0.99), Color("806849"))
+	var panel := BylineUI.panel(Color("1b222e", 0.99), Color("4a5568"))
 	panel.custom_minimum_size = Vector2(1040, 620)
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -47,6 +47,8 @@ func _ready() -> void:
 		if game.state.has_clue(clue["id"]):
 			clue_entries.append({
 				"id": clue["id"],
+				"kind": "clue",
+				"art": str(clue.get("art", "")),
 				"title": str(clue.get("name", clue["id"])),
 				"desc": str(clue.get("desc", "")),
 			})
@@ -56,6 +58,8 @@ func _ready() -> void:
 		if game.state.has_deduction(deduction_id):
 			deduction_entries.append({
 				"id": deduction_id,
+				"kind": "deduction",
+				"art": str(deduction.get("art", "")),
 				"title": "推论卡 · %s" % str(deduction.get("result", deduction_id)),
 				"desc": str(deduction.get("desc", "")),
 			})
@@ -86,12 +90,40 @@ func _build_grid(entries: Array) -> GridContainer:
 	grid.add_theme_constant_override("v_separation", 10)
 	for entry in entries:
 		var button := BylineUI.button("", func(): _select(str(entry["id"])))
-		button.custom_minimum_size = Vector2(300, 96)
+		button.custom_minimum_size = Vector2(300, 104)
 		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		row.offset_left = 10
+		row.offset_right = -10
+		row.offset_top = 8
+		row.offset_bottom = -8
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(row)
+		var texture := _entry_texture(entry)
+		if texture:
+			var frame := PanelContainer.new()
+			var frame_style := BylineUI.style_box(Color("131822"), Color("3c4656"), 1, 3)
+			frame_style.content_margin_left = 3
+			frame_style.content_margin_right = 3
+			frame_style.content_margin_top = 3
+			frame_style.content_margin_bottom = 3
+			frame.add_theme_stylebox_override("panel", frame_style)
+			frame.custom_minimum_size = Vector2(78, 78)
+			frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var thumb := TextureRect.new()
+			thumb.texture = texture
+			thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+			thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			frame.add_child(thumb)
+			row.add_child(frame)
 		var button_vbox := VBoxContainer.new()
+		button_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button_vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button_vbox.add_theme_constant_override("separation", 4)
-		button.add_child(button_vbox)
+		row.add_child(button_vbox)
 		var title_label := BylineUI.label(str(entry["title"]), 16, BylineUI.PAPER)
 		title_label.clip_text = true
 		title_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -102,6 +134,14 @@ func _build_grid(entries: Array) -> GridContainer:
 		button_vbox.add_child(desc)
 		grid.add_child(button)
 	return grid
+
+
+func _entry_texture(entry: Dictionary) -> Texture2D:
+	var entry_id := str(entry.get("id", ""))
+	var art := str(entry.get("art", ""))
+	if str(entry.get("kind", "clue")) == "deduction":
+		return BylineArt.deduction(entry_id, art)
+	return BylineArt.clue(entry_id, art)
 
 
 ## 把证词句编号换成看得懂的提示，避免把 s1/s2 这类内部编号直接甩给玩家。

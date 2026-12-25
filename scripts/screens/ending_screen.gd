@@ -11,11 +11,11 @@ func _ready() -> void:
 	bg.texture = BylineArt.background("S13_alley")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(0.62, 0.58, 0.51, 1)
+	bg.modulate = Color(0.82, 0.84, 0.88, 1)
 	BylineUI.set_full_rect(bg)
 	add_child(bg)
 	var shade := ColorRect.new()
-	shade.color = Color(0.05, 0.04, 0.03, 0.35)
+	shade.color = Color(0.03, 0.04, 0.06, 0.34)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
 	top_bar = game.make_top_bar(
@@ -56,7 +56,7 @@ func _show_summary() -> void:
 	var total_deductions: int = game.state.data.get("deductions", []).size()
 	var center := CenterContainer.new()
 	BylineUI.set_full_rect(center)
-	var panel := BylineUI.panel(Color("1d1813", 0.98), Color("806849"))
+	var panel := BylineUI.panel(Color("1b222e", 0.98), Color("4a5568"))
 	panel.custom_minimum_size = Vector2(640, 520)
 	center.add_child(panel)
 	var vbox := VBoxContainer.new()

@@ -50,11 +50,11 @@ func _build_background() -> void:
 	bg.texture = BylineArt.background("S12_layout")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(0.40, 0.37, 0.32, 1)
+	bg.modulate = Color(0.5, 0.52, 0.56, 1)
 	BylineUI.set_full_rect(bg)
 	add_child(bg)
 	var shade := ColorRect.new()
-	shade.color = Color(0.045, 0.035, 0.027, 0.58)
+	shade.color = Color(0.03, 0.04, 0.06, 0.58)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
 
@@ -68,7 +68,7 @@ func _build_body(layout: Dictionary) -> void:
 	body.add_theme_constant_override("separation", 16)
 	add_child(body)
 
-	var palette := BylineUI.panel(Color("1d1813", 0.97), Color("66523a"))
+	var palette := BylineUI.panel(Color("1b222e", 0.97), Color("465062"))
 	palette.custom_minimum_size.x = 320
 	body.add_child(palette)
 	var palette_vbox := VBoxContainer.new()
@@ -129,7 +129,7 @@ func _build_body(layout: Dictionary) -> void:
 	)
 	palette_vbox.add_child(subtitle_option)
 
-	var newspaper := BylineUI.panel(Color("c9b58c", 0.98), Color("8c7350"))
+	var newspaper := BylineUI.panel(Color("d8d2c4", 0.98), Color("7a3a34"))
 	newspaper.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(newspaper)
 	var paper_margin := MarginContainer.new()
@@ -141,7 +141,7 @@ func _build_body(layout: Dictionary) -> void:
 	var paper_vbox := VBoxContainer.new()
 	paper_vbox.add_theme_constant_override("separation", 10)
 	paper_margin.add_child(paper_vbox)
-	var masthead := BylineUI.label("晚 报 · 社 会 新 闻 版", 24, Color("30261e"))
+	var masthead := BylineUI.label("晚 报 · 社 会 新 闻 版", 24, Color("242a35"))
 	masthead.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	paper_vbox.add_child(masthead)
 	var rule := HSeparator.new()
@@ -162,14 +162,14 @@ func _build_body(layout: Dictionary) -> void:
 		if slot.get("accepts", []).is_empty():
 			continue
 		slot_grid.add_child(_make_slot(slot))
-	preview_label = BylineUI.wrapped("", 15, Color("47362a"))
+	preview_label = BylineUI.wrapped("", 15, Color("3a4250"))
 	paper_vbox.add_child(preview_label)
-	editor_label = BylineUI.wrapped("", 14, Color("6b3028"))
+	editor_label = BylineUI.wrapped("", 14, Color("8f3a33"))
 	paper_vbox.add_child(editor_label)
 	var bottom := HBoxContainer.new()
 	bottom.add_theme_constant_override("separation", 12)
 	paper_vbox.add_child(bottom)
-	bottom.add_child(BylineUI.label("署名：本报记者 ________", 17, Color("30261e")))
+	bottom.add_child(BylineUI.label("署名：本报记者 ________", 17, Color("242a35")))
 	bottom.add_child(BylineUI.spacer())
 	var sign_button := BylineUI.button("核对并签发", _open_signing, true)
 	sign_button.custom_minimum_size = Vector2(180, 42)
@@ -186,11 +186,11 @@ func _make_slot(slot: Dictionary) -> Button:
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.add_theme_color_override("font_color", Color("34281f"))
-	button.add_theme_color_override("font_hover_color", Color("1c140f"))
-	button.add_theme_stylebox_override("normal", _paper_slot_style(Color("ddcda9"), Color("8c7656")))
-	button.add_theme_stylebox_override("hover", _paper_slot_style(Color("eadbb9"), Color("6d3028")))
-	button.add_theme_stylebox_override("pressed", _paper_slot_style(Color("d4bf95"), Color("6d3028")))
+	button.add_theme_color_override("font_color", Color("2a303c"))
+	button.add_theme_color_override("font_hover_color", Color("1a202a"))
+	button.add_theme_stylebox_override("normal", _paper_slot_style(Color("e2dccf"), Color("9a9488")))
+	button.add_theme_stylebox_override("hover", _paper_slot_style(Color("eee8db"), Color("8f3a33")))
+	button.add_theme_stylebox_override("pressed", _paper_slot_style(Color("d2ccbe"), Color("8f3a33")))
 	button.pressed.connect(func(): _on_slot_pressed(slot_id))
 	slot_buttons[slot_id] = button
 	_update_slot(slot_id)
@@ -266,7 +266,7 @@ func place_card(slot_id: String, card_id: String) -> void:
 		return
 	var accepts: Array = slot.get("accepts", [])
 	if not accepts.is_empty() and card_id not in accepts:
-		game.toast("这张卡不适合放在“%s”。" % slot.get("label", slot_id), Color("e0a06f"))
+		game.toast("这张卡不适合放在“%s”。" % slot.get("label", slot_id), Color("e0a887"))
 		return
 	for other_slot in game.state.layout_slots.keys():
 		if str(game.state.layout_slots[other_slot]) == card_id:
@@ -322,10 +322,10 @@ func _open_signing() -> void:
 	if signing:
 		return
 	if not game.state.layout_slots.has("headline"):
-		game.toast("至少要给标题位放一张卡。", Color("e0a06f"))
+		game.toast("至少要给标题位放一张卡。", Color("e0a887"))
 		return
 	if _placed_count() < 3:
-		game.toast("版面还太空：至少放置 3 张素材卡。", Color("e0a06f"))
+		game.toast("版面还太空：至少放置 3 张素材卡。", Color("e0a887"))
 		return
 	var center := CenterContainer.new()
 	BylineUI.set_full_rect(center)

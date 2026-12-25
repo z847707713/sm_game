@@ -50,11 +50,11 @@ func _build_background() -> void:
 	bg.texture = BylineArt.background("S11_restaurant")
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bg.modulate = Color(0.63, 0.59, 0.53, 1)
+	bg.modulate = Color(0.82, 0.84, 0.88, 1)
 	BylineUI.set_full_rect(bg)
 	add_child(bg)
 	var shade := ColorRect.new()
-	shade.color = Color(0.05, 0.035, 0.025, 0.42)
+	shade.color = Color(0.03, 0.04, 0.06, 0.36)
 	BylineUI.set_full_rect(shade)
 	add_child(shade)
 	# 钱进露出上半身：按框宽放大，头顶落在标题栏下方，下半身延伸到屏幕底边。
@@ -104,7 +104,7 @@ func _qianjin_expression() -> String:
 
 
 func _build_header() -> void:
-	header_bar = BylineUI.panel(Color("1c1712", 0.97), Color("6c563d"))
+	header_bar = BylineUI.panel(Color("1b222e", 0.97), Color("465062"))
 	header_bar.anchor_left = 0.025
 	header_bar.anchor_right = 0.975
 	header_bar.offset_top = 14
@@ -132,7 +132,7 @@ func _update_confidence() -> void:
 
 
 func _build_claim() -> void:
-	claim_panel = BylineUI.panel(Color("211a14", 0.95), Color("67523a"))
+	claim_panel = BylineUI.panel(Color("1e2633", 0.95), Color("465062"))
 	claim_panel.anchor_left = 0.025
 	claim_panel.anchor_top = 0.14
 	claim_panel.anchor_right = 0.315
@@ -156,7 +156,7 @@ func _build_claim() -> void:
 
 
 func _build_dock() -> void:
-	dock_panel = BylineUI.panel(Color("1e1813", 0.97), Color("67523a"))
+	dock_panel = BylineUI.panel(Color("1c2431", 0.97), Color("465062"))
 	dock_panel.anchor_left = 0.025
 	dock_panel.anchor_top = 0.51
 	dock_panel.anchor_right = 0.315
@@ -242,7 +242,7 @@ func _highlight_sentences() -> void:
 			continue
 		var is_selected := str(sentence_id) == selected_sentence
 		button.text = ("▶ " if is_selected else "   ") + str(sentence_texts.get(str(sentence_id), ""))
-		button.modulate = Color(1.12, 1.04, 0.86, 1.0) if is_selected else Color(0.88, 0.86, 0.82, 1.0)
+		button.modulate = Color(1.16, 1.08, 0.92, 1.0) if is_selected else Color(0.9, 0.92, 0.96, 1.0)
 
 
 func _selected_sentence_text() -> String:

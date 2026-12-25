@@ -277,7 +277,7 @@ func open_modal(content: Control, dismissable: bool = true) -> void:
 	BylineUI.set_full_rect(active_modal)
 	active_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 	var dim := ColorRect.new()
-	dim.color = Color(0.035, 0.028, 0.022, 0.78)
+	dim.color = Color(0.02, 0.028, 0.045, 0.78)
 	dim.mouse_filter = Control.MOUSE_FILTER_STOP
 	BylineUI.set_full_rect(dim)
 	active_modal.add_child(dim)
@@ -296,7 +296,7 @@ func close_modal() -> void:
 func toast(message: String, color: Color = BylineUI.PAPER) -> void:
 	if message.is_empty():
 		return
-	var panel := BylineUI.panel(Color("211b15", 0.96), Color("756044"))
+	var panel := BylineUI.panel(Color("1f2734", 0.96), Color("4a5568"))
 	panel.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var label := BylineUI.label(message, 16, color)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -342,7 +342,7 @@ func announce_deductions(auto_open: bool = true) -> void:
 
 func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = true) -> Control:
 	var bar := PanelContainer.new()
-	var style := BylineUI.style_box(Color("1c1712", 0.96), Color("4a3d2e"))
+	var style := BylineUI.style_box(Color("1b222e", 0.96), Color("3c4656"))
 	style.content_margin_left = 20
 	style.content_margin_right = 18
 	style.content_margin_top = 8

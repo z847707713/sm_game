@@ -4,22 +4,26 @@ extends RefCounted
 ## Shared visual language for all screens. Keep styling here rather than in
 ## individual gameplay scripts.
 
-const INK := Color("17130f")
-const PAPER := Color("d8c39a")
-const PAPER_DIM := Color("b8a582")
-const GOLD := Color("c7a15b")
-const RED := Color("8e3d32")
-const RED_BRIGHT := Color("b95747")
-const PANEL := Color("241e18", 0.96)
-const PANEL_SOFT := Color("30271f", 0.92)
-const GREEN := Color("9daf86")
+## Palette follows the anime art master style: deep slate-blue backgrounds,
+## flat color blocks, warm cream text, and thin dark-red / slate borders.
+const INK := Color("131822")
+const PAPER := Color("ebe4d6")
+const PAPER_DIM := Color("a6adba")
+const GOLD := Color("c9a978")
+const RED := Color("8f3a33")
+const RED_BRIGHT := Color("c25f52")
+const PANEL := Color("1b222e", 0.96)
+const PANEL_SOFT := Color("242d3b", 0.92)
+const BORDER := Color("3c4656")
+const GREEN := Color("93b7a0")
 
 
 static func install_theme(control: Control) -> void:
 	var font := SystemFont.new()
 	font.font_names = PackedStringArray(["Microsoft YaHei", "SimHei", "Noto Sans CJK SC", "Arial Unicode MS"])
 	var title_font := SystemFont.new()
-	title_font.font_names = PackedStringArray(["KaiTi", "STKaiti", "SimSun", "Noto Serif CJK SC"])
+	title_font.font_names = PackedStringArray(["Microsoft YaHei", "Noto Sans CJK SC", "SimHei", "Arial Unicode MS"])
+	title_font.font_weight = 700
 	var theme := Theme.new()
 	theme.default_font = font
 	theme.default_font_size = 18
@@ -47,7 +51,7 @@ static func wrapped(text: String, size: int = 18, color: Color = PAPER) -> Label
 	return result
 
 
-static func style_box(bg: Color = PANEL, border: Color = Color("594936"), width: int = 1, radius: int = 5) -> StyleBoxFlat:
+static func style_box(bg: Color = PANEL, border: Color = BORDER, width: int = 1, radius: int = 5) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = bg
 	style.border_color = border
@@ -60,7 +64,7 @@ static func style_box(bg: Color = PANEL, border: Color = Color("594936"), width:
 	return style
 
 
-static func panel(bg: Color = PANEL, border: Color = Color("594936")) -> PanelContainer:
+static func panel(bg: Color = PANEL, border: Color = BORDER) -> PanelContainer:
 	var result := PanelContainer.new()
 	result.add_theme_stylebox_override("panel", style_box(bg, border))
 	return result
@@ -71,17 +75,17 @@ static func button(text: String, action: Callable = Callable(), primary: bool = 
 	result.text = text
 	result.custom_minimum_size = Vector2(0, 42)
 	result.add_theme_font_size_override("font_size", 17)
-	var normal := style_box(Color("493226") if primary else Color("332a22"), RED if primary else Color("65523d"), 1)
-	var hover := style_box(Color("63402e") if primary else Color("44372b"), GOLD, 1)
-	var pressed := style_box(Color("2a211a"), RED_BRIGHT, 1)
-	var disabled := style_box(Color("28231e"), Color("423a31"), 1)
+	var normal := style_box(Color("5f2824") if primary else Color("2b3444"), RED_BRIGHT if primary else Color("465062"), 1)
+	var hover := style_box(Color("76332c") if primary else Color("374254"), GOLD, 1)
+	var pressed := style_box(Color("1f2632"), RED_BRIGHT, 1)
+	var disabled := style_box(Color("202631"), Color("303846"), 1)
 	result.add_theme_stylebox_override("normal", normal)
 	result.add_theme_stylebox_override("hover", hover)
 	result.add_theme_stylebox_override("pressed", pressed)
 	result.add_theme_stylebox_override("disabled", disabled)
 	result.add_theme_color_override("font_color", PAPER)
-	result.add_theme_color_override("font_hover_color", Color("fff0cd"))
-	result.add_theme_color_override("font_disabled_color", Color("756b5e"))
+	result.add_theme_color_override("font_hover_color", Color("fff6e4"))
+	result.add_theme_color_override("font_disabled_color", Color("6b7382"))
 	if action.is_valid():
 		result.pressed.connect(action)
 	return result
@@ -136,16 +140,16 @@ static func badge_button(icon_text: String, count: int, action: Callable) -> But
 	result.size = Vector2(64, 52)
 	result.focus_mode = Control.FOCUS_NONE
 	result.add_theme_font_size_override("font_size", 22)
-	var normal := style_box(Color("2a221b", 0.86), Color("b08a4f"), 2, 26)
-	var hover := style_box(Color("3b2d21", 0.96), GOLD, 2, 26)
+	var normal := style_box(Color("1f2836", 0.88), Color("8f3a33"), 2, 26)
+	var hover := style_box(Color("2d394b", 0.96), GOLD, 2, 26)
 	result.add_theme_stylebox_override("normal", normal)
 	result.add_theme_stylebox_override("hover", hover)
 	if count > 0:
-		var badge := label(str(count), 12, Color("1d1712"))
+		var badge := label(str(count), 12, Color("fff6e4"))
 		badge.name = "Badge"
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		var badge_style := style_box(GOLD, Color("2a2015"), 1, 10)
+		var badge_style := style_box(RED_BRIGHT, Color("3a1a17"), 1, 10)
 		badge_style.content_margin_left = 0
 		badge_style.content_margin_right = 0
 		badge_style.content_margin_top = 0
@@ -174,18 +178,18 @@ class HotspotDot extends Button:
 		text = ""
 		tooltip_text = caption
 		focus_mode = Control.FOCUS_NONE
-		var normal := BylineUI.style_box(Color(0.86, 0.74, 0.46, 0.30), Color(0.94, 0.82, 0.54, 0.9), 2, 28)
-		var hover := BylineUI.style_box(Color(0.94, 0.80, 0.48, 0.52), Color(1.0, 0.92, 0.72, 1.0), 2, 28)
-		var pressed_style := BylineUI.style_box(Color(0.70, 0.52, 0.30, 0.6), Color(1.0, 0.92, 0.72, 1.0), 2, 28)
+		var normal := BylineUI.style_box(Color(0.80, 0.62, 0.38, 0.26), Color(0.92, 0.78, 0.52, 0.9), 2, 28)
+		var hover := BylineUI.style_box(Color(0.86, 0.68, 0.40, 0.48), Color(1.0, 0.92, 0.74, 1.0), 2, 28)
+		var pressed_style := BylineUI.style_box(Color(0.64, 0.44, 0.28, 0.58), Color(1.0, 0.92, 0.74, 1.0), 2, 28)
 		add_theme_stylebox_override("normal", normal)
 		add_theme_stylebox_override("hover", hover)
 		add_theme_stylebox_override("pressed", pressed_style)
 		add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 		if action.is_valid():
 			pressed.connect(action)
-		name_label = BylineUI.label(caption, 15, Color("fff0cd"))
+		name_label = BylineUI.label(caption, 15, Color("fff4de"))
 		name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		name_label.add_theme_color_override("font_outline_color", Color("1b1510"))
+		name_label.add_theme_color_override("font_outline_color", Color("141a24"))
 		name_label.add_theme_constant_override("outline_size", 6)
 		name_label.visible = false
 		add_child(name_label)

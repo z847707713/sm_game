@@ -24,7 +24,7 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	BylineUI.set_full_rect(center)
 	add_child(center)
-	var panel := BylineUI.panel(Color("1c1712", 0.99), Color("806849"))
+	var panel := BylineUI.panel(Color("1b222e", 0.99), Color("4a5568"))
 	panel.anchor_left = 0.045
 	panel.anchor_right = 0.955
 	panel.anchor_top = 0.065
@@ -49,7 +49,7 @@ func _ready() -> void:
 	body.add_theme_constant_override("separation", 16)
 	vbox.add_child(body)
 
-	var left := BylineUI.panel(Color("251f19"), Color("4d4032"))
+	var left := BylineUI.panel(Color("222b39"), Color("3a4454"))
 	left.custom_minimum_size.x = 420
 	left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(left)
@@ -65,7 +65,7 @@ func _ready() -> void:
 	list_box.add_theme_constant_override("separation", 6)
 	scroll.add_child(list_box)
 
-	var right := BylineUI.panel(Color("211b16"), Color("4d4032"))
+	var right := BylineUI.panel(Color("1e2633"), Color("3a4454"))
 	right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	body.add_child(right)
 	var right_scroll := ScrollContainer.new()
@@ -124,7 +124,7 @@ func _build_clues() -> void:
 			button.clip_text = true
 			list_box.add_child(button)
 		if not any:
-			list_box.add_child(BylineUI.label("尚未获得", 14, Color("756b5e")))
+			list_box.add_child(BylineUI.label("尚未获得", 14, Color("6f7888")))
 	if selected_clue.is_empty() and not game.state.clues.is_empty():
 		selected_clue = game.state.clues.keys()[0]
 	if selected_clue.is_empty():
@@ -136,12 +136,7 @@ func _build_clues() -> void:
 	detail_box.add_child(BylineUI.title("%s · %s" % [clue.get("id"), clue.get("name")], 25))
 	var texture := BylineArt.clue(selected_clue, str(clue.get("art", "")))
 	if texture:
-		var image := TextureRect.new()
-		image.texture = texture
-		image.custom_minimum_size = Vector2(0, 230)
-		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		detail_box.add_child(image)
+		detail_box.add_child(_card_image(texture, 230))
 	else:
 		detail_box.add_child(_paper_placeholder(clue.get("id", ""), clue.get("name", ""), 190))
 	detail_box.add_child(BylineUI.wrapped(str(clue.get("desc", "")), 19))
@@ -210,10 +205,10 @@ func _deduction_list_color(state_name: String) -> Color:
 		"pending":
 			return BylineUI.GOLD
 		"crossed":
-			return Color("756b5e")
+			return Color("6f7888")
 		"doubt":
 			return BylineUI.RED_BRIGHT
-	return Color("756b5e")
+	return Color("6f7888")
 
 
 func _build_deductions() -> void:
@@ -231,7 +226,7 @@ func _build_deductions() -> void:
 		button.tooltip_text = text
 		button.add_theme_color_override("font_color", _deduction_list_color(state_name))
 		if deduction_id == selected_deduction:
-			button.modulate = Color(1.12, 1.04, 0.86, 1.0)
+			button.modulate = Color(1.18, 1.12, 0.98, 1.0)
 		list_box.add_child(button)
 
 	detail_box.add_child(BylineUI.title("推理板", 24))
@@ -287,7 +282,7 @@ func _build_deduction_detail(deduction: Dictionary) -> void:
 		"established":
 			_build_established_detail(deduction)
 		"crossed":
-			detail_box.add_child(BylineUI.wrapped("✕ " + str(deduction.get("result", deduction_id)), 21, Color("9b8f7d")))
+			detail_box.add_child(BylineUI.wrapped("✕ " + str(deduction.get("result", deduction_id)), 21, Color("8f97a5")))
 			detail_box.add_child(BylineUI.wrapped(str(deduction.get("desc", "")), 15, BylineUI.PAPER_DIM))
 			detail_box.add_child(BylineUI.label("这条判断已经划掉了。能推翻自己写下的判断，也是推理的一部分。", 15, BylineUI.GOLD))
 		_:
@@ -353,12 +348,7 @@ func _build_established_detail(deduction: Dictionary) -> void:
 	_append_inputs_line(deduction)
 	var texture := BylineArt.deduction(deduction_id, str(deduction.get("art", "")))
 	if texture:
-		var image := TextureRect.new()
-		image.texture = texture
-		image.custom_minimum_size = Vector2(0, 150)
-		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		detail_box.add_child(image)
+		detail_box.add_child(_card_image(texture, 150))
 	detail_box.add_child(BylineUI.wrapped(str(deduction.get("desc", "")), 15, BylineUI.PAPER_DIM))
 
 
@@ -424,20 +414,37 @@ func _append_wrong_notes() -> void:
 	detail_box.add_child(HSeparator.new())
 	detail_box.add_child(BylineUI.label("页边的错话", 15, BylineUI.GOLD))
 	for raw_note in game.state.wrong_notes:
-		detail_box.add_child(BylineUI.wrapped("✕ " + str(raw_note), 14, Color("9b8f7d")))
-	detail_box.add_child(BylineUI.label("你写下的每个字，最后都会被人拿起来打你。", 12, Color("756b5e")))
+		detail_box.add_child(BylineUI.wrapped("✕ " + str(raw_note), 14, Color("8f97a5")))
+	detail_box.add_child(BylineUI.label("你写下的每个字，最后都会被人拿起来打你。", 12, Color("6f7888")))
+
+
+func _card_image(texture: Texture2D, height: float) -> Control:
+	var frame := PanelContainer.new()
+	var style := BylineUI.style_box(Color("131822"), Color("4a5568"), 1, 4)
+	style.content_margin_left = 6
+	style.content_margin_right = 6
+	style.content_margin_top = 6
+	style.content_margin_bottom = 6
+	frame.add_theme_stylebox_override("panel", style)
+	var image := TextureRect.new()
+	image.texture = texture
+	image.custom_minimum_size = Vector2(0, height)
+	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	frame.add_child(image)
+	return frame
 
 
 func _paper_placeholder(code: String, name: String, height: float) -> Control:
-	var panel := BylineUI.panel(Color("c8b184"), Color("806a49"))
+	var panel := BylineUI.panel(Color("d6d0c2"), Color("4a5568"))
 	panel.custom_minimum_size = Vector2(0, height)
 	var vbox := VBoxContainer.new()
 	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(vbox)
-	var code_label := BylineUI.label(code, 42, Color("5d3028"))
+	var code_label := BylineUI.label(code, 42, BylineUI.RED)
 	code_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(code_label)
-	var name_label := BylineUI.label(name, 18, Color("3d3025"))
+	var name_label := BylineUI.label(name, 18, Color("1f2632"))
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vbox.add_child(name_label)
 	return panel

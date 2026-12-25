@@ -37,13 +37,13 @@ func _process(delta: float) -> void:
 
 func _build_background() -> void:
 	var color := ColorRect.new()
-	color.color = Color("17130f")
+	color.color = Color("131822")
 	BylineUI.set_full_rect(color)
 	add_child(color)
 	var glow := TextureRect.new()
 	var gradient := Gradient.new()
-	gradient.set_color(0, Color(0.36, 0.29, 0.20, 0.35))
-	gradient.set_color(1, Color(0.05, 0.04, 0.03, 0.0))
+	gradient.set_color(0, Color(0.22, 0.28, 0.38, 0.35))
+	gradient.set_color(1, Color(0.04, 0.06, 0.10, 0.0))
 	var texture := GradientTexture2D.new()
 	texture.gradient = gradient
 	texture.fill_from = Vector2(0.5, 1.0)
@@ -58,7 +58,7 @@ func _build_background() -> void:
 
 
 func _build_objective() -> void:
-	var panel := BylineUI.panel(Color("211b15", 0.95), Color("6b573e"))
+	var panel := BylineUI.panel(Color("1d2532", 0.95), Color("3c4656"))
 	panel.anchor_left = 0.02
 	panel.anchor_right = 0.98
 	panel.offset_top = 84
@@ -99,7 +99,7 @@ func _goal_text() -> String:
 
 
 func _build_location_panel() -> void:
-	var panel := BylineUI.panel(Color("1d1813", 0.94), Color("5c4a37"))
+	var panel := BylineUI.panel(Color("1a212d", 0.94), Color("3c4656"))
 	panel.anchor_left = 0.02
 	panel.anchor_right = 0.30
 	panel.anchor_top = 0.0
@@ -251,7 +251,7 @@ func pulse_scene(scene_id: String) -> void:
 	var button: MapNodeButton = node_buttons.get(scene_id)
 	if button != null and is_instance_valid(button):
 		var tween := create_tween()
-		tween.tween_property(button, "modulate", Color(1.45, 1.28, 0.78, 1.0), 0.15)
+		tween.tween_property(button, "modulate", Color(1.3, 1.18, 0.86, 1.0), 0.15)
 		tween.tween_property(button, "modulate", Color(1, 1, 1, 1), 0.15)
 
 
@@ -269,9 +269,9 @@ class SectionCanvas extends Control:
 		var h := size.y
 		if w <= 1.0 or h <= 1.0:
 			return
-		var ink := Color("4b3d2e")
-		var dim_ink := Color("3a2e23")
-		var gold := Color("c7a15b")
+		var ink := Color("48546a")
+		var dim_ink := Color("303a4b")
+		var gold := Color("c9a978")
 		var font := get_theme_default_font()
 		# 地面与小区边界
 		draw_line(Vector2(0, h * 0.86), Vector2(w, h * 0.86), ink, 2.0)
@@ -281,7 +281,7 @@ class SectionCanvas extends Control:
 		var by := h * 0.06
 		var bw := w * 0.30
 		var bh := h * 0.80
-		draw_rect(Rect2(bx, by, bw, bh), Color(0.22, 0.18, 0.14, 0.72), true)
+		draw_rect(Rect2(bx, by, bw, bh), Color(0.18, 0.22, 0.30, 0.72), true)
 		draw_rect(Rect2(bx, by, bw, bh), ink, false, 2.0)
 		var floor_h := bh / 5.0
 		for floor_index in range(1, 5):
@@ -289,12 +289,12 @@ class SectionCanvas extends Control:
 			draw_line(Vector2(bx, y), Vector2(bx + bw, y), dim_ink, 1.0)
 		for floor_index in range(5):
 			var label := "%dF" % (5 - floor_index)
-			draw_string(font, Vector2(bx + 8, by + floor_h * floor_index + 18), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.72, 0.63, 0.48, 0.7))
+			draw_string(font, Vector2(bx + 8, by + floor_h * floor_index + 18), label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.78, 0.82, 0.90, 0.7))
 		# 院子与小区外的简笔
-		draw_rect(Rect2(w * 0.04, h * 0.24, w * 0.12, h * 0.10), Color(0.20, 0.17, 0.13, 0.65), true)
+		draw_rect(Rect2(w * 0.04, h * 0.24, w * 0.12, h * 0.10), Color(0.16, 0.20, 0.27, 0.65), true)
 		draw_rect(Rect2(w * 0.04, h * 0.24, w * 0.12, h * 0.10), dim_ink, false, 1.0)
-		draw_line(Vector2(w * 0.10, h * 0.86), Vector2(w * 0.10, h * 0.34), Color(0.42, 0.34, 0.25, 0.5), 3.0)
-		draw_line(Vector2(w * 0.10, h * 0.58), Vector2(w * 0.46, h * 0.58), Color(0.42, 0.34, 0.25, 0.35), 2.0)
+		draw_line(Vector2(w * 0.10, h * 0.86), Vector2(w * 0.10, h * 0.34), Color(0.35, 0.42, 0.54, 0.5), 3.0)
+		draw_line(Vector2(w * 0.10, h * 0.58), Vector2(w * 0.46, h * 0.58), Color(0.35, 0.42, 0.54, 0.35), 2.0)
 		# 空间连线：只在两端都已解锁时画
 		var drawn := {}
 		for raw_scene in game.state.available_map_scenes():
@@ -362,8 +362,8 @@ class MapNodeButton extends Button:
 
 	func _draw() -> void:
 		var center := Vector2(20, size.y * 0.5)
-		var gold := Color("c7a15b")
-		var paper := Color("d8c39a")
+		var gold := Color("c9a978")
+		var paper := Color("ebe4d6")
 		if current:
 			draw_circle(center, 15.0 + sin(pulse) * 2.5, Color(gold.r, gold.g, gold.b, 0.22))
 			draw_circle(center, 8.0, gold)
@@ -378,5 +378,5 @@ class MapNodeButton extends Button:
 		var font := get_theme_default_font()
 		var color := gold if current else paper
 		if not current and not visited:
-			color = Color("e8d5b0")
+			color = Color("dcd6c8")
 		draw_string(font, Vector2(38, size.y * 0.5 + 6), node_title, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, color)

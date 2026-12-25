@@ -93,7 +93,7 @@ func _init() -> void:
 	portrait.resized.connect(func(): portrait.pivot_offset = portrait.size * 0.5)
 	portrait_frame.add_child(portrait)
 
-	panel = BylineUI.panel(Color("1c1712", 0.98), Color("756044"))
+	panel = BylineUI.panel(Color("1b222e", 0.98), Color("4a5568"))
 	panel.anchor_left = 0.035
 	panel.anchor_top = 0.69
 	panel.anchor_right = 0.965
