@@ -59,7 +59,7 @@ func _ready() -> void:
 	var quit_button := BylineUI.button("退出", func(): get_tree().quit())
 	quit_button.custom_minimum_size = Vector2(110, 50)
 	buttons.add_child(quit_button)
-	vbox.add_child(BylineUI.label("鼠标点击 / Enter 推进对话 · N 采访本 · M 地图", 13, Color("8b95a6")))
+	vbox.add_child(BylineUI.label("鼠标点击 / Enter 推进对话 · N 采访本", 13, Color("8b95a6")))
 
 
 func _on_new_game() -> void:

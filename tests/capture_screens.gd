@@ -29,10 +29,6 @@ func _run() -> void:
 	game.state.location = "S03"
 	for clue in game.state.data.get("clues", []):
 		game.state.clues[clue["id"]] = true
-	game.show_map()
-	await settle()
-	await capture("02-map")
-
 	game.show_scene("S03")
 	await skip_dialogue()
 	await settle()

@@ -3,7 +3,7 @@ extends SceneTree
 const UIAudit = preload("res://tests/ui_audit.gd")
 
 ## Headless integration test for the prologue flow:
-## S01 dialogue -> map -> clue-pointed + dialogue-confirmed unlocks ->
+## S01 dialogue -> S03 -> clue-pointed + dialogue-confirmed unlocks ->
 ## investigation with hotspot/fog rules -> clue-set gate -> sentence-based
 ## confrontation -> layout -> A/B endings.
 
@@ -37,29 +37,24 @@ func _run() -> void:
 	await process_frame
 	await settle()
 	check(game.state.has_clue("D01"), "S01 intro should grant D01")
-	check(game.state.current_scene == "map", "S01 intro should return to the map, got %s" % game.state.current_scene)
+	check(game.state.current_scene == "S03", "S01 intro should lead straight into S03, got %s" % game.state.current_scene)
 	check(game.state.scene_unlocked("S03"), "S01 last line should unlock S03")
 	check(game.state.pending_clue_destinations("D01") == ["S06"],
 		"D01 should point to S06 until dialogue confirms it, got %s" % str(game.state.pending_clue_destinations("D01")))
 	check(game.state.clue_destinations("D01") == ["S03", "S06"],
 		"D01 should point to both S03 and S06, got %s" % str(game.state.clue_destinations("D01")))
 	check(not game.state.scene_unlocked("S05"), "S05 must still be locked before asking Liu")
-	check(game.current_screen != null and game.current_screen.has_method("_travel_to"),
-		"S01 intro should instantiate the map screen")
-	audit_ui("map after prologue")
-
-	# Travel via the map from S01 to S03: transition narration then entry dialogue.
-	game.travel_to("S03")
-	await settle()
-	await wait_rebuild()
-	check(game.state.current_scene == "S03", "Map travel should reach S03, got %s" % game.state.current_scene)
-	check(game.state.location == "S03", "Location should follow travel")
+	check(not game.has_method("show_map"), "The map page should be removed")
+	check(game.state.location == "S03", "Location should follow the S01 transition")
 	check(not game.state.scene_unlocked("S05") and not game.state.scene_unlocked("S07")
 			and not game.state.scene_unlocked("S08") and not game.state.scene_unlocked("S04"),
 		"S03 entry alone must not unlock S05/S07/S08/S04; dialogue must confirm them")
 	check(not game.state.scene_unlocked("S09"), "S09 should wait for the window-safety topic")
 	var s03_screen = game.current_screen
 	check(s03_screen.has_method("_start_action"), "S03 should use the investigation screen")
+	check(s03_screen.has_method("_on_story_pressed"), "S03 should expose the story target button")
+	check(s03_screen.story_button != null and s03_screen.story_button.text.contains("小饭馆"),
+		"S03 should show the leave-the-estate story button")
 	check(s03_screen.has_method("_rebuild_exits"), "S03 should expose exit bar rebuild")
 	if s03_screen.has_method("_rebuild_exits"):
 		check(s03_screen.exit_buttons.has("S10a"), "S03 exit bar should list the always-open S10a")
@@ -134,10 +129,21 @@ func _run() -> void:
 	game.show_scene("S11")
 	await settle()
 	await wait_rebuild()
-	check(game.state.current_scene == "map", "Unready gate should bounce S11 back to the map, got %s" % game.state.current_scene)
+	check(game.state.current_scene == "S03", "Unready gate should stay in the current scene, got %s" % game.state.current_scene)
+	check(game.current_screen != null and game.current_screen.has_method("_start_action"),
+		"Unready gate should leave the investigation screen in place")
 	check(not game.state.confrontation_done, "Gate check must not start the confrontation")
 	check(game.state.missing_gate().size() == 4, "All four gate clue groups should still be missing")
-	audit_ui("map after gate check")
+	audit_ui("S03 after gate check")
+
+	# Continue returns to the current investigation scene instead of a map page.
+	game.state.save_game()
+	game.continue_game()
+	await wait_rebuild()
+	await settle()
+	check(game.state.current_scene == "S03", "Continue should return to the last investigation scene, got %s" % game.state.current_scene)
+	check(game.current_screen != null and game.current_screen.has_method("_start_action"),
+		"Continue should recreate the investigation screen")
 
 	# S04 grants E03 and unlocks S06/S10b through entry + stair_window dialogue.
 	await solve_scene("S04")
@@ -204,7 +210,7 @@ func _run() -> void:
 	check(loaded.confrontation_done, "Loaded confrontation state should match")
 	check(loaded.present_mistakes == 3, "Loaded mistake counter should match")
 
-	# v2 legacy save: clues kept, old map names remapped, spatial scenes unlocked.
+	# v2 legacy save: clues kept, old location names remapped, spatial scenes unlocked.
 	var legacy_path := ProjectSettings.globalize_path("res://builds/test-saves/legacy.json")
 	var legacy_payload := {
 		"version": 2,

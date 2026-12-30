@@ -206,7 +206,7 @@ func pending_clue_destinations(clue_id: String) -> Array:
 	return result
 
 
-## Locked scenes are never shown on the map, so this is only a defensive fallback.
+## Locked scenes never appear in the exit bar, so this is only a defensive fallback.
 func scene_lock_hint(_scene_id: String) -> String:
 	return "这里还没有线索指向。"
 
@@ -287,7 +287,7 @@ func transition_line(from_scene: String, to_scene: String) -> String:
 
 
 ## Breadth-first path along the spatial graph. Locked destinations are treated
-## as walls, so the map can only walk edges the player has actually unlocked.
+## as walls, so travel only walks edges the player has actually unlocked.
 func shortest_path(from_scene: String, to_scene: String) -> Array:
 	if from_scene == to_scene:
 		return [to_scene]
@@ -313,26 +313,6 @@ func shortest_path(from_scene: String, to_scene: String) -> Array:
 			seen[next_id] = true
 			queue.append(next_path)
 	return []
-
-
-func available_map_scenes() -> Array:
-	var result: Array = []
-	for scene in data.get("scenes", []):
-		var scene_id := str(scene.get("id", ""))
-		if scene_id in ["S01", "S11", "S12", "S13"]:
-			continue
-		if scene.has("map_pos"):
-			result.append(scene)
-	return result
-
-
-func unlocked_unvisited_map_scenes() -> Array:
-	var result: Array = []
-	for scene in available_map_scenes():
-		var scene_id := str(scene.get("id", ""))
-		if scene_unlocked(scene_id) and not visited_scene(scene_id):
-			result.append(scene)
-	return result
 
 
 func register_present_mistake() -> void:
@@ -510,6 +490,8 @@ func load_game() -> bool:
 		location = "S03"
 	if current_scene in ["S02", "S10"]:
 		current_scene = "S03"
+	if current_scene == "map":
+		current_scene = location
 	reporter_name = str(parsed.get("reporter_name", ""))
 	confidence = int(parsed.get("confidence", 3))
 	present_mistakes = int(parsed.get("present_mistakes", parsed.get("mistakes", 0)))

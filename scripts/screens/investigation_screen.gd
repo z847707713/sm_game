@@ -10,6 +10,7 @@ var game: BylineMain
 var scene_data: Dictionary = {}
 var scene_id := ""
 var top_bar: Control
+var story_button: Button
 var portrait_layer: Control
 var portrait_frame: Control
 var portrait_rect: TextureRect
@@ -113,8 +114,8 @@ func _build_background() -> void:
 	add_child(shade)
 
 
-# 参考主视觉：左上角只留一块地点牌、右上角地图按钮，不再用通栏顶栏，
-# 把头顶空间让给居中立绘；底部中央放三张纸卡片按钮（对话 / 调查 / 移动）。
+# 参考主视觉：左上角只留一块地点牌、右上角当前目标按钮（离开小区 / 回报社），
+# 不再用通栏顶栏，把头顶空间让给居中立绘；底部中央放三张纸卡片按钮（对话 / 调查 / 移动）。
 func _build_scene_header() -> void:
 	top_bar = Control.new()
 	BylineUI.set_full_rect(top_bar)
@@ -141,17 +142,51 @@ func _build_scene_header() -> void:
 	title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	plaque.add_child(title_label)
-	var map_button := BylineUI.small_button("小区地图 M", game.show_map_pressed)
-	map_button.focus_mode = Control.FOCUS_NONE
-	map_button.anchor_left = 1.0
-	map_button.anchor_top = 0.0
-	map_button.anchor_right = 1.0
-	map_button.anchor_bottom = 0.0
-	map_button.offset_left = -164
-	map_button.offset_top = 18
-	map_button.offset_right = -18
-	map_button.offset_bottom = 56
-	top_bar.add_child(map_button)
+	story_button = BylineUI.small_button("", _on_story_pressed)
+	story_button.focus_mode = Control.FOCUS_NONE
+	story_button.anchor_left = 1.0
+	story_button.anchor_top = 0.0
+	story_button.anchor_right = 1.0
+	story_button.anchor_bottom = 0.0
+	story_button.offset_left = -280
+	story_button.offset_top = 18
+	story_button.offset_right = -18
+	story_button.offset_bottom = 56
+	top_bar.add_child(story_button)
+	_update_story_button()
+
+
+## 右上角剧情目标：对质前离开小区，对质后回报社拼版，发稿后去巷口。
+func _update_story_button() -> void:
+	if story_button == null or not is_instance_valid(story_button):
+		return
+	if not game.state.confrontation_done:
+		if game.state.gate_ready():
+			story_button.text = "离开小区 · 去小饭馆对质"
+			story_button.tooltip_text = "证据链已齐，去找钱进"
+		else:
+			story_button.text = "离开小区 · 街边小饭馆"
+			story_button.tooltip_text = "关键线索还差 %d 组" % game.state.missing_gate().size()
+	elif not game.state.signed:
+		story_button.text = "回报社拼版面"
+		if game.state.layout_ready():
+			story_button.tooltip_text = "证据链已齐，回拼版桌"
+		else:
+			story_button.tooltip_text = "发稿前还差 %d 组线索" % game.state.missing_before_layout().size()
+	else:
+		story_button.text = "去报社巷口"
+		story_button.tooltip_text = "去巷口看看"
+
+
+func _on_story_pressed() -> void:
+	if running or entry_playing or game.dialogue.visible or game.dialogue.active:
+		return
+	if not game.state.confrontation_done:
+		game.show_scene("S11")
+	elif not game.state.signed:
+		game.show_layout()
+	else:
+		game.show_scene("S13")
 
 
 func _build_portrait() -> void:
@@ -680,6 +715,7 @@ func _available_topics(entry: Dictionary) -> Array:
 
 
 func _refresh_scene() -> void:
+	_update_story_button()
 	if not entry_playing:
 		_rebuild_hotspots()
 		_rebuild_action_cards()
@@ -921,7 +957,7 @@ func _on_entry_finished() -> void:
 	game.state.set_flag("visited_" + scene_id)
 	game.state.save_game()
 	if scene_id == "S01":
-		game.show_map()
+		game.travel_to("S03")
 		return
 	_refresh_scene()
 

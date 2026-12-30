@@ -97,31 +97,36 @@ func continue_game() -> void:
 		return
 	if state.signed:
 		show_ending()
-	elif state.confrontation_done and state.current_scene == "S12":
+	elif state.current_scene == "S12":
 		show_layout()
+	elif state.current_scene == "S11":
+		if state.confrontation_done:
+			show_layout()
+		else:
+			show_confrontation()
 	else:
-		show_map()
+		return_to_investigation()
 
 
-func show_map() -> void:
-	if state.location in ["", "title", "map", "S12", "S13", "S11"]:
-		state.location = "S03" if state.scene_unlocked("S03") else "S01"
-	state.current_scene = "map"
-	state.save_game()
-	var map_screen = preload("res://scripts/screens/map_screen.gd").new()
-	map_screen.game = self
-	replace_screen(map_screen)
+## 回到玩家当前所在的调查场景；地点记录丢失时退回院子或报社。
+func return_to_investigation() -> void:
+	var target := state.location
+	if target in ["", "title", "map", "S11", "S12", "S13"]:
+		target = "S03" if state.scene_unlocked("S03") else "S01"
+	if target == "S01" and state.scene_unlocked("S03") and state.visited_scene("S01"):
+		target = "S03"
+	show_scene(target)
 
 
-## Move along the spatial graph. Direct exits play one transition; a node on
-## the section map reached through intermediate rooms plays every edge's
-## narration in order (never landing in the intermediate investigation screen).
+## Move along the spatial graph. Direct exits play one transition; targets
+## reached through intermediate rooms play every edge's narration in order
+## (never landing in the intermediate investigation screen).
 func travel_to(to_scene: String) -> void:
 	if dialogue.visible or active_modal != null:
 		return
 	var from_scene := state.location
 	if from_scene.is_empty() or from_scene == to_scene \
-			or from_scene in ["map", "S11", "S12", "S13", "title"]:
+			or from_scene in ["S11", "S12", "S13", "title"]:
 		show_scene(to_scene)
 		return
 	var path := state.shortest_path(from_scene, to_scene)
@@ -173,7 +178,6 @@ func show_confrontation() -> void:
 		show_gate_check()
 		return
 	state.current_scene = "S11"
-	state.location = "S11"
 	state.save_game()
 	var confrontation = preload("res://scripts/screens/confrontation_screen.gd").new()
 	confrontation.game = self
@@ -182,13 +186,12 @@ func show_confrontation() -> void:
 
 func show_layout() -> void:
 	if not state.confrontation_done:
-		show_map()
+		return_to_investigation()
 		return
 	if not state.layout_ready():
 		show_layout_block()
 		return
 	state.current_scene = "S12"
-	state.location = "S12"
 	state.save_game()
 	var layout = preload("res://scripts/screens/layout_screen.gd").new()
 	layout.game = self
@@ -206,12 +209,11 @@ func show_layout_block() -> void:
 		var entry: Dictionary = raw_entry
 		var hint := str(entry.get("hint", "再回现场看看，有没有谁还没问过。"))
 		lines.append({"speaker": "chenjianguo", "text": hint, "expression": "neutral"})
-	play_lines(lines, show_map)
+	play_lines(lines, return_to_investigation)
 
 
 func show_ending() -> void:
 	state.current_scene = "S13"
-	state.location = "S13"
 	var ending = preload("res://scripts/screens/ending_screen.gd").new()
 	ending.game = self
 	replace_screen(ending)
@@ -248,7 +250,7 @@ func show_gate_check() -> void:
 		var entry: Dictionary = raw_entry
 		var hint := str(entry.get("hint", "再回现场看看，还有哪组线索没凑齐。"))
 		lines.append({"speaker": "chenjianguo", "text": hint})
-	play_lines(lines, show_map)
+	play_lines(lines)
 
 
 func open_notebook(_initial_tab: String = "clues") -> void:
@@ -369,11 +371,11 @@ func _on_scenes_unlocked(ids: Array) -> void:
 			NoticeCard.KIND_UNLOCKED,
 			"对 话 确 认 · 新 增 可 去 地 点",
 			places,
-			"打开「移动」或地图就能过去"
+			"打开「移动」就能过去"
 		), 3.8)
 
 
-func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = true) -> Control:
+func make_top_bar(screen_title: String, subtitle: String = "") -> Control:
 	var bar := PanelContainer.new()
 	var style := BylineUI.style_box(Color("1b222e", 0.96), Color("3c4656"))
 	style.content_margin_left = 20
@@ -397,17 +399,7 @@ func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = 
 	title_box.add_child(BylineUI.label(screen_title, 22, BylineUI.PAPER))
 	if not subtitle.is_empty():
 		title_box.add_child(BylineUI.label(subtitle, 12, BylineUI.PAPER_DIM))
-	if show_map:
-		hbox.add_child(BylineUI.small_button("小区地图 M", show_map_pressed))
 	return bar
-
-
-func show_map_pressed() -> void:
-	if dialogue.visible:
-		return
-	if active_modal != null:
-		close_modal()
-	show_map()
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -426,7 +418,4 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if event.keycode == KEY_N:
 		open_notebook()
-		get_viewport().set_input_as_handled()
-	elif event.keycode == KEY_M and state.current_scene not in ["map", "S11", "S12", "S13", "title"]:
-		show_map()
 		get_viewport().set_input_as_handled()

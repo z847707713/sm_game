@@ -1,7 +1,7 @@
 extends Control
 
 ## 采访本：线索档案。直接展示已收录的物证、证词和档案；线索指向的
-## 地点在这里提示，但仍需相关角色对话确认后才会出现在地图与出口栏。
+## 地点在这里提示，但仍需相关角色对话确认后才会出现在出口栏。
 
 const NoticeCard := preload("res://scripts/notice_card.gd")
 
@@ -130,7 +130,7 @@ func _append_destinations(clue_id: String) -> void:
 			NoticeCard.KIND_UNLOCKED if confirmed else NoticeCard.KIND_DESTINATION,
 			"已 确 认 · 随 时 能 去" if confirmed else "线 索 指 向",
 			[title],
-			"已经和知情人确认过，打开「移动」或地图就能过去" if confirmed else "找相关的人问问，确认后就能去"
+			"已经和知情人确认过，打开「移动」就能过去" if confirmed else "找相关的人问问，确认后就能去"
 		)
 		card.custom_minimum_size.x = 0
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL

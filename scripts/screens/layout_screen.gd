@@ -26,7 +26,7 @@ func _ready() -> void:
 		cards[str(card["id"])] = card
 	slots = layout.get("slots", [])
 	_build_background()
-	top_bar = game.make_top_bar("S12 · 深夜拼版桌", "你摆的顺序，就是读者脑子里的因果", false)
+	top_bar = game.make_top_bar("S12 · 深夜拼版桌", "你摆的顺序，就是读者脑子里的因果")
 	add_child(top_bar)
 	_build_body(layout)
 	game.state.save_game()

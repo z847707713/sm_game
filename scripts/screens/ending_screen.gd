@@ -20,8 +20,7 @@ func _ready() -> void:
 	add_child(shade)
 	top_bar = game.make_top_bar(
 		"S13 · 巷口余波",
-		"分支 %s · 赵志刚已离开本市" % ("A" if game.state.branch == "A" else "B"),
-		false
+		"分支 %s · 赵志刚已离开本市" % ("A" if game.state.branch == "A" else "B")
 	)
 	add_child(top_bar)
 	if game.state.ending_done:
