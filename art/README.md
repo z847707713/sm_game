@@ -4,6 +4,8 @@
 >
 > **线索、道具与推论卡也已改用二维动漫画风**（2026-12-21 修正）：与角色/场景同一套手绘赛璐璐风格——干净深色轮廓线、平整色块、少量明确阴影，深灰蓝纯色背景 + 极细暗红边框；不再使用皮影/剪纸风。旧皮影风角色和场景原图、透明立绘及导出资源已归档到 `source/_archive/20261218-piying-to-anime/`。
 >
+> **机制变更（2026-12-30）**：`docs/01-序章-豆腐块.md` v2.7 已移除推理板 / 推论判断机制，`source/deductions/` 与 `assets/art/deductions/` 的 9 张推论卡不再被流程引用，仅作素材保留。
+>
 > **迁移进度（2026-12-22 更新）**：10 张角色标准像（含 24 张表情差分，`source/characters/` 共 34 张）、14 张场景（S01–S13，其中 S10 两张）与 35 张线索/推论卡已全部有图，验收画册 **ready 83 / 83**。陈建国、赵志刚标准像已用 Bing Image Creator 图生图重做为统一二维动画风（赵志刚补全左手）；24 张表情差分全部用 Bing 图生图完成；场景 S09_committee、S10_power_room、S10_rooftop、S11_restaurant、S12_layout、S13_alley 均改用 Bing 重出（1248×832 裁 16:9 放大到 2048×1152；旧 ChatGPT / Gemini / 魔搭版本已归档到 `free-image-out/scenes/_rejected/`），S01–S08 保留 Seedream 2560×1440。**35 张线索/推论卡**已用具体分镜式情景画面重做并入库（`source/clues/` 26 张、`source/deductions/` 9 张，1024×1024 PNG）。上述 Bing 批次模型为 `MAI-Image-2.6-Flash`，经 Bing Image Creator + OpenCode 应用内浏览器登录态生成，逐张做过无水印检测与五指/文字验收。**`assets/art/` 已切换为这批新图（2026-12-22 由 `export_game_art.py` 全量导出，`catalog.json` 含 34 角色 / 14 场景 / 26 线索 / 9 推论），游戏 UI 也已统一为同套深灰蓝 + 暗红细框配色。后续新增美术仍按「先入库 → 去背 → 导出」流程执行，归档说明见 `resume-plan.md`。**
 >
 > 本目录保存 AI 生成原图、筛选记录和后续处理后的游戏资源。角色与场景均以 2003 年前后的中国北方工业小城为背景；画面中不生成需要准确阅读的文字，报纸、证件、招牌上的文字由 Godot 后期叠加。
@@ -17,7 +19,7 @@ art/
 │  ├─ characters/       # 角色标准像与表情差分
 │  ├─ backgrounds/      # 场景背景
 │  ├─ clues/            # 26 张线索与道具图
-│  └─ deductions/       # 9 张推论卡
+│  └─ deductions/       # 9 张推论卡（已停用，仅保留）
 ├─ derived/             # 派生资源（由脚本生成，不手改）
 │  └─ characters/       # 去背后的透明 PNG，导出脚本优先取这里
 └─ ../assets/art/       # 压缩后的 JPG / 角色 PNG 与 catalog.json，Godot 实际加载

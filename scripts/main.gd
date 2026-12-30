@@ -193,14 +193,14 @@ func show_layout() -> void:
 
 func show_layout_block() -> void:
 	var missing := state.missing_before_layout()
-	var gate: Dictionary = state.data.get("gate", {})
 	var lines: Array = [{
 		"speaker": "chenjianguo",
 		"text": "别急着排版。发稿之前，还有一条线没理清。",
 		"expression": "stern",
 	}]
-	for deduction_id in missing:
-		var hint := str(gate.get("hints", {}).get(deduction_id, "再回现场看看，有没有谁还没问过。"))
+	for raw_entry in missing:
+		var entry: Dictionary = raw_entry
+		var hint := str(entry.get("hint", "再回现场看看，有没有谁还没问过。"))
 		lines.append({"speaker": "chenjianguo", "text": hint, "expression": "neutral"})
 	play_lines(lines, show_map)
 
@@ -235,34 +235,31 @@ func _set_screen_dialogue_mode(active: bool) -> void:
 
 func show_gate_check() -> void:
 	var missing := state.missing_gate()
-	var gate: Dictionary = state.data.get("gate", {})
 	var lines: Array = [{
 		"speaker": "chenjianguo",
 		"text": "要去见那个姓钱的？链子还断着。你现在去，等于教人家怎么编故事。",
 		"expression": "stern",
 	}]
-	for deduction_id in missing:
-		var deduction := state.deduction_def(deduction_id)
-		var hint := str(gate.get("hints", {}).get(deduction_id, deduction.get("result", "")))
+	for raw_entry in missing:
+		var entry: Dictionary = raw_entry
+		var hint := str(entry.get("hint", "再回现场看看，还有哪组线索没凑齐。"))
 		lines.append({"speaker": "chenjianguo", "text": hint})
 	play_lines(lines, show_map)
 
 
-func open_notebook(initial_tab: String = "clues") -> void:
+func open_notebook(_initial_tab: String = "clues") -> void:
 	if active_modal != null:
 		return
 	var notebook = preload("res://scripts/screens/notebook_modal.gd").new()
 	notebook.game = self
-	notebook.initial_tab = initial_tab
 	open_modal(notebook)
 
 
-func open_evidence_picker(use_deductions: bool, correct_ids: Array, on_selected: Callable, on_cancel: Callable = Callable(), target_sentence: String = "") -> void:
+func open_evidence_picker(correct_ids: Array, on_selected: Callable, on_cancel: Callable = Callable(), target_sentence: String = "") -> void:
 	if active_modal != null:
 		return
 	var picker = preload("res://scripts/screens/evidence_picker.gd").new()
 	picker.game = self
-	picker.use_deductions = use_deductions
 	picker.correct_ids = correct_ids
 	picker.target_sentence = target_sentence
 	picker.selected_callback = on_selected
@@ -314,6 +311,10 @@ func _on_clue_granted(clue_id: String) -> void:
 	var clue := state.clue_def(clue_id)
 	state.save_game()
 	toast("收入采访本 · %s" % clue.get("name", clue_id), BylineUI.GREEN)
+	# 线索只「指向」某处；地点要等相关角色对话确认后才解锁。
+	for raw_id in state.pending_clue_destinations(clue_id):
+		var scene := state.scene_def(str(raw_id))
+		toast("线索指向：%s（找相关的人确认）" % scene.get("title", str(raw_id)), BylineUI.GOLD)
 
 
 func _on_scenes_unlocked(ids: Array) -> void:
@@ -321,23 +322,10 @@ func _on_scenes_unlocked(ids: Array) -> void:
 	for raw_id in ids:
 		var scene_id := str(raw_id)
 		var scene := state.scene_def(scene_id)
-		toast("新增可去地点：%s" % scene.get("title", scene_id), BylineUI.GOLD)
+		toast("对话确认 · 新增可去地点：%s" % scene.get("title", scene_id), BylineUI.GOLD)
 		if current_screen != null and is_instance_valid(current_screen) \
 				and current_screen.has_method("pulse_scene"):
 			current_screen.pulse_scene(scene_id)
-
-
-## 输入凑齐后不自动成立，改为弹出判断面板（R 推理板）。
-func announce_deductions(auto_open: bool = true) -> void:
-	var pending := state.pending_deductions()
-	if pending.is_empty():
-		return
-	state.save_game()
-	if auto_open and not dialogue.visible and active_modal == null \
-			and state.current_scene not in ["S11", "S12", "S13", "title"]:
-		open_notebook("deductions")
-	else:
-		toast("新线索能推出推论 · 按 R 判断", BylineUI.GOLD)
 
 
 func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = true) -> Control:
@@ -392,10 +380,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if active_modal != null:
 		return
 	if event.keycode == KEY_N:
-		open_notebook("clues")
-		get_viewport().set_input_as_handled()
-	elif event.keycode == KEY_R:
-		open_notebook("deductions")
+		open_notebook()
 		get_viewport().set_input_as_handled()
 	elif event.keycode == KEY_M and state.current_scene not in ["map", "S11", "S12", "S13", "title"]:
 		show_map()

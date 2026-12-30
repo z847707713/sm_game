@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate chapter data against the design's hard clue/deduction contracts."""
+"""Validate chapter data against the design's hard clue/gate/unlock contracts."""
 
 from __future__ import annotations
 
@@ -14,7 +14,8 @@ DATA_PATH = ROOT / "data" / "chapter01.json"
 DOC_PATH = ROOT / "docs" / "01-序章-豆腐块.md"
 ART_CONFIG = ROOT / "art" / "generation-clues.json"
 
-ID_PATTERN = re.compile(r"\b(?:DED\d{2}|[ETD]\d{2})\b")
+ID_PATTERN = re.compile(r"\b(?:[ETD]\d{2})\b")
+DED_PATTERN = re.compile(r"DED\d{2}")
 
 
 def fail(errors: list[str], message: str) -> None:
@@ -85,65 +86,42 @@ def main() -> int:
         if doc_name not in actual_name and actual_name not in doc_name:
             fail(errors, f"{clue_id} 名称不一致：文档={doc_name!r} 数据={actual_name!r}")
 
-    deductions = data.get("deductions", [])
-    deduction_ids = [item.get("id", "") for item in deductions]
-    if deduction_ids != [f"DED{i:02d}" for i in range(1, 10)]:
-        fail(errors, f"推论 ID/顺序不符：{deduction_ids}")
-    deduction_map = {item.get("id", ""): item for item in deductions if item.get("id")}
-    expected_inputs = {
-        "DED01": {"E02", "T01"},
-        "DED02": {"E03", "E05"},
-        "DED03": {"T02", "E11"},
-        "DED04": {"E07", "T02"},
-        "DED05": {"E10", "E03"},
-        "DED06": {"T10", "E11"},
-        "DED07": {"T06", "T07"},
-        "DED08": {"E01", "E04"},
-        "DED09": {"E07", "T12"},
-    }
-    for deduction in deductions:
-        ded_id = deduction.get("id", "")
-        inputs = set(deduction.get("inputs", []))
-        if inputs != expected_inputs.get(ded_id, set()):
-            fail(errors, f"{ded_id} inputs 错误：{sorted(inputs)}")
-        if any(clue not in clue_map for clue in inputs):
-            fail(errors, f"{ded_id} 引用了不存在的线索")
-        expected_gated = ded_id in {"DED01", "DED02", "DED03", "DED04"}
-        if bool(deduction.get("gated", False)) != expected_gated:
-            fail(errors, f"{ded_id} gated 应为 {expected_gated}")
-        expected_false = ded_id in {"DED07", "DED08"}
-        if bool(deduction.get("false_deduction", False)) != expected_false:
-            fail(errors, f"{ded_id} false_deduction 应为 {expected_false}")
-        judgeable = bool(deduction.get("judgeable", True))
-        if expected_false:
-            if judgeable:
-                fail(errors, f"{ded_id} 是不可判断的红鲱鱼，judgeable 应为 false")
-            if deduction.get("options", []) != [] or int(deduction.get("answer_index", 0)) != -1:
-                fail(errors, f"{ded_id} 不应有三选一选项与正解下标")
-        else:
-            if not judgeable:
-                fail(errors, f"{ded_id} 应为可判断推论")
-            options = deduction.get("options", [])
-            answer_index = int(deduction.get("answer_index", -1))
-            if len(options) != 3 or len(set(map(str, options))) != 3:
-                fail(errors, f"{ded_id} 必须有 3 个不同选项，实际 {len(options)}")
-            if answer_index < 0 or answer_index >= len(options):
-                fail(errors, f"{ded_id} answer_index 越界：{answer_index}")
-        if not str(deduction.get("wrong_note", "")).strip():
-            fail(errors, f"{ded_id} 缺少 wrong_note")
+    raw_text = json.dumps(data, ensure_ascii=False)
+    if "deductions" in data:
+        fail(errors, "数据中不应再有 deductions（推理板机制已移除）")
+    if DED_PATTERN.search(raw_text):
+        fail(errors, f"数据中残留推论 ID：{DED_PATTERN.search(raw_text).group(0)}")
 
     gate = data.get("gate", {})
-    if gate.get("required", []) != ["DED01", "DED02", "DED03", "DED04"]:
-        fail(errors, f"gate.required 不符：{gate.get('required')}")
-    if gate.get("required_before_layout", []) != ["DED09"]:
-        fail(errors, f"gate.required_before_layout 应为 ['DED09']，实际 {gate.get('required_before_layout')}")
-    gate_hints = gate.get("hints", {})
-    for required_id in gate.get("required", []) + gate.get("required_before_layout", []):
-        hint = str(gate_hints.get(required_id, ""))
-        if not hint:
-            fail(errors, f"gate.hints 缺少 {required_id}")
-        if ID_PATTERN.search(hint):
-            fail(errors, f"gate.hints[{required_id}] 不得出现线索/推论 ID：{hint}")
+    expected_gate = {
+        "required": {
+            "G01": {"E02", "T01"},
+            "G02": {"E03", "E05"},
+            "G03": {"T02", "E11"},
+            "G04": {"E07", "T02"},
+        },
+        "required_before_layout": {
+            "G05": {"E07", "T12"},
+        },
+    }
+    for key, expected in expected_gate.items():
+        entries = gate.get(key, [])
+        if [entry.get("id", "") for entry in entries] != list(expected.keys()):
+            fail(errors, f"gate.{key} 应由 {list(expected.keys())} 组成，实际 {[e.get('id', '') for e in entries]}")
+            continue
+        for entry in entries:
+            entry_id = entry.get("id", "")
+            gate_clues = entry.get("clues", [])
+            if not isinstance(gate_clues, list) or set(gate_clues) != expected[entry_id]:
+                fail(errors, f"gate.{key}[{entry_id}].clues 应为 {sorted(expected[entry_id])}，实际 {gate_clues}")
+            for clue_id in gate_clues if isinstance(gate_clues, list) else []:
+                if clue_id not in clue_map:
+                    fail(errors, f"gate.{key}[{entry_id}] 引用了不存在的线索 {clue_id}")
+            hint = str(entry.get("hint", ""))
+            if not hint:
+                fail(errors, f"gate.{key}[{entry_id}] 缺少 hint")
+            if ID_PATTERN.search(hint):
+                fail(errors, f"gate.{key}[{entry_id}].hint 不得出现线索 ID：{hint}")
 
     scenes = data.get("scenes", [])
     scene_ids = [scene.get("id", "") for scene in scenes]
@@ -170,11 +148,19 @@ def main() -> int:
     for scene in scenes:
         scene_id = scene.get("id", "")
         unlock = scene.get("unlock")
+        hint_clue = scene.get("hint_clue")
         if scene_id in unlock_expected:
             if unlock != unlock_expected[scene_id]:
                 fail(errors, f"{scene_id} unlock 应为 {unlock_expected[scene_id]}，实际 {unlock}")
-        elif unlock is not None:
-            fail(errors, f"{scene_id} 不应有 unlock 字段，实际 {unlock}")
+            if not hint_clue or hint_clue not in clue_map:
+                fail(errors, f"{scene_id} 缺少有效的 hint_clue（线索指向），实际 {hint_clue}")
+            elif hint_clue == "E08":
+                fail(errors, f"{scene_id} hint_clue 不能是只在对质获得的 E08")
+        else:
+            if unlock is not None:
+                fail(errors, f"{scene_id} 不应有 unlock 字段，实际 {unlock}")
+            if hint_clue is not None:
+                fail(errors, f"{scene_id} 不应有 hint_clue 字段，实际 {hint_clue}")
         if scene_id in no_exit_scene_ids:
             if scene.get("exits"):
                 fail(errors, f"剧情场景 {scene_id} 不应有小区出口")
@@ -314,7 +300,7 @@ def main() -> int:
     else:
         if [r.get("id") for r in rounds] != ["CN01", "CN02", "CN03", "CN04"]:
             fail(errors, f"对质回合 ID 不符：{[r.get('id') for r in rounds]}")
-        presentable = set(clue_map) | set(deduction_map)
+        presentable = set(clue_map)
         for index, round_data in enumerate(rounds):
             round_id = round_data.get("id", "")
             hint = str(round_data.get("hint", ""))
@@ -375,9 +361,10 @@ def main() -> int:
         press_s2 = cn02.get("press", {}).get("s2", {})
         if "E08" not in press_s2.get("grants", []) and "E08" not in json.dumps(press_s2, ensure_ascii=False):
             fail(errors, "E08 应在 CN02 追问 s2 中授予")
-        if "DED02" not in cn04.get("present", {}).get("s3", {}).get("clues", []) \
+        cn04_clues = cn04.get("present", {}).get("s3", {}).get("clues", [])
+        if set(cn04_clues) != {"E03", "E05"} \
                 or cn04.get("present", {}).get("s3", {}).get("result") != "break":
-            fail(errors, "CN04 破口必须为 (s3, DED02) → break")
+            fail(errors, f"CN04 破口必须为 (s3, E03/E05) → break，实际 {cn04_clues}")
         ratings = confrontation.get("ratings", {})
         for key in ("S", "A", "C", "rescue", "zero_confidence_hint"):
             if not str(ratings.get(key, "")).strip():
@@ -418,11 +405,6 @@ def main() -> int:
         art_id = clue.get("art", "")
         if art_id not in art_ids:
             fail(errors, f"{clue_id} 的 art 映射不存在：{art_id}")
-    for deduction in deductions:
-        art_id = deduction.get("art", "")
-        if art_id not in art_ids:
-            fail(errors, f"{deduction['id']} 的 art 映射不存在：{art_id}")
-
     characters = data.get("characters", {})
     for speaker in re.findall(r'"speaker"\s*:\s*"([^"]+)"', json.dumps(data, ensure_ascii=False)):
         if speaker and speaker not in characters:
@@ -436,7 +418,7 @@ def main() -> int:
     topics = sum(len(scene.get("topics", [])) for scene in scenes if isinstance(scene, dict))
     interactions = sum(len(scene.get("interactions", [])) for scene in scenes if isinstance(scene, dict))
     print(
-        f"验证通过：{len(clues)} 线索 / {len(deductions)} 推论 / {len(scenes)} 场景 / "
+        f"验证通过：{len(clues)} 线索 / {len(scenes)} 场景 / "
         f"{topics} 话题 / {interactions} 调查点 / 4 对质回合 / A+B 双结局"
     )
     return 0

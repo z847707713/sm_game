@@ -29,9 +29,6 @@ func _run() -> void:
 	game.state.location = "S03"
 	for clue in game.state.data.get("clues", []):
 		game.state.clues[clue["id"]] = true
-	for deduction in game.state.data.get("deductions", []):
-		if bool(deduction.get("judgeable", true)):
-			game.state.deductions[deduction["id"]] = true
 	game.show_map()
 	await settle()
 	await capture("02-map")
@@ -57,14 +54,9 @@ func _run() -> void:
 		game.current_screen._apply_mode_visibility(false)
 		await settle()
 
-	game.open_notebook("clues")
+	game.open_notebook()
 	await settle()
 	await capture("04-clue-notebook")
-	game.close_modal()
-	await settle()
-	game.open_notebook("deductions")
-	await settle()
-	await capture("05-deduction-board")
 	game.close_modal()
 	await settle()
 
@@ -73,7 +65,7 @@ func _run() -> void:
 	game.show_confrontation()
 	await skip_dialogue()
 	await settle()
-	await capture("06-confrontation")
+	await capture("05-confrontation")
 
 	game.state.confrontation_done = true
 	game.show_layout()
@@ -86,14 +78,14 @@ func _run() -> void:
 	layout.place_card("corner", "zhao_taken")
 	layout.place_card("timeline", "blackout")
 	await settle()
-	await capture("07-layout")
+	await capture("06-layout")
 
 	game.state.signed = true
 	game.state.branch = "A"
 	game.state.ending_done = true
 	game.show_ending()
 	await settle()
-	await capture("08-ending")
+	await capture("07-ending")
 	print("Screenshots saved to ", output_dir)
 	quit(0)
 

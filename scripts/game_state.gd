@@ -4,23 +4,19 @@ extends RefCounted
 ## All mutable progress lives here. Scene scripts and UI never invent clue IDs
 ## or story gates; chapter01.json owns content and this object owns save data.
 
-const SAVE_VERSION := 3
+const SAVE_VERSION := 4
 
 var save_path := ""
 var data: Dictionary = {}
 var clues: Dictionary = {}
-var deductions: Dictionary = {}
 var flags: Dictionary = {}
 var asked: Dictionary = {}
 var layout_slots: Dictionary = {}
-var wrong_notes: Array[String] = []
-var crossed_out: Dictionary = {}
 var current_scene := "S01"
 var location := "S01"
 var reporter_name := ""
 var confidence := 3
 var present_mistakes := 0
-var judge_mistakes := 0
 var hints_used := 0
 var rescued := false
 var confrontation_round := 0
@@ -51,18 +47,14 @@ func _init() -> void:
 
 func reset_progress() -> void:
 	clues.clear()
-	deductions.clear()
 	flags.clear()
 	asked.clear()
 	layout_slots.clear()
-	wrong_notes.clear()
-	crossed_out.clear()
 	current_scene = "S01"
 	location = "S01"
 	reporter_name = ""
 	confidence = 3
 	present_mistakes = 0
-	judge_mistakes = 0
 	hints_used = 0
 	rescued = false
 	confrontation_round = 0
@@ -78,13 +70,6 @@ func clue_def(clue_id: String) -> Dictionary:
 	for clue in data.get("clues", []):
 		if clue.get("id", "") == clue_id:
 			return clue
-	return {}
-
-
-func deduction_def(deduction_id: String) -> Dictionary:
-	for deduction in data.get("deductions", []):
-		if deduction.get("id", "") == deduction_id:
-			return deduction
 	return {}
 
 
@@ -122,10 +107,6 @@ func has_clue(clue_id: String) -> bool:
 	return clues.has(clue_id)
 
 
-func has_deduction(deduction_id: String) -> bool:
-	return deductions.has(deduction_id)
-
-
 func set_flag(flag: String, value: bool = true) -> void:
 	if not flag.is_empty():
 		flags[flag] = value
@@ -150,9 +131,6 @@ func requirements_met(requirements: Dictionary) -> bool:
 	for value in requirements.get("clues", []):
 		if not has_clue(str(value)):
 			return false
-	for value in requirements.get("deductions", []):
-		if not has_deduction(str(value)):
-			return false
 	return true
 
 
@@ -166,10 +144,6 @@ func requirement_hint(requirements: Dictionary) -> String:
 		if not has_clue(str(value)):
 			var clue := clue_def(str(value))
 			return "还缺少：%s" % clue.get("name", str(value))
-	for value in requirements.get("deductions", []):
-		if not has_deduction(str(value)):
-			var deduction := deduction_def(str(value))
-			return "还未推导出：%s" % deduction.get("result", str(value))
 	return "现在还不能进行这项调查。"
 
 
@@ -178,80 +152,24 @@ func action_is_done(action: Dictionary) -> bool:
 	return not flag.is_empty() and bool(flags.get(flag, false))
 
 
-## Deductions are never auto-created anymore. Once both inputs are owned the
-## deduction waits for the player's judgment.
-func pending_deductions() -> Array:
-	var result: Array = []
-	for deduction in data.get("deductions", []):
-		var deduction_id := str(deduction.get("id", ""))
-		if deduction_state(deduction_id) == "pending":
-			result.append(deduction)
-	return result
-
-
-func deduction_inputs_met(deduction_id: String) -> bool:
-	var deduction := deduction_def(deduction_id)
-	var inputs: Array = deduction.get("inputs", [])
-	if inputs.size() != 2:
-		return false
-	return has_clue(str(inputs[0])) and has_clue(str(inputs[1]))
-
-
-func deduction_state(deduction_id: String) -> String:
-	if deductions.has(deduction_id):
-		return "established"
-	if crossed_out.has(deduction_id):
-		return "crossed"
-	if not deduction_inputs_met(deduction_id):
-		return "locked"
-	var deduction := deduction_def(deduction_id)
-	if not bool(deduction.get("judgeable", true)):
-		return "doubt"
-	return "pending"
-
-
-func judge_deduction(deduction_id: String, choice: int) -> Dictionary:
-	var deduction := deduction_def(deduction_id)
-	if deduction.is_empty() or deduction_state(deduction_id) != "pending":
-		return {"ok": false, "wrong_note": ""}
-	if choice == int(deduction.get("answer_index", 0)):
-		deductions[deduction_id] = true
-		return {"ok": true, "wrong_note": ""}
-	judge_mistakes += 1
-	var note := str(deduction.get("wrong_note", ""))
-	if not note.is_empty() and not wrong_notes.has(note):
-		wrong_notes.append(note)
-	return {"ok": false, "wrong_note": note}
-
-
-func can_cross_out(deduction_id: String) -> bool:
-	if deduction_state(deduction_id) != "doubt":
-		return false
-	match deduction_id:
-		"DED07":
-			return has_clue("T12")
-		"DED08":
-			return has_deduction("DED02")
-		_:
-			return false
-
-
-func cross_out_deduction(deduction_id: String) -> bool:
-	if not can_cross_out(deduction_id):
-		return false
-	crossed_out[deduction_id] = true
-	var note := str(deduction_def(deduction_id).get("wrong_note", ""))
-	if not note.is_empty() and not wrong_notes.has(note):
-		wrong_notes.append(note)
-	return true
+func _missing_gate_entries(entries: Array) -> Array:
+	var missing: Array = []
+	for raw in entries:
+		if typeof(raw) != TYPE_DICTIONARY:
+			continue
+		var entry: Dictionary = raw
+		var complete := true
+		for raw_clue in entry.get("clues", []):
+			if not has_clue(str(raw_clue)):
+				complete = false
+				break
+		if not complete:
+			missing.append(entry)
+	return missing
 
 
 func missing_gate() -> Array:
-	var missing: Array = []
-	for deduction_id in data.get("gate", {}).get("required", []):
-		if not has_deduction(str(deduction_id)):
-			missing.append(str(deduction_id))
-	return missing
+	return _missing_gate_entries(data.get("gate", {}).get("required", []))
 
 
 func gate_ready() -> bool:
@@ -259,15 +177,33 @@ func gate_ready() -> bool:
 
 
 func missing_before_layout() -> Array:
-	var missing: Array = []
-	for deduction_id in data.get("gate", {}).get("required_before_layout", []):
-		if not has_deduction(str(deduction_id)):
-			missing.append(str(deduction_id))
-	return missing
+	return _missing_gate_entries(data.get("gate", {}).get("required_before_layout", []))
 
 
 func layout_ready() -> bool:
 	return missing_before_layout().is_empty()
+
+
+## Which locked scenes a clue points to. Scenes declare `hint_clue`; the player
+## still needs a dialogue-confirmed unlock before the place appears.
+func clue_destinations(clue_id: String) -> Array:
+	var result: Array = []
+	for scene in data.get("scenes", []):
+		if str(scene.get("hint_clue", "")) != clue_id:
+			continue
+		if str(scene.get("unlock", "")).is_empty():
+			continue
+		result.append(str(scene.get("id", "")))
+	return result
+
+
+func pending_clue_destinations(clue_id: String) -> Array:
+	var result: Array = []
+	for raw_id in clue_destinations(clue_id):
+		var scene_id := str(raw_id)
+		if not scene_unlocked(scene_id):
+			result.append(scene_id)
+	return result
 
 
 ## Locked scenes are never shown on the map, so this is only a defensive fallback.
@@ -404,10 +340,6 @@ func register_present_mistake() -> void:
 	confidence = maxi(0, confidence - 1)
 
 
-func register_judge_mistake() -> void:
-	judge_mistakes += 1
-
-
 ## R3 wrong choices lower the final rating without spending a confidence pip.
 func register_downgrade() -> void:
 	present_mistakes += 1
@@ -427,7 +359,7 @@ func rescue_if_needed() -> bool:
 
 
 func total_mistakes() -> int:
-	return present_mistakes + judge_mistakes
+	return present_mistakes
 
 
 func confrontation_grade() -> String:
@@ -509,18 +441,14 @@ func save_game() -> bool:
 	var payload := {
 		"version": SAVE_VERSION,
 		"clues": clues.keys(),
-		"deductions": deductions.keys(),
 		"flags": flags,
 		"asked": asked,
 		"layout_slots": layout_slots,
-		"wrong_notes": wrong_notes,
-		"crossed_out": crossed_out.keys(),
 		"current_scene": current_scene,
 		"location": location,
 		"reporter_name": reporter_name,
 		"confidence": confidence,
 		"present_mistakes": present_mistakes,
-		"judge_mistakes": judge_mistakes,
 		"hints_used": hints_used,
 		"rescued": rescued,
 		"confrontation_round": confrontation_round,
@@ -560,19 +488,8 @@ func load_game() -> bool:
 	for clue_id in parsed.get("clues", []):
 		if not clue_def(str(clue_id)).is_empty():
 			clues[str(clue_id)] = true
-	# Older saves treated deductions as automatic facts. Keep their clues and
-	# world progress, but drop deductions so the player judges them again.
-	if version >= 3:
-		for deduction_id in parsed.get("deductions", []):
-			if not deduction_def(str(deduction_id)).is_empty():
-				deductions[str(deduction_id)] = true
-		for note in parsed.get("wrong_notes", []):
-			var text := str(note)
-			if not text.is_empty() and not wrong_notes.has(text):
-				wrong_notes.append(text)
-		for deduction_id in parsed.get("crossed_out", []):
-			if not deduction_def(str(deduction_id)).is_empty():
-				crossed_out[str(deduction_id)] = true
+	# Older saves may still contain deduction fields; they are ignored now,
+	# while clues, flags and scene progress carry over.
 	for key in parsed.get("flags", {}):
 		flags[str(key)] = parsed["flags"][key]
 	if version < 3:
@@ -596,7 +513,6 @@ func load_game() -> bool:
 	reporter_name = str(parsed.get("reporter_name", ""))
 	confidence = int(parsed.get("confidence", 3))
 	present_mistakes = int(parsed.get("present_mistakes", parsed.get("mistakes", 0)))
-	judge_mistakes = int(parsed.get("judge_mistakes", 0)) if version >= 3 else 0
 	hints_used = int(parsed.get("hints_used", 0))
 	rescued = bool(parsed.get("rescued", false))
 	confrontation_round = int(parsed.get("confrontation_round", 0))

@@ -1,10 +1,9 @@
 extends Control
 
-## 对质时出示材料的弹窗。标题固定为「出示什么」，把已获得的线索和已经
-## 成立的推论卡一起列出来；选中的材料会带着目标证词句回传给对质界面。
+## 对质时出示材料的弹窗。标题固定为「出示什么」，把已获得的原始线索列出来；
+## 选中的材料会带着目标证词句回传给对质界面。
 
 var game: BylineMain
-var use_deductions := false
 var correct_ids: Array = []
 var target_sentence := ""
 var selected_callback: Callable
@@ -47,34 +46,15 @@ func _ready() -> void:
 		if game.state.has_clue(clue["id"]):
 			clue_entries.append({
 				"id": clue["id"],
-				"kind": "clue",
 				"art": str(clue.get("art", "")),
 				"title": str(clue.get("name", clue["id"])),
 				"desc": str(clue.get("desc", "")),
 			})
-	var deduction_entries: Array = []
-	for deduction in game.state.data.get("deductions", []):
-		var deduction_id := str(deduction.get("id", ""))
-		if game.state.has_deduction(deduction_id):
-			deduction_entries.append({
-				"id": deduction_id,
-				"kind": "deduction",
-				"art": str(deduction.get("art", "")),
-				"title": "推论卡 · %s" % str(deduction.get("result", deduction_id)),
-				"desc": str(deduction.get("desc", "")),
-			})
-	if not deduction_entries.is_empty():
-		content.add_child(BylineUI.label("已成立的推论", 14, BylineUI.GOLD))
-		content.add_child(_build_grid(deduction_entries))
 	content.add_child(BylineUI.label("已得到的线索", 14, BylineUI.GOLD))
-	if clue_entries.is_empty() and deduction_entries.is_empty():
-		content.add_child(BylineUI.label("没有可用材料。", 17, BylineUI.RED_BRIGHT))
-	elif not clue_entries.is_empty():
-		content.add_child(_build_grid(clue_entries))
+	if clue_entries.is_empty():
+		content.add_child(BylineUI.label("手里还没有可以出示的线索。", 17, BylineUI.RED_BRIGHT))
 	else:
-		content.add_child(BylineUI.label("手里还没有可以出示的线索。", 15, BylineUI.PAPER_DIM))
-	if use_deductions and deduction_entries.is_empty() and not clue_entries.is_empty():
-		content.add_child(BylineUI.label("还没有成立的推论卡，先用心里的线索。", 13, BylineUI.PAPER_DIM))
+		content.add_child(_build_grid(clue_entries))
 
 	var bottom := HBoxContainer.new()
 	bottom.alignment = BoxContainer.ALIGNMENT_END
@@ -101,7 +81,7 @@ func _build_grid(entries: Array) -> GridContainer:
 		row.offset_bottom = -8
 		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		button.add_child(row)
-		var texture := _entry_texture(entry)
+		var texture := BylineArt.clue(str(entry["id"]), str(entry["art"]))
 		if texture:
 			var frame := PanelContainer.new()
 			var frame_style := BylineUI.style_box(Color("131822"), Color("3c4656"), 1, 3)
@@ -134,14 +114,6 @@ func _build_grid(entries: Array) -> GridContainer:
 		button_vbox.add_child(desc)
 		grid.add_child(button)
 	return grid
-
-
-func _entry_texture(entry: Dictionary) -> Texture2D:
-	var entry_id := str(entry.get("id", ""))
-	var art := str(entry.get("art", ""))
-	if str(entry.get("kind", "clue")) == "deduction":
-		return BylineArt.deduction(entry_id, art)
-	return BylineArt.clue(entry_id, art)
 
 
 ## 把证词句编号换成看得懂的提示，避免把 s1/s2 这类内部编号直接甩给玩家。

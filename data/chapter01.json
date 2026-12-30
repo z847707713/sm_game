@@ -369,180 +369,6 @@
       "art": "D03_layoff_list"
     }
   ],
-  "deductions": [
-    {
-      "id": "DED01",
-      "inputs": [
-        "E02",
-        "T01"
-      ],
-      "result": "这瓶酒不是他喝的，是别人带上来的",
-      "desc": "老韩戒酒八年，空酒瓶却是新开盖、瓶口无嘴印。酒不是他喝的，更像有人在他死后倒在现场，伪装醉酒意外。",
-      "options": [
-        "老韩戒了八年酒，这瓶酒不该是他喝的",
-        "老韩昨晚破戒喝了酒",
-        "酒瓶是别人随手扔的，跟案子无关"
-      ],
-      "answer_index": 0,
-      "wrong_note": "我一开始以为老韩昨晚破戒喝了酒。",
-      "judgeable": true,
-      "gated": true,
-      "false_deduction": false,
-      "art": "DED01_disguised_alcohol"
-    },
-    {
-      "id": "DED02",
-      "inputs": [
-        "E03",
-        "E05"
-      ],
-      "result": "窗边发生过搏斗",
-      "desc": "窗台有新鲜擦痕，老韩指甲里又嵌着与墙皮一致的白灰。他在五楼窄窗边挣扎过，不是醉酒后简单失足。",
-      "options": [
-        "他想开窗透风，手蹭到了墙",
-        "窗台擦痕和指甲白灰对得上，窗边发生过搏斗",
-        "有人从窗户翻进来"
-      ],
-      "answer_index": 1,
-      "wrong_note": "我一开始以为他只是开窗透风蹭到了墙。",
-      "judgeable": true,
-      "gated": true,
-      "false_deduction": false,
-      "art": "DED02_struggle_window"
-    },
-    {
-      "id": "DED03",
-      "inputs": [
-        "T02",
-        "E11"
-      ],
-      "result": "争吵是要账，不是酒局",
-      "desc": "争执里反复出现“钱”字，记账本上又写着“还钱 两千”。当晚的冲突更像催债，而不是两个朋友喝酒。",
-      "options": [
-        "就是邻里之间拌嘴",
-        "只是酒后的胡话，当不得真",
-        "一个“钱”字加一本记账本，争吵是为了要账"
-      ],
-      "answer_index": 2,
-      "wrong_note": "我一开始以为那只是邻里拌嘴。",
-      "judgeable": true,
-      "gated": true,
-      "false_deduction": false,
-      "art": "DED03_debt_argument"
-    },
-    {
-      "id": "DED04",
-      "inputs": [
-        "E07",
-        "T02"
-      ],
-      "result": "钱进在案发时段在场且撒谎",
-      "desc": "登记本显示钱进 22:40 进、23:50 出；王秀兰听到坠楼约在 23:30。钱进整个案发时段都在小区，却把当晚说成简单酒局。张姐看见他 22:40 左右上楼、后来买酒，也能补上这条动线。",
-      "options": [
-        "22:40 进、23:50 出，钱进在坠楼时段还在楼里",
-        "他 23:50 就走了，所以不在现场",
-        "登记本只能说明他来过，跟坠楼没关系"
-      ],
-      "answer_index": 0,
-      "wrong_note": "我一开始以为他 23:50 就走了，不在现场。",
-      "judgeable": true,
-      "gated": true,
-      "false_deduction": false,
-      "art": "DED04_present_during_fall"
-    },
-    {
-      "id": "DED05",
-      "inputs": [
-        "E10",
-        "E03"
-      ],
-      "result": "停电掩护作案",
-      "desc": "22:30 到 23:40 整栋停电，五楼窗边又有新鲜挣扎痕迹。黑暗遮住了楼道里的动静，这是加分项，不是定案的唯一证据。",
-      "options": [
-        "停电是凶手拉的电闸",
-        "停电让作案不容易被发现",
-        "停电只是巧合，什么也说明不了"
-      ],
-      "answer_index": 1,
-      "wrong_note": "我一开始以为停电是凶手拉的电闸。",
-      "judgeable": true,
-      "gated": false,
-      "false_deduction": false,
-      "art": "DED05_blackout_cover"
-    },
-    {
-      "id": "DED06",
-      "inputs": [
-        "T10",
-        "E11"
-      ],
-      "result": "老韩欠钱进两千，钱进有催债动机",
-      "desc": "老李说老韩在凑钱，记账本写着“还钱 两千”。结合钱进反复上门和后来的借条，可以补全催债动机；动机本身不能代替作案证据。",
-      "options": [
-        "老韩欠的只是牌桌上的小钱",
-        "老韩根本没欠谁的钱",
-        "老韩在凑钱还债，钱进有催债的动机"
-      ],
-      "answer_index": 2,
-      "wrong_note": "我一开始以为老韩欠的只是牌桌上的小钱。",
-      "judgeable": true,
-      "gated": false,
-      "false_deduction": false,
-      "art": "DED06_motive_debt"
-    },
-    {
-      "id": "DED07",
-      "inputs": [
-        "T06",
-        "T07"
-      ],
-      "result": "赵志刚可能有暴力倾向",
-      "desc": "下岗、隐瞒失业和敲门口角都可疑，但这些只能说明他有压力、有情绪，推不出他动了手。先记着，等拿到更多线索再判断。",
-      "options": [],
-      "answer_index": -1,
-      "wrong_note": "我一开始怀疑过对门那个下岗的赵志刚。",
-      "judgeable": false,
-      "gated": false,
-      "false_deduction": true,
-      "art": "DED07_false_suspect"
-    },
-    {
-      "id": "DED08",
-      "inputs": [
-        "E01",
-        "E04"
-      ],
-      "result": "现场有外人翻窗",
-      "desc": "塑料绳和新鲜墙皮看着像外人翻窗的痕迹，可再没有别的线索能接住这个结论。先记着，别急着下结论。",
-      "options": [],
-      "answer_index": -1,
-      "wrong_note": "我一开始以为现场有外人翻窗。",
-      "judgeable": false,
-      "gated": false,
-      "false_deduction": true,
-      "art": "DED08_outsider_false_theory"
-    },
-    {
-      "id": "DED09",
-      "inputs": [
-        "E07",
-        "T12"
-      ],
-      "result": "坠楼那会儿，五楼只有钱进和老韩",
-      "desc": "张姐说赵志刚十一点刚过就下楼打电话，一直打到快十二点；而钱进 22:40 进、23:50 出。坠楼那会儿，五楼只剩钱进和老韩。",
-      "options": [
-        "赵志刚一直在五楼，他才是最后见到老韩的人",
-        "坠楼那会儿，五楼只有钱进和老韩",
-        "张姐记错了，赵志刚根本没下过楼"
-      ],
-      "answer_index": 1,
-      "wrong_note": "我一开始以为赵志刚一直待在五楼。",
-      "judgeable": true,
-      "gated": false,
-      "false_deduction": false,
-      "art": "DED09_only_two_left"
-    }
-  ],
   "scenes": [
     {
       "id": "S01",
@@ -663,8 +489,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -691,8 +516,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -732,6 +556,7 @@
         "y": 0.6
       },
       "unlock": "unlocked_S03",
+      "hint_clue": "D01",
       "entry": [
         {
           "speaker": "",
@@ -750,12 +575,7 @@
         {
           "speaker": "liubaoan",
           "text": "免贵姓刘。这院里就这几户，你们随便问。",
-          "expression": "neutral",
-          "unlock": [
-            "S05",
-            "S07",
-            "S08"
-          ]
+          "expression": "neutral"
         },
         {
           "speaker": "chenjianguo",
@@ -768,11 +588,8 @@
         },
         {
           "speaker": "chenjianguo",
-          "text": "人是从五楼下来的。上去看看。",
-          "expression": "neutral",
-          "unlock": [
-            "S04"
-          ]
+          "text": "人是从五楼下来的。先在院子里四处看看，别急着下结论。",
+          "expression": "neutral"
         }
       ],
       "revisit": [
@@ -815,8 +632,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -846,6 +662,14 @@
               "speaker": "chenjianguo",
               "text": "嗯。先记下来，回头再想。",
               "expression": "neutral"
+            },
+            {
+              "speaker": "chenjianguo",
+              "text": "二锅头，院里小卖部就有卖。去问问张姐，昨晚谁买过酒。",
+              "expression": "neutral",
+              "unlock": [
+                "S07"
+              ]
             }
           ],
           "grants": [
@@ -856,8 +680,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -881,6 +704,14 @@
               "speaker": "chenjianguo",
               "text": "先记下位置。楼上楼下的痕迹，得对得上才算数。",
               "expression": "serious"
+            },
+            {
+              "speaker": "chenjianguo",
+              "text": "走，上五楼看看那扇窗。",
+              "expression": "neutral",
+              "unlock": [
+                "S04"
+              ]
             }
           ],
           "grants": [
@@ -891,8 +722,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -911,6 +741,14 @@
               "text": "我值夜班呢，就听见楼上一声闷响。跑出去一看……唉，别提了。派出所都定了，醉酒意外。",
               "expression": "nervous",
               "grant": "T04"
+            },
+            {
+              "speaker": "chenjianguo",
+              "text": "一楼王秀兰家挨着楼道，昨晚的动静她八成听得最清。去问问她。",
+              "expression": "neutral",
+              "unlock": [
+                "S05"
+              ]
             }
           ],
           "grants": [
@@ -920,8 +758,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -955,8 +792,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -994,8 +830,7 @@
             "not_flags": [],
             "clues": [
               "T04"
-            ],
-            "deductions": []
+            ]
           }
         }
       ],
@@ -1093,6 +928,7 @@
         "y": 0.52
       },
       "unlock": "unlocked_S04",
+      "hint_clue": "E04",
       "entry": [
         {
           "speaker": "",
@@ -1107,8 +943,7 @@
           "text": "五楼就两扇门。敲敲门，问问。",
           "expression": "neutral",
           "unlock": [
-            "S06",
-            "S10b"
+            "S06"
           ]
         }
       ],
@@ -1156,6 +991,14 @@
             {
               "speaker": "",
               "text": "陈叔没接话，只点了点头。"
+            },
+            {
+              "speaker": "chenjianguo",
+              "text": "从楼顶往下看，才知道那扇窗露不露。上去瞅一眼。",
+              "expression": "neutral",
+              "unlock": [
+                "S10b"
+              ]
             }
           ],
           "grants": [
@@ -1166,8 +1009,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1213,8 +1055,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -1239,8 +1080,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -1351,8 +1191,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1379,8 +1218,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -1409,8 +1247,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1443,8 +1280,7 @@
             "not_flags": [],
             "clues": [
               "T01"
-            ],
-            "deductions": []
+            ]
           }
         },
         {
@@ -1461,6 +1297,14 @@
               "text": "就一个儿子，在南方打工，一年回来一趟。老韩一个人过，修自行车贴补儿子。",
               "expression": "sad",
               "grant": "T03"
+            },
+            {
+              "speaker": "chenjianguo",
+              "text": "老韩在车棚有个修车摊，老李跟他最熟。去车棚问问。",
+              "expression": "neutral",
+              "unlock": [
+                "S08"
+              ]
             }
           ],
           "grants": [
@@ -1470,8 +1314,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1504,8 +1347,7 @@
             "not_flags": [],
             "clues": [
               "T02"
-            ],
-            "deductions": []
+            ]
           }
         }
       ],
@@ -1515,6 +1357,7 @@
         "y": 0.8
       },
       "unlock": "unlocked_S05",
+      "hint_clue": "T04",
       "npcs": [
         {
           "char": "wangxiulan",
@@ -1610,8 +1453,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1652,8 +1494,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -1686,8 +1527,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1714,8 +1554,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1767,8 +1606,7 @@
             "not_flags": [],
             "clues": [
               "T06"
-            ],
-            "deductions": []
+            ]
           }
         }
       ],
@@ -1778,6 +1616,7 @@
         "y": 0.4
       },
       "unlock": "unlocked_S06",
+      "hint_clue": "D01",
       "npcs": [
         {
           "char": "zhaozhigang",
@@ -1797,8 +1636,7 @@
                 "not_flags": [],
                 "clues": [
                   "T12"
-                ],
-                "deductions": []
+                ]
               },
               "expression": "ashamed"
             }
@@ -1879,8 +1717,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1916,8 +1753,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -1950,8 +1786,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1973,8 +1808,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -1999,8 +1833,7 @@
             "not_flags": [],
             "clues": [
               "T08"
-            ],
-            "deductions": []
+            ]
           }
         },
         {
@@ -2038,8 +1871,7 @@
             "not_flags": [],
             "clues": [
               "T06"
-            ],
-            "deductions": []
+            ]
           }
         }
       ],
@@ -2049,6 +1881,7 @@
         "y": 0.56
       },
       "unlock": "unlocked_S07",
+      "hint_clue": "E02",
       "npcs": [
         {
           "char": "zhangjie",
@@ -2069,8 +1902,7 @@
                 "not_flags": [],
                 "clues": [
                   "T12"
-                ],
-                "deductions": []
+                ]
               },
               "expression": "mysterious"
             }
@@ -2170,8 +2002,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2211,8 +2042,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2239,8 +2069,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -2268,8 +2097,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2295,8 +2123,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2318,8 +2145,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -2329,6 +2155,7 @@
         "y": 0.46
       },
       "unlock": "unlocked_S08",
+      "hint_clue": "T03",
       "npcs": [
         {
           "char": "laoli",
@@ -2416,8 +2243,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2451,8 +2277,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2479,8 +2304,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -2513,8 +2337,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2536,8 +2359,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2568,8 +2390,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -2579,6 +2400,7 @@
         "y": 0.24
       },
       "unlock": "unlocked_S09",
+      "hint_clue": "T05",
       "npcs": [
         {
           "char": "mazhuren",
@@ -2678,8 +2500,7 @@
             "not_flags": [],
             "clues": [
               "E03"
-            ],
-            "deductions": []
+            ]
           }
         }
       ],
@@ -2713,6 +2534,7 @@
         "y": 0.18
       },
       "unlock": "unlocked_S10b",
+      "hint_clue": "E03",
       "entry": [
         {
           "speaker": "",
@@ -2767,8 +2589,7 @@
             "not_flags": [],
             "clues": [
               "E03"
-            ],
-            "deductions": []
+            ]
           }
         }
       ],
@@ -2834,8 +2655,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2862,8 +2682,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -2916,8 +2735,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -2939,8 +2757,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -2986,8 +2803,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         },
         {
@@ -3009,8 +2825,7 @@
           "requires": {
             "flags": [],
             "not_flags": [],
-            "clues": [],
-            "deductions": []
+            "clues": []
           }
         }
       ],
@@ -3022,20 +2837,48 @@
   ],
   "gate": {
     "required": [
-      "DED01",
-      "DED02",
-      "DED03",
-      "DED04"
+      {
+        "id": "G01",
+        "clues": [
+          "E02",
+          "T01"
+        ],
+        "hint": "先别急着去对质。想想那个酒瓶：新开的瓶盖、干净的瓶口，再想想老韩喝不喝酒。"
+      },
+      {
+        "id": "G02",
+        "clues": [
+          "E03",
+          "E05"
+        ],
+        "hint": "先别急着去对质。五楼窗台的擦痕，和照片里老韩指甲缝中的白灰，能对上什么？"
+      },
+      {
+        "id": "G03",
+        "clues": [
+          "T02",
+          "E11"
+        ],
+        "hint": "先别急着去对质。王秀兰听见的“钱”字，加上修车摊的记账本，说明他们在争什么？"
+      },
+      {
+        "id": "G04",
+        "clues": [
+          "E07",
+          "T02"
+        ],
+        "hint": "先别急着去对质。把登记本上的 22:40、23:50，和王秀兰看见的 23:30 放在一条时间线上。"
+      }
     ],
-    "hints": {
-      "DED01": "先别急着选。想想那个酒瓶：新开的瓶盖、干净的瓶口，再想想老韩喝不喝酒。",
-      "DED02": "先别急着选。五楼窗台的擦痕，和照片里老韩指甲缝中的白灰，能对上什么？",
-      "DED03": "先别急着选。王秀兰听见的“钱”字，加上修车摊的记账本，说明他们在争什么？",
-      "DED04": "先别急着选。把登记本上的 22:40、23:50，和王秀兰看见的 23:30 放在一条时间线上。",
-      "DED09": "发稿前先别急。赵志刚说他一直在楼上——他那晚真没下过楼吗？去问问院子里消息最灵的人。"
-    },
     "required_before_layout": [
-      "DED09"
+      {
+        "id": "G05",
+        "clues": [
+          "E07",
+          "T12"
+        ],
+        "hint": "发稿前先别急。赵志刚说他一直在楼上——他那晚真没下过楼吗？去问问院子里消息最灵的人。"
+      }
     ]
   },
   "confrontation": {
@@ -3231,18 +3074,6 @@
             "expression": "fakesmile"
           }
         ],
-        "wrong_quotes": [
-          {
-            "keyword": "破戒",
-            "lines": [
-              {
-                "speaker": "qianjin",
-                "text": "（瞥了眼他的本子）你们记者自己写的吧？“老韩昨晚破戒喝了酒。”我可没这么说过。",
-                "expression": "fakesmile"
-              }
-            ]
-          }
-        ],
         "hint": "他这句话里有个词，跟小卖部里听过的对不上。先别急着出示，想想那瓶酒到底是谁买的。"
       },
       {
@@ -3348,28 +3179,6 @@
             "speaker": "qianjin",
             "text": "拿这个问我？你先把话听明白了再来。",
             "expression": "fakesmile"
-          }
-        ],
-        "wrong_quotes": [
-          {
-            "keyword": "23:50",
-            "lines": [
-              {
-                "speaker": "qianjin",
-                "text": "你们本子上不是写着吗？我 23:50 就走了，这还问什么？",
-                "expression": "fakesmile"
-              }
-            ]
-          },
-          {
-            "keyword": "邻里拌嘴",
-            "lines": [
-              {
-                "speaker": "qianjin",
-                "text": "你们自己本子上都写了是邻里拌嘴，还来缠着我干什么？",
-                "expression": "fakesmile"
-              }
-            ]
           }
         ],
         "hint": "先别急着出示。他刚才有句话，前后不一样了。先问问他一个月到底来几趟。"
@@ -3504,7 +3313,8 @@
         "present": {
           "s3": {
             "clues": [
-              "DED02"
+              "E03",
+              "E05"
             ],
             "result": "break",
             "lines": [
@@ -3572,18 +3382,6 @@
             "speaker": "qianjin",
             "text": "你拿这个就想赖我？他自己喝多了，谁知道他怎么摔的。",
             "expression": "panic"
-          }
-        ],
-        "wrong_quotes": [
-          {
-            "keyword": "开窗透风",
-            "lines": [
-              {
-                "speaker": "qianjin",
-                "text": "你们本子上都写了，他是开窗透风蹭到墙的。还问什么？",
-                "expression": "fakesmile"
-              }
-            ]
           }
         ],
         "hint": "他把自己说成是想救人。可被拉住的人，手会往哪儿抓？窗台和墙上的痕迹对不上他的说法。"

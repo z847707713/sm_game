@@ -120,7 +120,7 @@ func _build_header() -> void:
 	row.add_child(BylineUI.spacer())
 	confidence_label = BylineUI.label("", 18, BylineUI.RED_BRIGHT)
 	row.add_child(confidence_label)
-	row.add_child(BylineUI.small_button("采访本 N", func(): game.open_notebook("clues")))
+	row.add_child(BylineUI.small_button("采访本 N", func(): game.open_notebook()))
 	_update_confidence()
 
 
@@ -344,21 +344,7 @@ func _open_picker() -> void:
 	if selected_sentence.is_empty():
 		game.toast("先选一句他的证词，再出示材料。")
 		return
-	game.open_evidence_picker(true, [], _on_evidence_selected, Callable(), selected_sentence)
-
-
-func _wrong_quote_lines(round_data: Dictionary) -> Array:
-	for raw_rule in round_data.get("wrong_quotes", []):
-		if typeof(raw_rule) != TYPE_DICTIONARY:
-			continue
-		var rule: Dictionary = raw_rule
-		var keyword := str(rule.get("keyword", ""))
-		if keyword.is_empty():
-			continue
-		for raw_note in game.state.wrong_notes:
-			if str(raw_note).contains(keyword):
-				return rule.get("lines", [])
-	return []
+	game.open_evidence_picker([], _on_evidence_selected, Callable(), selected_sentence)
 
 
 func _rescue_lines() -> Array:
@@ -366,13 +352,10 @@ func _rescue_lines() -> Array:
 	return ratings.get("rescue_lines", [])
 
 
-func _play_penalty(lines: Array, round_data: Dictionary, include_quotes: bool) -> void:
+func _play_penalty(lines: Array) -> void:
 	game.state.register_present_mistake()
 	var rescued_now := game.state.rescue_if_needed()
 	var output: Array = []
-	if include_quotes:
-		for line in _wrong_quote_lines(round_data):
-			output.append(line)
 	for line in lines:
 		output.append(line)
 	if output.is_empty():
@@ -421,9 +404,9 @@ func _on_evidence_selected(entry_id: String, target_sentence: String) -> void:
 					_advance_round()
 				)
 				return
-			_play_penalty(entry.get("lines", []), round_data, false)
+			_play_penalty(entry.get("lines", []))
 			return
-	_play_penalty(round_data.get("wrong", []), round_data, true)
+	_play_penalty(round_data.get("wrong", []))
 
 
 func _advance_round() -> void:
@@ -461,9 +444,8 @@ func _show_result() -> void:
 	vbox.add_child(BylineUI.title("对质结算 · %s" % grade, 34))
 	vbox.add_child(BylineUI.wrapped(str(ratings.get(grade, "")), 20, BylineUI.GOLD))
 	vbox.add_child(BylineUI.label(
-		"出示失误 %d 次 · 判断失误 %d 次 · 陈叔提示 %d 次" % [
+		"出示失误 %d 次 · 陈叔提示 %d 次" % [
 			game.state.present_mistakes,
-			game.state.judge_mistakes,
 			game.state.hints_used,
 		],
 		16,

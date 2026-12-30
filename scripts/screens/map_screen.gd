@@ -75,12 +75,11 @@ func _build_objective() -> void:
 	var unvisited_text := "这栋楼还有 %d 处没去看过" % unvisited if unvisited > 0 else "解锁的地方都去过了"
 	row.add_child(BylineUI.label(unvisited_text, 14, BylineUI.PAPER_DIM))
 	if not game.state.gate_ready():
-		var missing_count := game.state.missing_gate().size()
-		row.add_child(BylineUI.small_button("推理板 · 缺 %d" % missing_count, func(): game.open_notebook("deductions")))
+		row.add_child(BylineUI.label("关键线索还差 %d 组" % game.state.missing_gate().size(), 15, BylineUI.GOLD))
 	elif not game.state.confrontation_done:
 		row.add_child(BylineUI.label("证据链已齐", 15, BylineUI.GREEN))
 	elif not game.state.layout_ready():
-		row.add_child(BylineUI.small_button("发稿检查 · 缺 %d" % game.state.missing_before_layout().size(), func(): game.open_notebook("deductions")))
+		row.add_child(BylineUI.label("发稿前还差 %d 组线索" % game.state.missing_before_layout().size(), 15, BylineUI.GOLD))
 	else:
 		row.add_child(BylineUI.label("证据链已齐", 15, BylineUI.GREEN))
 
@@ -88,11 +87,11 @@ func _build_objective() -> void:
 func _goal_text() -> String:
 	var state: BylineState = game.state
 	if not state.gate_ready():
-		return "走访院子、五楼和周边；线索凑齐后按 R 判断推论。对质前还差 %d 条关键推论。" % state.missing_gate().size()
+		return "走访院子、五楼和周边，把线索凑齐。对质前还差 %d 组关键线索。" % state.missing_gate().size()
 	if not state.confrontation_done:
-		return "四条关键推论已齐。离开小区，去街边小饭馆见钱进。"
+		return "关键线索已齐。离开小区，去街边小饭馆见钱进。"
 	if not state.layout_ready():
-		return "对质结束。发稿前还有一条线没理清：回推理板想想赵志刚那晚到底在哪儿。"
+		return "对质结束。发稿前还有一条线没理清：回小区问问院子里消息最灵的人。"
 	if not state.signed:
 		return "回报社拼版面；卡片的摆法会决定读者怎么理解这起案子。"
 	return "去报社巷口，看看那篇报道留下了什么。"

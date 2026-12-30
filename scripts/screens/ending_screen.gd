@@ -53,7 +53,6 @@ func _play_ending() -> void:
 
 func _show_summary() -> void:
 	var total_clues: int = game.state.data.get("clues", []).size()
-	var total_deductions: int = game.state.data.get("deductions", []).size()
 	var center := CenterContainer.new()
 	BylineUI.set_full_rect(center)
 	var panel := BylineUI.panel(Color("1b222e", 0.98), Color("4a5568"))
@@ -68,12 +67,10 @@ func _show_summary() -> void:
 	vbox.add_child(BylineUI.wrapped(branch_text, 20, BylineUI.PAPER))
 	vbox.add_child(HSeparator.new())
 	vbox.add_child(BylineUI.label("线索收集：%d / %d" % [game.state.clues.size(), total_clues], 16, BylineUI.PAPER_DIM))
-	vbox.add_child(BylineUI.label("推论成立：%d / %d" % [game.state.deductions.size(), total_deductions], 16, BylineUI.PAPER_DIM))
 	vbox.add_child(BylineUI.label(
-		"对质评价：%s · 出示失误 %d 次 · 判断失误 %d 次 · 提示 %d 次" % [
+		"对质评价：%s · 出示失误 %d 次 · 提示 %d 次" % [
 			game.state.confrontation_grade(),
 			game.state.present_mistakes,
-			game.state.judge_mistakes,
 			game.state.hints_used,
 		],
 		16,

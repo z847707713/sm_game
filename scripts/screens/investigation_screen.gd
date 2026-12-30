@@ -877,10 +877,7 @@ func _on_topic_finished(topic: Dictionary) -> void:
 		running = true
 		game.play_lines([{"speaker": str(npc.get("char", "")), "text": done_text, "expression": _npc_expression(npc)}], func():
 			running = false
-			game.announce_deductions()
 		)
-	else:
-		game.announce_deductions()
 
 
 func _start_action(action: Dictionary) -> void:
@@ -911,7 +908,6 @@ func _on_action_finished(action: Dictionary) -> void:
 	running = false
 	game.state.save_game()
 	_refresh_scene()
-	game.announce_deductions()
 
 
 func _on_entry_finished() -> void:
