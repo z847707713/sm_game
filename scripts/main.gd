@@ -3,6 +3,8 @@ extends Control
 
 ## Application router and global services: modal stack, toasts, save/continue.
 
+const NoticeCard := preload("res://scripts/notice_card.gd")
+
 var state: BylineState
 var screen_layer: Control
 var modal_layer: Control
@@ -39,6 +41,8 @@ func _ready() -> void:
 	dialogue.clue_granted.connect(_on_clue_granted)
 	dialogue.scenes_unlocked.connect(_on_scenes_unlocked)
 	add_child(dialogue)
+	# 通知层放在对话之上，保证对话中触发的线索/地点提示不被立绘挡住。
+	move_child(toast_layer, get_child_count() - 1)
 	show_title()
 
 
@@ -307,25 +311,66 @@ func toast(message: String, color: Color = BylineUI.PAPER) -> void:
 	tween.tween_callback(panel.queue_free)
 
 
+## 精致的顶部通知卡：淡入 + 轻微放大，停留后淡出。
+func _show_notice_card(card: NoticeCard, hold: float) -> void:
+	toast_layer.add_child(card)
+	card.modulate.a = 0.0
+	card.scale = Vector2(0.97, 0.97)
+	card.resized.connect(func(): card.pivot_offset = card.size * 0.5)
+	card.pivot_offset = card.size * 0.5
+	card.flash()
+	var tween := create_tween()
+	tween.tween_property(card, "modulate:a", 1.0, 0.18).set_trans(Tween.TRANS_SINE)
+	tween.parallel().tween_property(card, "scale", Vector2.ONE, 0.24).set_trans(Tween.TRANS_SINE)
+	tween.tween_interval(hold)
+	tween.tween_property(card, "modulate:a", 0.0, 0.32).set_trans(Tween.TRANS_SINE)
+	tween.tween_callback(card.queue_free)
+
+
 func _on_clue_granted(clue_id: String) -> void:
 	var clue := state.clue_def(clue_id)
 	state.save_game()
-	toast("收入采访本 · %s" % clue.get("name", clue_id), BylineUI.GREEN)
+	var type_names := {"evidence": "物证", "testimony": "证词", "document": "档案"}
+	var type_name := str(type_names.get(str(clue.get("type", "")), "线索"))
+	var clue_title := "%s %s" % [str(clue.get("id", clue_id)), str(clue.get("name", clue_id))]
+	_show_notice_card(NoticeCard.make(
+		NoticeCard.KIND_CLUE,
+		"线 索 入 档 · %s" % type_name,
+		[clue_title],
+		"已收入采访本 · 按 N 查看"
+	), 3.0)
 	# 线索只「指向」某处；地点要等相关角色对话确认后才解锁。
-	for raw_id in state.pending_clue_destinations(clue_id):
-		var scene := state.scene_def(str(raw_id))
-		toast("线索指向：%s（找相关的人确认）" % scene.get("title", str(raw_id)), BylineUI.GOLD)
+	var pending := state.pending_clue_destinations(clue_id)
+	if not pending.is_empty():
+		var places: Array = []
+		for raw_id in pending:
+			var scene := state.scene_def(str(raw_id))
+			places.append(str(scene.get("title", str(raw_id))))
+		_show_notice_card(NoticeCard.make(
+			NoticeCard.KIND_DESTINATION,
+			"线 索 指 向 · 来 自 %s" % str(clue.get("id", clue_id)),
+			places,
+			"找相关的人问问，确认后就能去"
+		), 4.4)
 
 
 func _on_scenes_unlocked(ids: Array) -> void:
 	state.save_game()
+	var places: Array = []
 	for raw_id in ids:
 		var scene_id := str(raw_id)
 		var scene := state.scene_def(scene_id)
-		toast("对话确认 · 新增可去地点：%s" % scene.get("title", scene_id), BylineUI.GOLD)
+		places.append(str(scene.get("title", scene_id)))
 		if current_screen != null and is_instance_valid(current_screen) \
 				and current_screen.has_method("pulse_scene"):
 			current_screen.pulse_scene(scene_id)
+	if not places.is_empty():
+		_show_notice_card(NoticeCard.make(
+			NoticeCard.KIND_UNLOCKED,
+			"对 话 确 认 · 新 增 可 去 地 点",
+			places,
+			"打开「移动」或地图就能过去"
+		), 3.8)
 
 
 func make_top_bar(screen_title: String, subtitle: String = "", show_map: bool = true) -> Control:

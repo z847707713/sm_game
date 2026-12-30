@@ -274,7 +274,7 @@ func _build_action_bar() -> void:
 
 
 ## 命令栏里的单枚标签：线描图标 + 楷体文字，自制 icon 取代 emoji。
-func _make_action_card(key: String, kind: String, caption: String, action: Callable, active: bool, badge_count: int = 0) -> Button:
+func _make_action_card(key: String, kind: String, caption: String, action: Callable, active: bool, badge_count: int = 0, badge_text: String = "") -> Button:
 	var card := Button.new()
 	card.name = "Card_" + key
 	card.text = ""
@@ -334,8 +334,9 @@ func _make_action_card(key: String, kind: String, caption: String, action: Calla
 		caption_label.add_theme_color_override("font_color", ink_color)
 		accent.color = accent_color
 	)
-	if badge_count > 0:
-		var badge := BylineUI.label(str(badge_count), 12, Color("fff6e4"))
+	var badge_label_text := badge_text if not badge_text.is_empty() else (str(badge_count) if badge_count > 0 else "")
+	if not badge_label_text.is_empty():
+		var badge := BylineUI.label(badge_label_text, 12, Color("fff6e4"))
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -349,7 +350,7 @@ func _make_action_card(key: String, kind: String, caption: String, action: Calla
 		badge.anchor_top = 0.0
 		badge.anchor_right = 1.0
 		badge.anchor_bottom = 0.0
-		badge.offset_left = -28
+		badge.offset_left = -30
 		badge.offset_top = 5
 		badge.offset_right = -5
 		badge.offset_bottom = 25
@@ -378,7 +379,8 @@ func _rebuild_action_cards() -> void:
 	lens.tooltip_text = "查物" if look else "看人"
 	action_bar.add_child(lens)
 	action_cards["lens"] = lens
-	var move := _make_action_card("move", "move", "移动", _on_move_pressed, move_open)
+	var move_badge := "新" if not pulse_ids.is_empty() and not move_open else ""
+	var move := _make_action_card("move", "move", "移动", _on_move_pressed, move_open, 0, move_badge)
 	move.tooltip_text = "去别处"
 	action_bar.add_child(move)
 	action_cards["move"] = move
@@ -409,6 +411,9 @@ func _set_exit_bar_open(open: bool) -> void:
 		_rebuild_exits()
 	if exit_bar != null and is_instance_valid(exit_bar):
 		exit_bar.visible = exit_bar_open and not exit_buttons.is_empty() and not entry_playing
+	if exit_bar_open and not pulse_ids.is_empty():
+		_flash_pulse_exits()
+		pulse_ids.clear()
 	_rebuild_action_cards()
 
 
@@ -508,9 +513,11 @@ func _on_exit_pressed(to_scene: String) -> void:
 	game.travel_to(to_scene)
 
 
+## 有新解锁地点时，在命令栏「移动」上挂「新」标；展开出口栏时再对应出口闪一下。
 func pulse_scene(scene_id: String) -> void:
 	if not scene_id.is_empty() and not (scene_id in pulse_ids):
 		pulse_ids.append(scene_id)
+	_rebuild_action_cards()
 
 
 func _flash_pulse_exits() -> void:
@@ -523,7 +530,6 @@ func _flash_pulse_exits() -> void:
 		var tween := create_tween()
 		tween.tween_property(button, "modulate", Color(1.3, 1.18, 0.86, 1.0), 0.15)
 		tween.tween_property(button, "modulate", Color(1, 1, 1, 1), 0.15)
-	pulse_ids.clear()
 
 
 ## 对话选项：借鉴逆转裁判的「底部叠层选项条 + 指针」，但视觉沿用《署名》的墨底、

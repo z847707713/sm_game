@@ -3,6 +3,8 @@ extends Control
 ## 采访本：线索档案。直接展示已收录的物证、证词和档案；线索指向的
 ## 地点在这里提示，但仍需相关角色对话确认后才会出现在地图与出口栏。
 
+const NoticeCard := preload("res://scripts/notice_card.gd")
+
 var game: BylineMain
 var selected_clue := ""
 var counts_label: Label
@@ -123,10 +125,16 @@ func _append_destinations(clue_id: String) -> void:
 		var scene_id := str(raw_scene_id)
 		var scene := game.state.scene_def(scene_id)
 		var title := str(scene.get("title", scene_id))
-		if game.state.scene_unlocked(scene_id):
-			detail_box.add_child(BylineUI.label("线索指向：%s（已经确认，可以去）" % title, 15, BylineUI.GREEN))
-		else:
-			detail_box.add_child(BylineUI.label("线索指向：%s（找相关的人问问）" % title, 15, BylineUI.GOLD))
+		var confirmed := game.state.scene_unlocked(scene_id)
+		var card := NoticeCard.make(
+			NoticeCard.KIND_UNLOCKED if confirmed else NoticeCard.KIND_DESTINATION,
+			"已 确 认 · 随 时 能 去" if confirmed else "线 索 指 向",
+			[title],
+			"已经和知情人确认过，打开「移动」或地图就能过去" if confirmed else "找相关的人问问，确认后就能去"
+		)
+		card.custom_minimum_size.x = 0
+		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		detail_box.add_child(card)
 
 
 func _select_clue(clue_id: String) -> void:
